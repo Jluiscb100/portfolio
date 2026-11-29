@@ -1,6 +1,6 @@
 ---
 title: "Trading workstation"
-summary: "FinAlly, a trading workstation."
+summary: "A trading workstation with live prices, a simulated portfolio and an AI assistant that analyzes positions and places trades."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: trading
 status: in-construction

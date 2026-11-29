@@ -1,0 +1,133 @@
+---
+// Filters of the projects index, by domain and by status. Progressive
+// enhancement: the block is hidden until the script runs, so without
+// JavaScript the page is the full list. It filters the [data-project] items
+// rendered by ProjectGrid. A group shows only the values some project has,
+// and only when there is more than one to choose from.
+import type { Project } from '../lib/projects';
+import { labels, projectPages } from '../site.config';
+import FilterGroup from './FilterGroup.astro';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const { heading, filters, empty } = projectPages.index;
+
+/** The values of `names` that some project has, in the order of the config. */
+function options<Value extends string>(names: Record<Value, string>, used: Value[]) {
+  return (Object.keys(names) as Value[])
+    .filter((value) => used.includes(value))
+    .map((value) => ({ value, label: names[value] }));
+}
+
+const groups = [
+  {
+    field: 'domain' as const,
+    label: filters.domain,
+    options: options(
+      labels.domains,
+      projects.map((project) => project.data.domain),
+    ),
+  },
+  {
+    field: 'status' as const,
+    label: filters.status,
+    options: options(
+      labels.status,
+      projects.map((project) => project.data.status),
+    ),
+  },
+].filter((group) => group.options.length > 1);
+---
+
+{
+  groups.length > 0 && (
+    <div class="filters" data-filters hidden>
+      {groups.map((group) => (
+        <FilterGroup field={group.field} label={group.label} allLabel={filters.all} options={group.options} />
+      ))}
+      <p class="result" role="status">
+        <span data-count>
+          <span class="tabular">
+            <span data-shown>{projects.length}</span> / {projects.length}
+          </span>
+          <span class="visually-hidden">{heading}</span>
+        </span>
+        <span class="empty" data-empty hidden>
+          {empty}
+        </span>
+      </p>
+    </div>
+  )
+}
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filters]');
+
+  if (root) {
+    const items = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const shown = root.querySelector<HTMLElement>('[data-shown]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+
+    // The chosen value per group, kept in the query string ("?domain=credit").
+    const chosen = new URLSearchParams(location.search);
+    const valueOf = (field: string) =>
+      buttons.some((button) => button.dataset.filter === field && button.value === chosen.get(field))
+        ? chosen.get(field)!
+        : '';
+
+    function apply() {
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.value === valueOf(button.dataset.filter!)));
+      }
+
+      let visible = 0;
+      for (const item of items) {
+        const matches = ['domain', 'status'].every((field) => !valueOf(field) || item.dataset[field] === valueOf(field));
+        item.hidden = !matches;
+        if (matches) visible += 1;
+      }
+
+      shown.textContent = String(visible);
+      count.hidden = visible === 0;
+      empty.hidden = visible > 0;
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const field = button.dataset.filter!;
+        if (button.value) chosen.set(field, button.value);
+        else chosen.delete(field);
+        const query = chosen.toString();
+        history.replaceState(null, '', query ? `?${query}` : location.pathname);
+        apply();
+      });
+    }
+
+    apply();
+    root.hidden = false;
+  }
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  .result {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .empty {
+    color: var(--color-ink);
+    font-size: var(--text-lg);
+  }
+</style>

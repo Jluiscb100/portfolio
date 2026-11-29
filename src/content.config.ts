@@ -4,8 +4,9 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { PLACEHOLDER_LINK } from './site.config';
 
-const PLACEHOLDER_LINK = '#placeholder';
+const PLACEHOLDER_IMAGES = '/images/placeholders/';
 const linkFields = ['appUrl', 'repoUrl', 'excelUrl', 'videoUrl'] as const;
 
 // Contract type "url". The literal "#placeholder" also parses here; the
@@ -68,6 +69,7 @@ const projects = defineCollection({
       videoUrl: link.optional(),
       dataNote: text.optional(),
       cover: image.optional(),
+      coverAlt: z.string().trim().optional(),
       order: z.number().optional(),
       date,
       updated: date.optional(),
@@ -85,6 +87,22 @@ const projects = defineCollection({
             });
           }
         }
+      }
+      // coverAlt goes with cover. Empty alt text marks a decorative image, and
+      // the only decorative covers are the ones in public/images/placeholders/.
+      if (project.cover && project.coverAlt === undefined) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['coverAlt'],
+          message: 'A project with a cover needs coverAlt (alt text for the image).',
+        });
+      }
+      if (project.cover && project.coverAlt === '' && !project.cover.startsWith(PLACEHOLDER_IMAGES)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['coverAlt'],
+          message: `Must not be empty, except for a placeholder image in ${PLACEHOLDER_IMAGES}.`,
+        });
       }
       if (project.status !== 'live') return;
       if (!project.appUrl && !project.repoUrl) {

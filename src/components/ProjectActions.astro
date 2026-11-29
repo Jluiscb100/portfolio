@@ -1,8 +1,11 @@
 ---
-// Action buttons of a project: one per link field that exists and is not "#placeholder".
-// Renders nothing when the project has no links.
+// Action buttons of a project: one per link field that exists and is not the
+// placeholder link, each with the logo of where it leads. Renders nothing when
+// the project has no links.
+import { actionIcon, type LinkField } from '../lib/actionIcons';
 import type { Project } from '../lib/projects';
-import { labels } from '../site.config';
+import { labels, PLACEHOLDER_LINK } from '../site.config';
+import Icon from './Icon.astro';
 
 interface Props {
   project: Project;
@@ -10,10 +13,10 @@ interface Props {
 
 const { project } = Astro.props;
 
-const fields = Object.keys(labels.projectLinks) as (keyof typeof labels.projectLinks)[];
+const fields = Object.keys(labels.projectLinks) as LinkField[];
 const actions = fields
-  .map((field) => ({ label: labels.projectLinks[field], href: project.data[field] }))
-  .filter((action) => action.href && action.href !== '#placeholder');
+  .map((field) => ({ field, label: labels.projectLinks[field], href: project.data[field] }))
+  .filter((action) => action.href && action.href !== PLACEHOLDER_LINK);
 ---
 
 {
@@ -21,7 +24,13 @@ const actions = fields
     <ul class="actions">
       {actions.map((action) => (
         <li>
-          <a class="button outline" href={action.href} rel="noopener">
+          <a
+            class="button outline"
+            href={action.href}
+            rel="noopener"
+            aria-label={`${action.label}: ${project.data.title}`}
+          >
+            <Icon path={actionIcon(action.field, project)} size={18} />
             {action.label}
           </a>
         </li>

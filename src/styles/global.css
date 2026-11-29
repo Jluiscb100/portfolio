@@ -110,6 +110,11 @@ a:hover {
   color: var(--color-surface);
 }
 
+/* `hidden` wins over any display value set by a component. */
+[hidden] {
+  display: none !important;
+}
+
 /* Shared page width */
 .container {
   width: 100%;

@@ -1,6 +1,6 @@
 ---
 title: "Credit portfolio analytics"
-summary: "A credit portfolio analytics tool."
+summary: "Vintage curves, delinquency and roll rates on a synthetic loan book, to see how a lending portfolio really performs as it grows."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: credit
 status: in-construction

@@ -53,6 +53,7 @@ portfolio/
 | videoUrl | url | no | Watch video |
 | dataNote | string | yes if live | Data source and confidentiality |
 | cover | image path | no | Card and header image |
+| coverAlt | string | yes if cover | Alt text for the cover (empty string only for a decorative placeholder image) |
 | order | number | no | Manual sort |
 | date | date | yes | The date the project was added to the site |
 | updated | date | no | Last update |

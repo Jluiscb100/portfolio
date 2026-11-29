@@ -1,0 +1,63 @@
+---
+// One template for every project (docs/PLAN.md section 4).
+import { render } from 'astro:content';
+import ClosingCta from '../../components/ClosingCta.astro';
+import DataNote from '../../components/DataNote.astro';
+import PlaceholderNotice from '../../components/PlaceholderNotice.astro';
+import ProjectHeader from '../../components/ProjectHeader.astro';
+import Prose from '../../components/Prose.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolveHref } from '../../lib/links';
+import { getProjects, type Project } from '../../lib/projects';
+import { projectPages } from '../../site.config';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, dataNote, audience, placeholder } = project.data;
+const { Content } = await render(project);
+const { back } = projectPages.page;
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="container project">
+    <a class="back-link" href={resolveHref(back.href)}>{back.label}</a>
+    <ProjectHeader project={project} />
+    {placeholder && <PlaceholderNotice />}
+    <Prose sectioned>
+      <Content />
+    </Prose>
+    {dataNote && <DataNote note={dataNote} />}
+    <ClosingCta audience={audience} />
+  </article>
+</BaseLayout>
+
+<style>
+  .project {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-6) var(--space-4);
+  }
+
+  /* Without this a grid item grows past a narrow screen when its content is wide. */
+  .project > :global(*) {
+    min-width: 0;
+  }
+
+  .back-link {
+    justify-self: start;
+    margin-bottom: calc(-1 * var(--space-5));
+    font-weight: var(--weight-medium);
+  }
+
+  .back-link::before {
+    content: '\2190\00a0';
+  }
+</style>

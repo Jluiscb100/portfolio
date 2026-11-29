@@ -1,6 +1,6 @@
 ---
 title: "Reto Financiero"
-summary: "An educational game."
+summary: "An educational game about personal finance decisions, now being redesigned."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: education
 status: in-construction

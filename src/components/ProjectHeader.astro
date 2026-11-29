@@ -1,0 +1,91 @@
+---
+// Top of a project page: status, domain, title, summary, tools, action buttons,
+// and the cover when the project has one.
+import type { Project } from '../lib/projects';
+import { labels } from '../site.config';
+import Cover from './Cover.astro';
+import ProjectActions from './ProjectActions.astro';
+import StatusBadge from './StatusBadge.astro';
+import ToolList from './ToolList.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, status, domain, tools, cover, coverAlt = '' } = project.data;
+---
+
+<header class:list={['project-header', { 'with-cover': cover }]}>
+  <div class="text">
+    <p class="meta">
+      <StatusBadge status={status} />
+      <span class="domain">{labels.domains[domain]}</span>
+    </p>
+    <h1>{title}</h1>
+    <p class="summary">{summary}</p>
+    <ToolList tools={tools} />
+    <ProjectActions project={project} />
+  </div>
+  {
+    cover && (
+      <div class="media">
+        <Cover src={cover} alt={coverAlt} eager />
+      </div>
+    )
+  }
+</header>
+
+<style>
+  .project-header {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-4);
+    max-width: 48rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .domain {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    letter-spacing: -0.03em;
+  }
+
+  .summary {
+    color: var(--color-text-secondary);
+    font-size: var(--text-xl);
+    line-height: 1.45;
+  }
+
+  .media {
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  @media (min-width: 64rem) {
+    .with-cover {
+      grid-template-columns: 1fr 1.1fr;
+      align-items: center;
+      gap: var(--space-7);
+    }
+  }
+</style>

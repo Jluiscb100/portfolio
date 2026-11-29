@@ -1,6 +1,6 @@
 ---
 title: "Debt markets"
-summary: "A project on debt markets."
+summary: "Tools to understand debt: how a loan amortizes, what credit really costs, and how bonds are valued."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: credit
 status: in-construction

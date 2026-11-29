@@ -1,6 +1,6 @@
 ---
 title: "Portfolio Optimizer"
-summary: "A portfolio optimizer built on Markowitz and other methods, with its own repo and Streamlit app."
+summary: "Pick a set of stocks and compare five ways to build the portfolio, from equal weight to risk parity, with the answer first and the math in plain sight."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: portfolio
 status: in-construction
@@ -11,6 +11,7 @@ date: 2026-11-28
 placeholder: true
 featured: true
 cover: "/images/placeholders/project-cover.svg"
+coverAlt: ""
 ---
 
 ## The question

@@ -1,19 +1,23 @@
 ---
+// A grid of project cards. Each item carries its domain and status so the
+// filters of the projects index can show and hide it.
 import type { Project } from '../lib/projects';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props {
   projects: Project[];
+  /** Level of the card titles (see ProjectCard). */
+  heading?: 'h2' | 'h3';
 }
 
-const { projects } = Astro.props;
+const { projects, heading } = Astro.props;
 ---
 
 <ul class="grid">
   {
     projects.map((project) => (
-      <li>
-        <ProjectCard project={project} />
+      <li data-project data-domain={project.data.domain} data-status={project.data.status}>
+        <ProjectCard project={project} heading={heading} />
       </li>
     ))
   }

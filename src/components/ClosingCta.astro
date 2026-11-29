@@ -1,0 +1,106 @@
+---
+// The end of a project page: one question per door, in the color of that door.
+// A project for one audience shows one; "both" shows the two.
+import { resolveHref } from '../lib/links';
+import type { Project } from '../lib/projects';
+import { projectPages } from '../site.config';
+
+interface Props {
+  audience: Project['data']['audience'];
+}
+
+const { audience } = Astro.props;
+const closing = projectPages.page.closing.filter((item) => audience === 'both' || item.id === audience);
+---
+
+<div class="closing">
+  {
+    closing.map((item) => (
+      <section class={`door ${item.id}`} aria-labelledby={`closing-${item.id}`}>
+        <h2 id={`closing-${item.id}`}>{item.question}</h2>
+        <a class="door-link" href={resolveHref(item.link.href)}>
+          {item.link.label}
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path
+              d="M3 8h10M9 4l4 4-4 4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .closing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+  }
+
+  .door {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--door-color);
+    color: var(--color-surface);
+  }
+
+  .hiring {
+    --door-color: var(--color-brand);
+  }
+
+  .clients {
+    --door-color: var(--color-cfa-text);
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .door-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-surface);
+    border-radius: var(--radius-pill);
+    color: var(--door-color);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+
+  .door-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .door-link:focus-visible {
+    outline-color: var(--color-surface);
+  }
+
+  @media (min-width: 48rem) {
+    .closing {
+      gap: var(--space-5);
+    }
+
+    .door {
+      padding: var(--space-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .door-link {
+      transition: none;
+    }
+  }
+</style>

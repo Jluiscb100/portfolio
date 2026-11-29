@@ -14,12 +14,12 @@ A clean, visual site where a recruiter understands in 10 seconds who Luis is and
 
 | Page | Content |
 |---|---|
-| **Home** | Name "José Luis Cruz Balderas, CFA" and photo. Headline (approved 28 Nov): **"I build the tools finance runs on."** Subline: "CFA charterholder working on credit portfolio analytics, financial models and finance automation. Ex-Nubank, ex-dLocal." **Two doors:** "Hiring" (CV, LinkedIn, About) and "Need a project done" (Work with me, Contact). Proof strip (CFA charterholder, ex-Nubank, ex-dLocal, tools). Featured project (Portfolio Optimizer) with screenshot and buttons. "In construction" cards. Latest articles. Footer with contact |
+| **Home** | Name "José Luis Cruz Balderas, CFA" and photo. Headline (approved 28 Nov): **"I build the tools finance runs on."** Label above the headline: "Credit & Portfolio Analytics". Subline: "CFA charterholder working on credit portfolio analytics, financial models and finance automation." **Two doors:** "Hiring" (CV, LinkedIn, About) and "Need a project done" (Work with me, Contact). Proof strip (CFA charterholder, ex-Nubank, ex-dLocal, tools). Featured project (Portfolio Optimizer) with screenshot and buttons. "What I’m building" section with the project cards (badges stay "In construction"). Latest articles. Footer with contact |
 | **Projects** | Index of project cards, filterable by domain and by status |
 | **Project page** | One template for all projects (section 4) |
 | **Articles** | Index and article page, modeled on the v0 article (category, cover image, date, tags, share buttons). v1 ships with one lorem ipsum placeholder article; real articles are chosen later by the owner. Comments in v2 |
 | **About** | Story, skills (with tool icons), education, a testimonials block from LinkedIn recommendations, CV download (PDF). Source: the final LinkedIn profile (see `CLAUDE.md`). The new CV is being prepared; use a placeholder PDF until it arrives |
-| **Work with me** | Three areas: credit portfolio analytics, finance automation, financial models. For each: the typical problem, the deliverable, the format. No prices on the page. CTA: email or a short call |
+| **Work with me** | Three areas: portfolio and credit analytics (including dashboards), finance automation, and financial models. For each: the typical problem, the deliverable, the format. No prices on the page. CTA: email or a short call |
 | **Contact** | Email joseluis.cruz201102@gmail.com, LinkedIn https://www.linkedin.com/in/joseluiscruzbalderas/, GitHub github.com/Jluiscb100. No phone, no form in v1 |
 
 ## 3. Navigation
@@ -125,13 +125,13 @@ Goal: the home page with the two doors.
 - [x] Hero with the approved headline, two doors, proof strip
 - [x] Featured project card, "In construction" grid, latest articles (hidden until an article exists)
 Tests: build; check at 375px, 768px and 1440px.
-Success: owner approves the visual direction. Sign-off gate.
+Success: owner approves the visual direction. Sign-off gate. Approved by the owner on 28 Nov 2026: two solid doors, neutral cards, single gradient bar.
 
 ## Part 5 · Projects and project page
 
 Goal: index with filters and the template of section 4.
-- [ ] Project cards and filters (domain, status)
-- [ ] Project page template with tool icons and conditional buttons
+- [x] Project cards and filters (domain, status)
+- [x] Project page template with tool icons and conditional buttons
 - [ ] Portfolio Optimizer page with placeholder links and lorem ipsum where content is missing; real links and screenshots when the app is live
 Tests: build; every button points to a real URL; no empty sections render.
 Success: the Portfolio Optimizer page reads well end to end.

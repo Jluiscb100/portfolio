@@ -1,0 +1,53 @@
+---
+// Where the data of a project comes from, and its confidentiality statement.
+import { projectPages } from '../site.config';
+
+interface Props {
+  note: string;
+}
+
+const { note } = Astro.props;
+---
+
+<section class="data-note" aria-labelledby="data-note">
+  <h2 id="data-note">{projectPages.page.dataNote}</h2>
+  <p>{note}</p>
+</section>
+
+<style>
+  .data-note {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xl);
+  }
+
+  /* Aqua is the data color: a small mark, not text. */
+  h2::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 2px;
+    background: var(--color-data-fill);
+  }
+
+  p {
+    max-width: 44rem;
+    color: var(--color-text-secondary);
+  }
+
+  @media (min-width: 48rem) {
+    .data-note {
+      padding: var(--space-6);
+    }
+  }
+</style>

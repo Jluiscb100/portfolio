@@ -1,6 +1,6 @@
 ---
 title: "Prelegal"
-summary: "A contract drafting assistant."
+summary: "An assistant that drafts common business agreements through a guided chat, from an NDA to a services agreement, built on open templates."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: automation
 status: in-construction

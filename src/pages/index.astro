@@ -12,7 +12,8 @@ import { home } from '../site.config';
 
 const projects = await getProjects();
 const featured = projects.find((project) => project.data.featured);
-const others = projects.filter((project) => project !== featured);
+// The section lists what is being built now: in construction and not already featured.
+const building = projects.filter((project) => project.data.status === 'in-construction' && project !== featured);
 ---
 
 <BaseLayout>
@@ -30,14 +31,14 @@ const others = projects.filter((project) => project !== featured);
   }
 
   {
-    others.length > 0 && (
+    building.length > 0 && (
       <section class="container section">
         <SectionHeader
           heading={home.inConstruction.heading}
           description={home.inConstruction.description}
           cta={home.inConstruction.cta}
         />
-        <ProjectGrid projects={others} />
+        <ProjectGrid projects={building} />
       </section>
     )
   }

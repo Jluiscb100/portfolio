@@ -5,9 +5,7 @@ import { home } from '../site.config';
 import ArticleCard from './ArticleCard.astro';
 import SectionHeader from './SectionHeader.astro';
 
-// Asking for an empty collection warns on every build, so look for files first.
-const hasFiles = Object.keys(import.meta.glob('../content/articles/*.md')).length > 0;
-const articles = hasFiles ? await getCollection('articles', ({ data }) => !data.draft) : [];
+const articles = await getCollection('articles', ({ data }) => !data.draft);
 const latest = articles.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
 ---
 

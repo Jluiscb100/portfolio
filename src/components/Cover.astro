@@ -1,0 +1,25 @@
+---
+// A project cover, always shown at 16:9. An image of another ratio is cropped
+// around its center, never letterboxed.
+import { withBase } from '../lib/withBase';
+
+interface Props {
+  src: string;
+  alt: string;
+  /** Load at once: for a cover at the top of its page. */
+  eager?: boolean;
+}
+
+const { src, alt, eager = false } = Astro.props;
+---
+
+<img class="cover" src={withBase(src)} alt={alt} width="1600" height="900" loading={eager ? 'eager' : 'lazy'} />
+
+<style>
+  .cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--color-line-soft);
+  }
+</style>

@@ -1,0 +1,172 @@
+/* Rendered Markdown: project pages now, articles later. Wrap the content in
+   the Prose component. */
+
+.prose {
+  max-width: 44rem;
+  font-size: var(--text-lg);
+}
+
+.prose > * + * {
+  margin-top: var(--space-4);
+}
+
+.prose h2 {
+  margin-top: var(--space-7);
+  font-size: var(--text-2xl);
+}
+
+.prose h3 {
+  margin-top: var(--space-6);
+  font-size: var(--text-xl);
+}
+
+.prose h4 {
+  margin-top: var(--space-5);
+  font-size: var(--text-lg);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+
+.prose li + li,
+.prose li > ul,
+.prose li > ol {
+  margin-top: var(--space-2);
+}
+
+.prose li::marker {
+  color: var(--color-brand);
+  font-weight: var(--weight-bold);
+}
+
+.prose strong {
+  font-weight: var(--weight-bold);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-brand);
+  color: var(--color-text-secondary);
+}
+
+.prose img {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.prose hr {
+  margin-block: var(--space-6);
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+/* Tables: figures line up by column (tabular-nums comes from global.css). */
+/* A table wider than the column scrolls inside itself, not the page. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.prose th,
+.prose td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  border-bottom: 2px solid var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+}
+
+.prose th:first-child,
+.prose td:first-child {
+  padding-left: 0;
+}
+
+.prose th:last-child,
+.prose td:last-child {
+  padding-right: 0;
+}
+
+.prose code {
+  padding: 0.1em 0.35em;
+  background: var(--color-line-soft);
+  border-radius: 0.25rem;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+/* Code blocks keep to the palette: the colors of the highlighter are switched off. */
+.prose pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-ink) !important;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.prose pre span {
+  color: inherit !important;
+}
+
+/* Sectioned: every h2 opens a section under a short violet bar. On wide
+   screens the h2 sits in a left column and its content beside it. */
+.prose.sectioned > h2::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 3px;
+  margin-bottom: var(--space-3);
+  background: var(--color-brand);
+  border-radius: 2px;
+}
+
+@media (min-width: 64rem) {
+  .prose.sectioned {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 44rem);
+    column-gap: var(--space-7);
+    max-width: none;
+  }
+
+  .prose.sectioned > * {
+    grid-column: 2;
+  }
+
+  .prose.sectioned > h2 {
+    grid-column: 1;
+  }
+
+  /* The first block of a section starts level with its heading, below the bar. */
+  .prose.sectioned > h2 + * {
+    margin-top: calc(var(--space-7) + 3px + var(--space-3));
+  }
+
+  .prose.sectioned > h2:first-child + * {
+    margin-top: calc(3px + var(--space-3));
+  }
+}

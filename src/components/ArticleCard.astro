@@ -71,8 +71,8 @@ const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'sho
   h3 a::after {
     content: '';
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
+    inset: -1px;
+    border-radius: var(--radius-lg);
   }
 
   h3 a:focus-visible {
@@ -81,7 +81,7 @@ const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'sho
 
   h3 a:focus-visible::after {
     outline: 2px solid var(--color-brand);
-    outline-offset: -3px;
+    outline-offset: -4px;
   }
 
   .summary,

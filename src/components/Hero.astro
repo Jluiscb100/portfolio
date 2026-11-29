@@ -1,11 +1,11 @@
 ---
 import { withBase } from '../lib/withBase';
-import { site } from '../site.config';
+import { home, site } from '../site.config';
 ---
 
 <section class="container hero">
   <div class="text">
-    <p class="name">{site.name}</p>
+    <p class="eyebrow">{home.eyebrow}</p>
     <h1>{site.headline}</h1>
     <p class="subline">{site.subline}</p>
   </div>
@@ -20,7 +20,7 @@ import { site } from '../site.config';
 </section>
 
 <style>
-  /* Small screens: the photo sits small beside the name, so the doors come early. */
+  /* Small screens: the photo sits small beside the label, so the doors come early. */
   .hero {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -38,7 +38,7 @@ import { site } from '../site.config';
     grid-column: 1 / -1;
   }
 
-  .name {
+  .eyebrow {
     color: var(--color-brand);
     font-family: var(--font-heading);
     font-size: var(--text-lg);

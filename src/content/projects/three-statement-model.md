@@ -1,6 +1,6 @@
 ---
 title: "Three-statement financial model"
-summary: "A three-statement financial model as an interactive web app in Python, with the model to download in Excel and PDF."
+summary: "An interactive three-statement model: change the assumptions, watch the three statements move together, and download it to Excel or PDF."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: modeling
 status: in-construction

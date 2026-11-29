@@ -1,0 +1,15 @@
+---
+// Wrapper for rendered Markdown. `sectioned` lays out each h2 as a section
+// (the project page); without it the text is one column (articles).
+import '../styles/prose.css';
+
+interface Props {
+  sectioned?: boolean;
+}
+
+const { sectioned = false } = Astro.props;
+---
+
+<div class:list={['prose', { sectioned }]}>
+  <slot />
+</div>

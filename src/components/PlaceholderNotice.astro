@@ -1,0 +1,37 @@
+---
+// Marks a page whose content is lorem ipsum (`placeholder: true`), so nobody
+// takes it for the real text. Goes away with the placeholders before the release.
+// The wording is a stand-in until site.config.ts has a string for it.
+const text = 'Placeholder content';
+---
+
+<p class="notice">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path
+      d="M8 1.5 15 14H1zM8 6.5v3.5M8 12v.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+  {text}
+</p>
+
+<style>
+  .notice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-alert-bg);
+    border-left: 3px solid var(--color-alert);
+    border-radius: var(--radius-sm);
+    color: var(--color-alert);
+    font-weight: var(--weight-bold);
+  }
+
+  svg {
+    flex: none;
+  }
+</style>
