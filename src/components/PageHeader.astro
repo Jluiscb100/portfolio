@@ -1,0 +1,29 @@
+---
+// Top of a page: the h1, an optional lead and, in the slot, any further paragraphs.
+interface Props {
+  heading: string;
+  lead?: string;
+}
+
+const { heading, lead } = Astro.props;
+---
+
+<header class="page-header">
+  <h1>{heading}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</header>
+
+<style>
+  .page-header {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 44rem;
+  }
+
+  .lead {
+    color: var(--color-text-secondary);
+    font-size: var(--text-xl);
+    line-height: 1.45;
+  }
+</style>

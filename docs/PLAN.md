@@ -33,7 +33,7 @@ Inspired by what the owner liked in comparables (tool icons, description, images
 In this order:
 1. Title, one-line summary, status badge, tool icons (Python, SQL, Excel, Streamlit...).
 2. Action buttons that carry the logo of the product or tool instead of a plain text label, integrated naturally as in Asher Georgy's project cards: Streamlit logo to open the app, GitHub logo for the code, Excel logo to download the model, YouTube logo for the video. Each button has a short label or tooltip and an `aria-label`, and appears only if its link exists. Use an open icon set; if a brand logo is not available, use a neutral icon.
-3. The question: the business problem in 2 or 3 sentences.
+3. The question: the business problem as a lead line right under the title (from the `question` field, not repeated in the body).
 4. How it works: method and assumptions.
 5. What it shows: screenshots and 2 or 3 figures with their caveat.
 6. Limits and next steps.
@@ -132,15 +132,15 @@ Success: owner approves the visual direction. Sign-off gate. Approved by the own
 Goal: index with filters and the template of section 4.
 - [x] Project cards and filters (domain, status)
 - [x] Project page template with tool icons and conditional buttons
-- [ ] Portfolio Optimizer page with placeholder links and lorem ipsum where content is missing; real links and screenshots when the app is live
+- [x] Portfolio Optimizer page from the template; while its content is a placeholder it shows the header and one line; real text, links and screenshots when the app is live
 Tests: build; every button points to a real URL; no empty sections render.
 Success: the Portfolio Optimizer page reads well end to end.
 
 ## Part 6 · About, Work with me, Contact
 
-- [ ] About with skills icons, education and CV PDF download
-- [ ] Work with me with the three areas
-- [ ] Contact page
+- [x] About with skills icons, education and CV PDF download
+- [x] Work with me with the three areas
+- [x] Contact page
 Success: copy approved by the owner.
 
 ## Part 7 · Articles

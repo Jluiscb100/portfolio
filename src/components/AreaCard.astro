@@ -1,0 +1,76 @@
+---
+// One area of work as a card with three labelled parts. In a row of cards the
+// parts share their rows (subgrid), so the same part lines up across areas.
+import type { Area, WorkWithMe } from '../copy/workWithMe';
+
+interface Props {
+  area: Area;
+  labels: WorkWithMe['labels'];
+}
+
+const { area, labels } = Astro.props;
+const parts = (['problem', 'deliverable', 'format'] as const).map((key) => ({ label: labels[key], text: area[key] }));
+---
+
+<article class="area">
+  <h2>{area.title}</h2>
+  {
+    parts.map((part) => (
+      <div class="part">
+        <h3>{part.label}</h3>
+        <p>{part.text}</p>
+      </div>
+    ))
+  }
+</article>
+
+<style>
+  .area {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-5);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+  }
+
+  h2::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 3px;
+    margin-bottom: var(--space-3);
+    background: var(--color-brand);
+    border-radius: 2px;
+  }
+
+  .part {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+
+  h3 {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    letter-spacing: 0;
+  }
+
+  p {
+    max-width: 40rem;
+  }
+
+  @media (min-width: 48rem) {
+    .area {
+      padding: var(--space-6);
+    }
+  }
+</style>

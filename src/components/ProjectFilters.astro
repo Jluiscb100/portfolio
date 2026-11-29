@@ -13,7 +13,13 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-const { heading, filters, empty } = projectPages.index;
+const { filters, count, empty } = projectPages.index;
+
+// "Showing {shown} of {total} projects": the total is fixed, the script updates the shown number.
+const total = projects.length;
+const [beforeShown, afterShown] = (total === 1 ? count.one : count.other)
+  .replace('{total}', String(total))
+  .split('{shown}');
 
 /** The values of `names` that some project has, in the order of the config. */
 function options<Value extends string>(names: Record<Value, string>, used: Value[]) {
@@ -49,11 +55,10 @@ const groups = [
         <FilterGroup field={group.field} label={group.label} allLabel={filters.all} options={group.options} />
       ))}
       <p class="result" role="status">
-        <span data-count>
-          <span class="tabular">
-            <span data-shown>{projects.length}</span> / {projects.length}
-          </span>
-          <span class="visually-hidden">{heading}</span>
+        <span class="tabular" data-count>
+          {beforeShown}
+          <span data-shown>{total}</span>
+          {afterShown}
         </span>
         <span class="empty" data-empty hidden>
           {empty}

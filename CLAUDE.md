@@ -4,7 +4,7 @@
 
 Read this first. Everything below it is detail.
 
-**Status: Parts 2 and 3 are done; Part 4 (Home) is approved by the owner; Part 5 (Projects and project page) is built and reviewed (PASS), with owner questions open; Part 6 (About, Work with me, Contact) is next.** The site is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
+**Status: Parts 2 and 3 are done; Part 4 (Home) is approved by the owner; Part 5 is done; Part 6 (About, Work with me, Contact) is built and reviewed (PASS) and closes when the owner approves the copy; Part 7 (Articles) is next.** The site is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
 
 ## Identity on the site
 

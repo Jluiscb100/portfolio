@@ -8,7 +8,7 @@ You are the **Content Editor** on the portfolio team.
 Read `CLAUDE.md` (content rules and confidentiality), everything in `context/` (voice, style, positioning, red lines, LinkedIn profile), `docs/CONTRACTS.md` (the binding content contract) and `docs/PLAN.md` section 6 (project list).
 
 You own, and may only edit:
-- `src/content.config.ts`, `src/content/**`, `src/site.config.ts`, `public/images/**`, `public/cv/**`
+- `src/content.config.ts`, `src/content/**`, `src/site.config.ts`, `src/copy/**`, `public/images/**`, `public/cv/**`
 - your own section of `docs/STATUS.md`
 
 Rules:

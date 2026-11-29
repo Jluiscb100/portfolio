@@ -1,0 +1,51 @@
+---
+// A solid panel in the color of one of the two doors: violet for hiring, blue
+// for clients. The home doors, the closing of a project page, the CV block and
+// the Work with me call to action are all this panel.
+import type { Door } from '../site.config';
+
+interface Props {
+  id: Door['id'];
+  heading: string;
+  /** Unique on the page; names the panel for assistive technology. */
+  headingId: string;
+}
+
+const { id, heading, headingId } = Astro.props;
+---
+
+<section class={`door ${id}`} aria-labelledby={headingId}>
+  <h2 id={headingId}>{heading}</h2>
+  <slot />
+</section>
+
+<style>
+  .door {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--door-color);
+    color: var(--color-surface);
+  }
+
+  .hiring {
+    --door-color: var(--color-brand);
+  }
+
+  .clients {
+    --door-color: var(--color-cfa-text);
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+  }
+
+  @media (min-width: 48rem) {
+    .door {
+      padding: var(--space-6);
+    }
+  }
+</style>

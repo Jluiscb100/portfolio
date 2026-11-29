@@ -1,0 +1,45 @@
+---
+// Languages and the level of each, as a short grid.
+interface Props {
+  items: { name: string; level: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="languages">
+  {
+    items.map((item) => (
+      <li>
+        <span class="name">{item.name}</span>
+        <span class="level">{item.level}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .languages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: var(--space-4) var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .name {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+  }
+
+  .level {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+</style>

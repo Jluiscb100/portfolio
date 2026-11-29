@@ -7,6 +7,8 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## Orchestrator
 
+- [2026-11-29] Part 6 built (content-editor: copy in src/copy/; site-builder: Part 5 decisions applied, About, Work with me and Contact pages; devops: base path for Markdown body links and images, highlighting off). Reviewer PASS with 19 non-blocking findings (docs/reviews/part-6-2026-11-29.md). Orchestrator decisions before the review, validated by the reviewer: the four unpicked LinkedIn recommendations and two employer figures in the About story were moved to context/part6-held-back.md (red lines: when in doubt it stays out; the reviewer recommends the owner reinstates the figures). After the review the orchestrator aligned the Pending owner input list and two lines of the review file with that hold (finding 1). Deployed for the owner to read. Part 6 closes when the owner approves the copy.
+- [2026-11-29] Owner decisions on Part 5: lorem ipsum is hidden (a placeholder project page shows header, summary, tools and one approved line; the full template stays ready); brand logos on action buttons in ink at rest and white on hover; the question becomes the lead line under the title and leaves the body (CONTRACTS and PLAN updated); cards show covers once real screenshots exist; all Part 5 draft labels approved; filter count reads "Showing 3 of 7 projects"; no history rewrite for the temp path. Framework change: new folder src/copy/ owned by content-editor for page copy (About, Work with me, Contact), added to CONTRACTS. Devops fixes routed; Part 6 started.
 - [2026-11-29] Part 5 built (content-editor: approved copy, summaries, coverAlt rule, Part 5 labels; site-builder: home changes from the sign-off, projects index with filters, project page template). Reviewer PASS with 15 non-blocking findings (docs/reviews/part-5-2026-11-28.md). Orchestrator removed local temp paths from this log before the commit (finding 1). Deployed. Open for the owner: lorem ipsum project pages under a notice, notice wording, brand marks on action buttons, the unused question field, new draft labels, covers on cards. To route: Markdown body images and code highlighting (devops), notice string and filter count phrase (content-editor, site-builder).
 - [2026-11-28] Part 4 sign-off: owner approved the visual direction (two solid doors, neutral cards, single gradient bar) and the copy as written, with changes: new project door sentence; the label above the headline becomes "Credit & Portfolio Analytics" (full name stays in the header); "Ex-Nubank, ex-dLocal." leaves the subline; section title becomes "What I’m building" (badges unchanged); SQL and Excel get neutral icons; the site stays as it is on project status (the owner updates LinkedIn when projects are published); the four extra contract sentences confirmed; coverAlt added to projects in CONTRACTS.md; provisional summaries supplied for all seven projects; Work with me areas for Part 6 are portfolio and credit analytics (including dashboards), finance automation, financial models (PLAN updated). Part 5 started together with the four Part 4 fixes.
 - [2026-11-28] Part 4 built (content-editor: home content, placeholder CV and cover; site-builder: home page and reusable project components). Reviewer PASS with 17 non-blocking findings (docs/reviews/part-4-2026-11-28.md). Deployed to the temporary URL (noindex) so the owner can review it. Waiting at the sign-off gate: visual direction, draft copy, and the questions in the review. Findings are routed after the owner answers, since several depend on his choices.
@@ -25,20 +27,130 @@ How to append: read the file, insert after this header, write it back. Never use
 - Project files: all seven are still placeholders (lorem ipsum `question` and body). To write per project: the real question and body copy, and a cover image with its `coverAlt`. The seven summaries are the owner's provisional ones of 28 Nov ("they will change as each project is built"). Titles are still drafts from PLAN section 6.
 - Portfolio Optimizer: app URL, repo URL, screenshots (with alt text) and the `dataNote` text. When the app URL exists the file switches to `status: live` (the build then requires the link and the `dataNote`).
 - Tools not decided yet: Reto Financiero (to be redesigned), credit portfolio analytics, debt markets. Their `tools` are empty.
-- Projects index and project page copy, drafts in `src/site.config.ts`, to approve or rewrite:
-  - Domain names for the filter: "Portfolio", "Credit", "Automation", "Modeling", "Education", "Trading".
-  - Filter labels: "All", "Domain", "Status".
-  - Projects index intro: "Every project has its own page, with the question behind it, how it works and what it leaves out."
-  - Message when no project matches the filters: "No projects match these filters yet."
-  - Closing questions on a project page (wording from the plan): "Hiring for this?" links to About with the label "About"; "Want this for your team?" links to Work with me with the label "Work with me". The targets and link labels are the draft part.
-  - Taken from the plan or from approved labels, listed so the owner sees them: index heading "Projects", data note heading "Data note", back link "All projects".
 - Home page, one thing to look at (approved as written, so not changed): the section title "What I’m building" is followed by the description "What I am building now. Each project goes live when you can open it.", which repeats the title.
 - New CV PDF (being prepared from the final LinkedIn profile). Until then `public/cv/cv-placeholder.pdf` stands in: one page that says it is a placeholder and points to LinkedIn.
 - Real articles (owner decides later; v1 uses one placeholder).
-- Which LinkedIn recommendations go on the site, and the recommenders' names as they appear on LinkedIn.
+- Part 6 copy (About, Work with me, Contact): every string below is a draft in `src/copy/`, to approve or rewrite. Career facts rest on the public LinkedIn profile only.
+  - About (`src/copy/about.ts`)
+    - Page title "About"; meta description "CFA charterholder in Mexico City working on credit portfolio analytics, financial models and finance automation. My story, skills, education and CV."
+    - Heading "About"; lead "I’m a CFA charterholder in Mexico City. My work sits between finance and data: credit portfolio analytics, financial models and automation."
+    - Story, heading "My story", link label "See the projects" (to Projects). Paragraphs:
+      - "I like problems that don’t have a tool yet. Before I build one, I want to understand the process from the inside: who decides what, and with which numbers. That habit comes from how I started."
+      - "In 2019 I joined PrimeiroPay early in its launch in Mexico, as a finance intern. My job was to match each day’s transactions against the bank files. Later I automated that reconciliation with Excel and VBA."
+      - "dLocal acquired PrimeiroPay’s business in 2021. I became an operations analyst there, and the main operations contact for Argentina, Colombia and Ecuador. In 2022 I moved to a new two-person Business Optimization team. There I worked on processing margins through cost modeling."
+      - "From 2022 to 2024 I was in Vancouver for a two-year co-op program, which I completed alongside my CFA exam preparation. I also worked in accounting there, as a bookkeeper at EnWave and in accounts payable at B2Gold. I earned the CFA charter in 2025."
+      - "At Nubank I was a business analyst in portfolio analytics, and the only finance profile on a team of engineers. I designed credit risk metrics for a new dashboard that covered Brazilian lending products and was later extended to Mexico. I also automated monthly credit monitoring reports for the lending teams."
+      - "Since August 2026 I’ve worked independently on financial models, credit portfolio analytics and finance automation. I build with coding agents such as Claude Code, and the finance logic and the structure still come first. The projects on this site are where that work is taking shape."
+    - Skills, heading "Skills", intro "The topics and tools I work with. The projects show how.". Groups (tools with an icon first, then plain text):
+      - "Finance": Financial modeling, Three-statement modeling, Credit risk, Vintage analysis, Cohort analysis, Portfolio optimization, Valuation, Forecasting
+      - "Data and tools": `python`, `sql`, `excel`, `vba`, `streamlit`, `scala`, `spark`, `databricks`, `looker`, `powerbi`, Claude Code, Git, GitHub, ETL, Data visualization
+      - "Payments and finance operations": Payment processing, Merchant acquiring, Cross-border payments, Chargebacks, Reconciliation, Accounts payable, QuickBooks, Sage X3
+    - Languages, heading "Languages": Spanish (Native or bilingual), English (Full professional), French (Professional working), Portuguese (Limited working)
+    - Education, heading "Education":
+      - Universidad Iberoamericana; Bachelor’s degree, Finance; 2016 to 2021; note "Full-tuition scholarship. Grade: 9.2/10."
+      - ILAC International College; Diploma, Sales and Marketing; 2022 to 2024; note "Two-year co-op program in Vancouver, completed alongside CFA exam preparation."
+      - Nueva Escuela Tecnológica; Technical High School Diploma, Information Technology Management; 2013 to 2016; note "Programming, databases and web design."
+    - Credentials, heading "Licenses and certifications": Chartered Financial Analyst (CFA Charter), CFA Institute, May 2025; DELF B2 (French), France Éducation international, Oct 2026; Google Advanced Data Analytics Professional Certificate, Google, Dec 2025; McKinsey.org Forward Program, McKinsey & Company, Jul 2025; Diplomado en Liderazgo Ignaciano Universitario Latinoamericano (PLIUL), AUSJAL, Dec 2020
+    - Testimonials, heading "What colleagues say", note "Recommendations from my LinkedIn profile, quoted as written.", link label "Read them on LinkedIn". The block is not shown: no recommendation is picked yet (see the next item).
+    - CV, heading "CV", text "Prefer a document? Here is my CV as a PDF.", link label "Download CV" (the placeholder PDF until the new CV arrives)
+    - To decide: keep or cut the two figures in the story (held in `context/part6-held-back.md`; the story currently states the work without them). Both are on the LinkedIn profile with the same scope.
+    - Left out on purpose, say if any should go in: the AFM exam and the CAIA, the hackathon award, the expert-network work, the Bancomext internship, volunteering and publications.
+  - Work with me (`src/copy/workWithMe.ts`)
+    - Page title "Work with me"; meta description "Three kinds of projects for fintechs, lenders and finance teams: portfolio and credit analytics, finance automation, and financial models."
+    - Heading "Work with me"; intro "I help fintechs, lenders and finance teams with three kinds of work. In all of them I begin with your process as it runs today. A tool only helps if it fits the way decisions are made."
+    - Labels of the three parts of an area: "The typical problem", "What you get", "How we work"
+    - Area "Portfolio and credit analytics"
+      - The typical problem: "Your loan book is growing and the totals look fine, but nobody can say how each cohort is really performing. Or the answer exists, spread across queries and spreadsheets that one person understands."
+      - What you get: "Portfolio metrics such as delinquency, roll rates and vintage curves, defined in writing and calculated on your data. They usually end up in a dashboard your team can open and question."
+      - How we work: "A remote project with a scope we agree on first. You keep the code, the metric definitions and a note on the data, the assumptions and what is left out."
+    - Area "Finance automation"
+      - The typical problem: "Someone on your team spends hours on the same reconciliation, report or invoice process, every day or every month. It works, but it depends on one person and a fragile spreadsheet."
+      - What you get: "The process automated in Python or Excel, with the checks of the manual version written into it. It comes with short documentation, so your team can run it and change it without me."
+      - How we work: "Remote. I ask to see the process done by hand first. Then I build it in steps you can test with your own files."
+    - Area "Financial models"
+      - The typical problem: "You need a model for a plan, a budget or a funding conversation, and the one you have is hard to trust. Some numbers are typed in, and nobody remembers where they came from."
+      - What you get: "A model in Excel or Python, for example a three-statement model, with the data and the assumptions in plain sight. You can change an assumption and follow what moves."
+      - How we work: "Remote. You receive the file or the code, with a short note on sources, assumptions and limits."
+    - Closing, heading "Have a problem like one of these?", text "Write me a few lines about it. I’ll reply by email, and if it helps we can set up a short call.", link label "Email me" (opens an email; there is no scheduling link)
+    - To decide: the first area is written about loan portfolios only. Say if "portfolio" should also cover investment portfolios; that text needs care with the rule that the site educates and does not advise.
+  - Contact (`src/copy/contact.ts`)
+    - Page title "Contact"; meta description "Write to Luis Cruz, CFA about a role or a project. Email, LinkedIn and GitHub."
+    - Heading "Contact"; text "Email is the best way to reach me. Tell me a little about the role or the project, and I’ll write back." "I work remotely, and I’m glad to hear from teams in Latin America, Canada, the US and Europe."
+    - Channels (label, link text): Email, joseluis.cruz201102@gmail.com; LinkedIn, linkedin.com/in/joseluiscruzbalderas; GitHub, github.com/Jluiscb100
+- LinkedIn recommendations: four candidates are held in `context/part6-held-back.md` (local only), none shown and none in tracked files. For each one the owner picks (`picked: true`): confirm the text against LinkedIn word for word, and give the recommender’s name and role as LinkedIn shows them. The profile notes give a role for three and only "direct manager" for the fourth; one is in Spanish and would be shown in Spanish. Unpicked candidates can be deleted from the file.
 
 ## site-builder
 
+- [2026-11-29] Owner decisions on the project pages applied, and Part 6 (About, Work with me, Contact) built (local only, not committed, not deployed, not reviewed; the Part 6 copy still waits for the owner).
+  - Project pages, owner decisions.
+    - Lorem ipsum hidden. For an entry with `placeholder: true` the page shows the header (status, domain, title, summary, tools), the line from `projectPages.page.placeholder`, the closing panels and the back link. No question, no body, no data note. An entry without the flag renders the full template. `PlaceholderNotice.astro` now reads the config string and is a calm line between two hairlines with the outlined dot of the "In construction" badge, in ink on the page background; the alert colors, the warning icon and the typed "Placeholder content" are gone.
+    - The question is the lead line right under the `h1` (heading font, medium weight, ink), before the summary; only for non-placeholder entries. The body has three `h2` sections.
+    - Brand logos: every icon on an action button is ink at rest and white on the violet hover fill; the label stays violet at rest. One rule in `ProjectActions.astro`, so the neutral glyphs (app window, spreadsheet) follow the same two states.
+    - Covers: new helper `coverOf()` in `src/lib/projects.ts` returns a cover only when it is not under `/images/placeholders/`. `ProjectCard`, `ProjectHeader` and `FeaturedProject` all use it, so cards show a cover once a real screenshot exists (seen with a temporary project) and nobody shows the placeholder image. The home's featured card dropped the placeholder cover: without a cover it puts the badge, title and summary on the left and the tools and button on the right.
+    - Header without a cover (review finding 6): from 1024px the title (and question) sit on the left and the summary, tools and buttons on the right, so the header spans the page. With a cover the text sits beside the image as before.
+    - Filter count: "Showing 3 of 7 projects" from `projectPages.index.count` (`one` when the total is 1, `other` otherwise); the script still updates only the shown number. The line stays `role="status"` in tabular figures.
+    - `prose.css`: the three `!important` overrides and the `pre span` rule are gone; `pre` is ink on a white card with a line border, `pre code` has no chip background.
+    - Review finding 7: `streamlitIcon` is exported from `toolIcons.ts`, so `actionIcons.ts` no longer needs the `&& toolIcons.streamlit` guard; the door panel and its pill link are now two components (`DoorPanel`, `DoorLink`) used by the home doors, the closing of a project page, the CV block and the Work with me call to action, so there is one copy of the signature element; the `coverAlt = ''` defaults are gone (one non-null assertion in `coverOf()`, where the schema guarantees the value).
+  - Part 6, pages: `src/pages/about.astro`, `src/pages/work-with-me.astro`, `src/pages/contact.astro`. Title and meta description from each copy file's `meta`. All copy comes from `src/copy/`; no copy is typed in a page or component.
+  - New components: `DoorPanel`, `DoorLink`, `Chip` (`ToolIcon` is now a `Chip` with an icon), `PageHeader` (the projects index uses it too), `PageSection`, `SkillGroup`, `LanguageList`, `EntryList`, `Testimonials`, `AreaCard`, `ChannelLink`. Changed helper: `resolveHref()` in `src/lib/links.ts` puts only root-relative paths under the base and leaves everything else as it is, so a `mailto:` link from the copy works.
+  - Design decisions.
+    - About reuses the layout of a project page: each `h2` under a short violet bar, in a left column from 1024px with the content beside it. The story comes first and is the longest block (18px, column of 44rem at most); the photo sits under the "My story" heading. Skills are three groups of chips, tools with their icon first and the rest as plain chips, no levels. Languages are a short grid (name, level). Education and certifications are rows separated by hairlines with the date on the right in tabular figures (under the title on a phone). The CV block closes the page as a violet door panel with one white pill; the link carries `data-placeholder` while the CV is the placeholder PDF.
+    - Testimonials: `Testimonials.astro` exists and renders only when `about.testimonials.items` is not empty. Today it renders nothing, no heading. It has never been seen with data.
+    - Work with me: three neutral cards side by side from 1024px. The cards share their rows (CSS subgrid), so "The typical problem", "What you get" and "How we work" start at the same height in all three and can be read across. Below 1024px the cards stack. The call to action is a blue door panel with the "Email me" pill.
+    - Contact: heading and paragraphs on the left, the three channels on the right as large card links (111px high), label above the address, an arrow (diagonal for the two external ones). An address wraps after a slash or before the @, not in the middle of a name. No icons: the icon set has no LinkedIn mark and three channels with two marks looked uneven. No form.
+    - One gradient surface per page (the header bar), one solid panel on About and one on Work with me, none on Contact. No aqua on the three pages.
+  - Iteration after the first screenshots: (1) on a phone the LinkedIn address broke in the middle of the name, so addresses now break after "/" and before "@"; (2) the channel label and address had no space between them in the markup, so the link name read "Emailjoseluis..."; a space was added; (3) the first full-page captures at 375 were cut at the right by the capture itself (the layout measured correct); the saved captures were retaken without a scrollbar.
+  - `npm run build` (defaults, exit 0, final state of `dist/`):
+    ```
+    10:59:34   ├─ /404.html (+15ms)
+    10:59:34   ├─ /about/index.html (+10ms)
+    10:59:34   ├─ /contact/index.html (+7ms)
+    10:59:34   ├─ /projects/portfolio-optimizer/index.html (+6ms)
+    10:59:34   ├─ /projects/three-statement-model/index.html (+6ms)
+    10:59:34   ├─ /projects/credit-portfolio-analytics/index.html (+4ms)
+    10:59:34   ├─ /projects/prelegal/index.html (+3ms)
+    10:59:34   ├─ /projects/reto-financiero/index.html (+4ms)
+    10:59:34   ├─ /projects/trading-workstation/index.html (+3ms)
+    10:59:34   ├─ /projects/debt-markets/index.html (+4ms)
+    10:59:34   ├─ /projects/index.html (+12ms)
+    10:59:35   ├─ /work-with-me/index.html (+10ms)
+    10:59:35   ├─ /index.html
+    10:59:35 [WARN] [content] The collection "articles" does not exist or is empty. Please check your content config file for errors.
+    10:59:35 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    10:59:35 [build] 13 page(s) built in 1.46s
+    10:59:35 [build] Complete!
+    ```
+  - `npx astro check` (exit 0):
+    ```
+    Result (58 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - Pages build (PowerShell, `SITE_URL=https://jluiscb100.github.io`, `BASE_PATH=/portfolio/`, exit 0, `13 page(s) built`, env vars cleared, default build left in `dist/`), read by script across the 13 HTML files.
+    - Internal link check: 20 distinct `href` and `src` values under `/portfolio/`, each looked up in `dist/`. One is missing: `/portfolio/articles/` (the nav link on every page; Part 7). `/about/`, `/work-with-me/`, `/contact/` and the CV PDF all exist, so the home doors, the closing panels and the rest of the nav resolve. No `href` or `src` outside the base; the others are `#main`, the canonicals, the mailto, LinkedIn and GitHub.
+    - Sitemap: 12 URLs, the nine from before plus `/portfolio/about/`, `/portfolio/contact/` and `/portfolio/work-with-me/`.
+    - 0 occurrences of "Lorem" (any case) and 0 of `#placeholder` in the HTML, CSS, JS, XML and text files of `dist/`. 0 "Placeholder content". 0 inline `style` attributes. Colors in the built CSS: the 13 palette values plus `#0000`. One `!important` left, the `[hidden]` rule in `global.css`.
+  - Browser (Playwright, Chromium, preview of the `/portfolio/` build, with a temporary non-placeholder project: `live`, question, four real links, data note, a real cover with alt text, a body with a link, inline code, a code block and a table).
+    - About, Work with me, Contact, a placeholder project page, the full template, the home and the index at 320, 375, 768 and 1440 (28 loads): all 200, no horizontal scroll, no element past the right edge, one `h1` each, no empty `section`, `ul`, `h2`, `h3` or `p` in `main`, 0 failed requests. The window had a classic scrollbar, so the layout widths were 305, 360, 753 and 1425.
+    - Headings. About: `h1` About; `h2` My story, Skills (`h3` per group), Languages, Education (`h3` per school), Licenses and certifications (`h3` per item), CV. Work with me: `h1`; one `h2` per area with three `h3` labels; `h2` for the call to action. Contact: `h1` only. Placeholder project: `h1`, then the two closing `h2`. Full template: `h1`; `h2` How it works, What it shows, Limits and next steps, Data note, and the two closing questions.
+    - Placeholder page: no question, no body, no data note; "Showing 8 of 8 projects" and, after pressing Credit, "Showing 2 of 8 projects" on the index (eight with the temporary project).
+    - Full template: the question under the title; cover `src` under the base with its alt text; the cover also on the temporary project's card and on no other card; `<pre tabindex="0"><code class="language-python">` drawn ink on white; table cells compute `tabular-nums`; the body link is under the base.
+    - Logo states, computed on the four action buttons: at rest label `#820AD1` and icon `#1A1A24` on `#FFFFFF` (7.21 and 17.25); on hover label and icon `#FFFFFF` on `#820AD1` (7.21 both). Hover and keyboard focus on "View code" seen in screenshots.
+    - Contrast, computed from rendered colors for every text node in `main` of the five pages: ink on background 16.58; ink on white 17.25; secondary on background 5.21; secondary on white 5.42; link blue on background 4.71; violet on background 6.93; white on violet and violet on white 7.21; white on `#1F6FD4` and `#1F6FD4` on white 4.90; ink on aqua (Live badge) 5.35; ink on `#F0EEF5` 15.00. Lowest is 4.71. The notice's dot and the channel arrows are violet shapes (6.93 and 7.21).
+    - Keyboard at 1440, stops inside `main`: About 2 (See the projects, Download CV), Work with me 1 (Email me), Contact 3 (the channels), placeholder project 3, full template 9 (back link, four buttons, body link, code block, two closing links). Every stop reports a solid 2px outline, violet on light surfaces and white inside a door panel. The ring on a contact card was seen in a screenshot; it follows the card radius.
+    - About: the CV link is `/portfolio/cv/cv-placeholder.pdf` (200, `application/pdf`); dates compute `tabular-nums`; the text "What colleagues say" is not on the page; the photo loads. Contact: `mailto:` for email, `rel="me noopener"` on LinkedIn and GitHub. Work with me: the three parts start at the same height in the three cards (measured), and "Email me" is the mailto.
+  - Screenshots (final state) are in the session scratchpad, local only: `about-1440.png`, `about-375.png`, `work-1440.png`, `work-375.png`, `contact-1440.png`, `project-placeholder-1440.png`, `project-full-1440.png`, plus 375 versions and the home and index.
+  - Cleanup: the temporary project file and its image folder are deleted, no `zz-tmp` in `src/`, `public/` or `dist/`; `.playwright-mcp/` deleted; preview server stopped. Mistake, corrected: the first preview was started without the base path, so every page of that first sweep was the 404 page; those measurements were thrown away and everything above comes from the preview started from PowerShell with the two variables set.
+  - Strings needed that do not exist: none for these pages. Two things for content-editor: `/images/placeholders/` is now written in two files (`src/content.config.ts` and `src/lib/projects.ts`); one exported constant, like `PLACEHOLDER_LINK`, would remove the second copy. The hidden ": <title>" after "View project" and the "<label>: <title>" names of the action buttons are still built in components.
+  - Open or uncertain.
+    - `Testimonials.astro` has not been rendered with a real item; look at it when the owner picks the first recommendation.
+    - A project card with a cover was seen once, with a made-up image; the first real screenshot deserves a look on the index and on the home.
+    - The home's featured card has no image until the optimizer has a real screenshot.
+    - Contact at 1440 is a short page with open space under the channels.
+    - The contact cards have no icons (see the design decisions); a LinkedIn mark would have to come from an approved source.
+    - `/articles/` in the nav still leads to the 404 page (Part 7).
+  - Not checked: Firefox, Safari, a real phone, a screen reader, 200% zoom (Part 8), GitHub Pages itself (nothing deployed), the mobile menu after this change (header untouched).
 - [2026-11-28] Part 4 home changes and fixes, and Part 5 (Projects index and project page) built (local only, not committed, not deployed, not reviewed).
   - Home, owner changes.
     - `Hero.astro` renders `home.eyebrow` ("Credit & Portfolio Analytics") where the name was; the `h1` is still the headline; the full name stays in the header.
@@ -304,6 +416,23 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## content-editor
 
+- [2026-11-29] Owner decisions on Part 5 applied, and Part 6 copy drafted (local only, not committed, not deployed, not reviewed; the copy waits for the owner).
+  - Part 5 decisions.
+    - `projectPages.page.placeholder` holds the approved line "This project is in construction. The full write-up arrives when it goes live." for site-builder to render on `placeholder: true` entries.
+    - The `## The question` section is gone from the seven project bodies. Three sections remain, in the contract's order. The `question` fields are still lorem ipsum, hidden while `placeholder: true`.
+    - `projectPages.index.count` holds the count phrase as two templates with `{shown}` and `{total}`: `one` "Showing {shown} of {total} project", `other` "Showing {shown} of {total} projects". The noun follows the total, so `one` applies only when the site has a single project ("Showing 1 of 1 project"); "Showing 1 of 7 projects" is the `other` form.
+    - All Part 5 labels are approved: the DRAFT comments are gone from `src/site.config.ts` and the strings are off "Pending owner input".
+    - Covers on cards: no field needed. The contract already says a card shows a cover only when it is a real screenshot.
+  - Part 6 copy, in the new `src/copy/` folder as typed objects: `about.ts` (`about`), `workWithMe.ts` (`workWithMe`), `contact.ts` (`contact`). Each has `meta.title` and `meta.description` for the layout. All of it is draft and listed under "Pending owner input".
+    - About: lead, story (six paragraphs), skills in three groups (tools as `labels.tools` keys, the rest plain text; no levels or ratings), languages, education, credentials, testimonials, CV link from `site.cv`.
+    - Testimonials: `about.testimonials.items` holds only recommendations with `picked: true`, so it is empty today and the block must not render. The four candidates sit in the file, quoted as the profile notes have them, with no names.
+    - Work with me: three areas, each with problem, deliverable and format, and a closing that opens an email. No prices, terms, client names, results or timelines.
+    - Contact: two sentences and three channels built from `site`. No phone, no form.
+    - No lorem ipsum on these pages. What is missing is left out and listed as pending.
+  - `npm run build` (exit 0): `10 page(s) built`, the seven project pages, the index, the home and the 404; the only warning is the empty `articles` collection. `npx astro check` (exit 0): `Result (44 files): 0 errors, 0 warnings, 0 hints`.
+  - Checked: 0 em or en dashes in `src/copy/`, `src/site.config.ts` and `src/content/`; 0 "DRAFT" in `src/site.config.ts`; 0 "The question" in `src/content/`; the three meta descriptions are 148, 138 and 78 characters.
+  - Not checked: the three pages do not exist yet, so the copy has not been read in place.
+  - For site-builder: `PlaceholderNotice.astro` still types "Placeholder content" and the filter line still shows "3 / 7"; both strings now exist in config. The comment on `projectPages.page.dataNote` now says three body headings.
 - [2026-11-28] Part 4 sign-off changes applied, review findings 6 and 8 fixed, and content prepared for Part 5 (local only, not committed, not reviewed).
   - Owner's home copy, now approved (the DRAFT marks are gone from `src/site.config.ts`): project door description is "Have financial data that should be answering more questions? I turn it into analysis, dashboards, models and automated processes. See how I can help, or write to me."; new `home.eyebrow` "Credit & Portfolio Analytics" (site-builder renders it in place of the name above the headline); `site.subline` ends at "...finance automation."; `home.inConstruction.heading` is "What I’m building" with a typographic apostrophe, as in the plan. The key `inConstruction` keeps its name so the home page does not break; `labels.status['in-construction']` stays "In construction".
   - Summaries: the owner's seven provisional summaries are written verbatim. Lengths: optimizer 151, three-statement model 136, credit portfolio analytics 128, Prelegal 136, Reto Financiero 75, trading workstation 124, debt markets 99. None is over 160.
@@ -441,6 +570,55 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## devops
 
+- [2026-11-29] Part 5 review findings 10 and 11 fixed in `astro.config.mjs` (local only, not committed, not pushed, not run in CI, not reviewed).
+  - What changed. Astro 7 renders Markdown with its own processor (Sätteri); `markdown.rehypePlugins` is deprecated and would need a second Markdown package. The config now passes one inline plugin (18 lines, `markdownFixes`) to `satteri({ hastPlugins })` and sets `markdown.syntaxHighlight: false`.
+    - Finding 10: in a Markdown body, an image `src` or a link `href` that starts with one `/` gets the base path in front. Left alone: external URLs, `#` anchors, `mailto:`, protocol-relative `//`, relative paths, and a path already under the base. With the default base `/` it changes nothing.
+    - Finding 11: no highlighter runs. A code block is `<pre tabindex="0"><code class="language-python">` (no class on `pre`; `<pre tabindex="0"><code>` when the block names no language); no `style`, no `shiki` or `astro-code` class, no `span` inside. The same plugin sets `tabindex="0"` on `pre`, which Shiki used to add, so the block stays keyboard-scrollable. Inline code is a bare `<code>`.
+  - Dependency: `@astrojs/markdown-satteri` pinned at `0.4.10` in `package.json`. It is the package Astro already installs and uses (same version in the lockfile before the change), declared now because the config imports `satteri()` from it. `npm install` reported "up to date, audited 277 packages"; the lockfile diff is one line (the root dependency list). No new package in `node_modules`.
+  - Proof, with a temporary project file (no `placeholder` flag, so the body renders whatever the page does with placeholders) holding the cases below, a `python` code block and a block with no language. Pages build from PowerShell (`SITE_URL=https://jluiscb100.github.io`, `BASE_PATH=/portfolio/`, exit 0, `11 page(s) built`), then the body of the built page, in source order:
+    ```
+    img src="/portfolio/images/placeholders/project-cover.svg"    from /images/placeholders/project-cover.svg
+    a href="/portfolio/projects/"                                 from /projects/
+    a href="/portfolio/cv/cv-placeholder.pdf"                     from /cv/cv-placeholder.pdf
+    a href="/portfolio/projects/"                                 from /portfolio/projects/ (not doubled)
+    img src="/portfolio/images/placeholders/project-cover.svg"    from /portfolio/images/... (not doubled)
+    a href="https://example.com/a"
+    a href="#how-it-works"
+    a href="mailto:someone@example.com"
+    a href="//example.com/b"
+    a href="other/page"
+    img src="https://example.com/x.png"
+    img src="/images/placeholders/project-cover.svg"              raw HTML <img> in the body: not changed
+    a href="/projects/"                                           raw HTML <a> in the body: not changed
+    <pre tabindex="0"><code class="language-python">def total(values: list[float]) -&gt; float:
+        # a comment
+        return sum(values) + 1
+    </code></pre>
+    <pre tabindex="0"><code>no language
+    </code></pre>
+    ```
+    `style="` attributes in the whole page: 0. Default build of the same file (env vars cleared, exit 0): the first three lines are `/images/placeholders/project-cover.svg`, `/projects/`, `/cv/cv-placeholder.pdf`, unprefixed; every other line identical.
+  - Final state: temporary file deleted (it was a new file; no existing content file was touched by me), env vars cleared, `dist/` is a default build (canonical `http://localhost:4321/`, no `zz-tmp`).
+    ```
+    [build] 10 page(s) built in 1.20s
+    [build] Complete!
+    ```
+    `npx astro check` (exit 0):
+    ```
+    Result (41 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - For site-builder: the three `!important` rules in `src/styles/prose.css` no longer have anything to override. Selectors that rely on `.astro-code` or `.shiki`, if any, match nothing now; style `pre` and `pre code`. The `pre` keeps its `tabindex`, so it still takes focus.
+  - For content-editor: write body images and internal links root-relative (`/images/projects/<slug>/shot.png`, `/projects/`), in Markdown syntax. Raw HTML `<img>` or `<a>` in a body is not rewritten.
+  - Open or uncertain.
+    - Raw HTML in a body is outside the plugin (shown above). Not needed today; a content rule covers it.
+    - A real page whose path starts with the base name (a page `/portfolio/...` on a site served under `/portfolio/`) would be read as already prefixed and left alone. No such page exists or is planned.
+    - The exact pin: Astro asks for `^0.4.10`. If a later Astro needs a newer one, bump both together, otherwise npm installs two copies.
+    - Only `.md` content was tested. MDX is not installed.
+    - Not viewed in a browser, not deployed: the 404 from the review was not replayed in a preview; the proof is the `src` and `href` in the built HTML.
+    - While logging this, my insert script first picked up a stale file from an earlier session and put a copy of the old "Part 2 phase C" entry at the top of this section; the copy was removed at once (the section then matched its previous text) and this entry was inserted.
 - [2026-11-28] Part 2 review fixes N6 (Commands sentence) and N11 (workflow order) done locally: not committed, not pushed, the reordered workflow has not run yet.
   - `.github/workflows/deploy.yml` (N11): `npm ci` and `npx astro check` now run before `actions/configure-pages`; the build stays after it because it reads `steps.pages.outputs.origin` and `base_path`. Step order in the `build` job: checkout, setup-node, `npm ci`, `npx astro check`, configure-pages, `npm run build`, upload-pages-artifact. Nothing else changed (two lines moved). A Pages problem now fails after install and type check have reported.
   - Validation: parsed with the `yaml` package already in `node_modules` (no install); top-level keys `name`, `on`, `permissions`, `concurrency`, `jobs`; jobs `build`, `deploy`; the seven steps in the order above, with `id: pages` still on the configure-pages step and the build `env` unchanged. Not run in CI: that needs a push. No local build was run (site-builder is the only one building in this round).
@@ -534,6 +712,16 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## reviewer
 
+- [2026-11-29] Part 6 (About, Work with me, Contact), the owner decisions on Part 5 and the two devops fixes: PASS. No blocking findings, 19 non-blocking. Report: `docs/reviews/part-6-2026-11-29.md`. Reviewed the uncommitted working tree on top of `2d8f3c2`. The part closes only when the owner approves the copy.
+  - Run by the reviewer: `npm run build` exit 0 (13 pages), `npx astro check` exit 0 (58 files, 0 errors, 0 warnings, 0 hints), Pages build from PowerShell exit 0 with every internal `href` and `src` under `/portfolio/` and present in `dist/` except `/portfolio/articles/` (Part 7), sitemap 12 URLs, 0 lorem ipsum, 0 `#placeholder`, 0 dashes, 0 inline styles, only palette colors. Chromium at 320, 375, 768, 1440 on seven pages (28 loads): no horizontal scroll, one `h1` each, no empty elements. Keyboard, headings, link names, mailto and contrast of the new pairs checked.
+  - Owner decisions on Part 5: each applied exactly (the line character for character, question as lead under the title, three body sections, ink and white logos, covers only for real screenshots, count phrase, labels approved). Dropping the placeholder cover from the featured card is the right call.
+  - Devops fixes: findings 10 and 11 of the Part 5 review closed, verified with a temporary non-placeholder project (Markdown links and images go under the base, external, anchor, mailto and relative ones are left alone, `pre` keeps `tabindex`, no highlighter output). The direct dependency is correct; the plugin is the simplest correct solution, with two small notes.
+  - Copy: fact-checked sentence by sentence against the LinkedIn profile notes. Nothing invented, no result, client, number, timeline or advice; the remaining employer details are all on the public profile. Four sentences are flagged as slightly stronger than the source or as engagement terms (review section D). Voice: truthful and plain, but the story is a chronology and is flat without the two figures.
+  - Fix before the owner reads and before the commit (finding 1): the "Pending owner input" list still quotes the story with the two removed figures and says the recommendation candidates are in `src/copy/about.ts`.
+  - Testimonials block exercised with two temporary items (one without a name, one in Spanish) and removed; it renders nothing while empty.
+  - For the owner: eight questions at the end of the review (the copy itself, the two figures, one concrete story, engagement terms on Work with me, recommendations, language levels, the lorem ipsum rule against the Part 7 article, what was left out of About).
+  - Left behind: nothing. Temporary files removed, default build in `dist/`, env vars cleared, preview stopped; `git status` and the hashes of all changed files match the snapshot taken at the start, apart from this entry and the review file.
+  - Not covered: Firefox, Safari, a real phone, a screen reader, 200% zoom, GitHub Pages itself, the LinkedIn profile online (checked against the local copy).
 - [2026-11-28] Part 5 (Projects and project page) and the Part 4 sign-off changes: PASS. No blocking findings, 15 non-blocking. Report: `docs/reviews/part-5-2026-11-28.md`. Reviewed the uncommitted working tree on top of `771c4fb`.
   - Run by the reviewer: `npm run build` exit 0 (10 pages), `npx astro check` exit 0 (41 files, 0 errors, 0 warnings, 0 hints), Pages build from PowerShell exit 0 with every `href`, `src` and font `url()` under `/portfolio/`, sitemap 9 URLs, 0 `#placeholder`, only the 13 palette values in built CSS, HTML and SVG. Chromium at 320, 375, 768, 1440 on the home, the index, the optimizer page and two temporary project pages: no horizontal scroll, one `h1`, no empty element in `main`.
   - Owner's sign-off: every item applied exactly (door sentence, label above the headline, subline, section title with badges unchanged, SQL and Excel icons, `coverAlt` row and rule, Work with me areas in PLAN). The seven summaries are verbatim (compared by script). Nothing added beyond the sign-off.

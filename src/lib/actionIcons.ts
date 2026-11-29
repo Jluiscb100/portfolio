@@ -4,7 +4,7 @@
 // glyphs drawn for this site.
 
 import type { Project } from './projects';
-import { spreadsheetIcon, toolIcons } from './toolIcons';
+import { spreadsheetIcon, streamlitIcon } from './toolIcons';
 import { labels } from '../site.config';
 
 export type LinkField = keyof typeof labels.projectLinks;
@@ -23,5 +23,5 @@ export function actionIcon(field: LinkField, project: Project): string {
   if (field === 'repoUrl') return github;
   if (field === 'excelUrl') return spreadsheetIcon;
   if (field === 'videoUrl') return youtube;
-  return project.data.tools.includes('streamlit') && toolIcons.streamlit ? toolIcons.streamlit : appWindow;
+  return project.data.tools.includes('streamlit') ? streamlitIcon : appWindow;
 }

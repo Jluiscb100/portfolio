@@ -1,0 +1,51 @@
+---
+// Contact: a few lines and the three channels as large links. No form.
+// All copy comes from src/copy/contact.ts.
+import ChannelLink from '../components/ChannelLink.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { contact } from '../copy/contact';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { meta, heading, paragraphs, channels } = contact;
+const [lead, ...rest] = paragraphs;
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <div class="container contact">
+    <PageHeader heading={heading} lead={lead}>
+      {rest.map((paragraph) => <p>{paragraph}</p>)}
+    </PageHeader>
+
+    <ul class="channels">
+      {
+        channels.map((channel) => (
+          <li>
+            <ChannelLink channel={channel} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7) var(--space-4);
+  }
+
+  .channels {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 64rem) {
+    .contact {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+</style>

@@ -13,3 +13,13 @@ export async function getProjects(): Promise<Project[]> {
 export function projectPath(project: Project): string {
   return `/projects/${project.id}/`;
 }
+
+// Stand-in images live here (docs/CONTRACTS.md); a card or a header never shows one.
+const PLACEHOLDER_IMAGES = '/images/placeholders/';
+
+/** The cover to show: a real screenshot only. The schema requires coverAlt with a cover. */
+export function coverOf(project: Project): { src: string; alt: string } | undefined {
+  const { cover, coverAlt } = project.data;
+  if (!cover || cover.startsWith(PLACEHOLDER_IMAGES)) return undefined;
+  return { src: cover, alt: coverAlt! };
+}

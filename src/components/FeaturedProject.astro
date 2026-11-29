@@ -1,6 +1,7 @@
 ---
-// The featured project as a wide card: cover on one side, the facts on the other.
-import { projectPath, type Project } from '../lib/projects';
+// The featured project as a wide card: the facts, and the cover beside them
+// when it is a real screenshot.
+import { coverOf, projectPath, type Project } from '../lib/projects';
 import { withBase } from '../lib/withBase';
 import { home } from '../site.config';
 import Cover from './Cover.astro';
@@ -13,27 +14,32 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, status, tools, cover, coverAlt = '' } = project.data;
+const { title, summary, status, tools } = project.data;
+const cover = coverOf(project);
 ---
 
 <article class:list={['featured', { 'with-cover': cover }]}>
   {
     cover && (
       <div class="media">
-        <Cover src={cover} alt={coverAlt} />
+        <Cover src={cover.src} alt={cover.alt} />
       </div>
     )
   }
   <div class="body">
-    <StatusBadge status={status} />
-    <h3>{title}</h3>
-    <p class="summary">{summary}</p>
-    <ToolList tools={tools} />
-    <div class="links">
-      <a class="button" href={withBase(projectPath(project))}>
-        {home.featured.cta}<span class="visually-hidden">: {title}</span>
-      </a>
-      <ProjectActions project={project} />
+    <div class="intro">
+      <StatusBadge status={status} />
+      <h3>{title}</h3>
+      <p class="summary">{summary}</p>
+    </div>
+    <div class="more">
+      <ToolList tools={tools} />
+      <div class="links">
+        <a class="button" href={withBase(projectPath(project))}>
+          {home.featured.cta}<span class="visually-hidden">: {title}</span>
+        </a>
+        <ProjectActions project={project} />
+      </div>
     </div>
   </div>
 </article>
@@ -52,11 +58,17 @@ const { title, summary, status, tools, cover, coverAlt = '' } = project.data;
   }
 
   .body {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .intro,
+  .more {
     display: flex;
     flex-direction: column;
     align-items: start;
     gap: var(--space-4);
-    padding: var(--space-5);
   }
 
   h3 {
@@ -65,6 +77,7 @@ const { title, summary, status, tools, cover, coverAlt = '' } = project.data;
   }
 
   .summary {
+    max-width: 38rem;
     color: var(--color-text-secondary);
     font-size: var(--text-lg);
   }
@@ -73,12 +86,14 @@ const { title, summary, status, tools, cover, coverAlt = '' } = project.data;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
-    margin-top: auto;
-    padding-top: var(--space-2);
   }
 
-  /* Wide screens: the cover keeps its 16:9 shape as a framed image beside the text. */
   @media (min-width: 56rem) {
+    .body {
+      padding: var(--space-7);
+    }
+
+    /* With a cover: a framed 16:9 image beside the text. */
     .with-cover {
       grid-template-columns: 1.3fr 1fr;
       align-items: center;
@@ -91,12 +106,15 @@ const { title, summary, status, tools, cover, coverAlt = '' } = project.data;
       border-radius: var(--radius-md);
     }
 
-    .body {
-      padding: var(--space-7);
+    /* Without one: the text on the left, tools and buttons on the right. */
+    .featured:not(.with-cover) .body {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: var(--space-7);
     }
 
-    .links {
-      margin-top: 0;
+    .featured:not(.with-cover) .more {
+      align-items: end;
     }
   }
 </style>

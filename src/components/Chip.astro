@@ -1,0 +1,25 @@
+---
+// A small neutral chip: a tool, a skill. An icon inside it is drawn in gray.
+---
+
+<span class="chip"><slot /></span>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.3rem var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: 1.4;
+  }
+
+  .chip :global(svg) {
+    color: var(--color-text-secondary);
+  }
+</style>

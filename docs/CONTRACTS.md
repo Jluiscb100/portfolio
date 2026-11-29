@@ -19,6 +19,7 @@ portfolio/
 │  ├─ favicon.png          PNG fallback for browsers without SVG favicon support
 │  └─ robots.txt
 ├─ src/
+│  ├─ copy/                 page copy for About, Work with me and Contact (content-editor)
 │  ├─ content/
 │  │  ├─ projects/          one .md per project
 │  │  └─ articles/          one .md per article
@@ -27,7 +28,7 @@ portfolio/
 │  ├─ layouts/
 │  ├─ lib/                  helpers that are not components (e.g., the base-path helper)
 │  ├─ pages/                index, projects/, articles/, about, work-with-me, contact, 404
-│  ├─ styles/               tokens.css, global.css
+│  ├─ styles/               tokens.css, global.css, prose.css
 │  └─ site.config.ts        name, links, nav, CTA texts, noindex flag
 ├─ astro.config.mjs
 ├─ package.json
@@ -41,7 +42,7 @@ portfolio/
 |---|---|---|---|
 | title | string | yes | Project name |
 | summary | string, max 160 | yes | Card and meta description |
-| question | string | yes | The business problem in one sentence |
+| question | string | yes | The business problem in one sentence. Shown as the lead line under the title on the project page |
 | domain | enum: portfolio, credit, automation, modeling, education, trading | yes | Filter |
 | status | enum: live, in-construction, planned | yes | Badge and filter |
 | audience | enum: hiring, clients, both | yes | Which door features it |
@@ -52,7 +53,7 @@ portfolio/
 | excelUrl | url | no | Download Excel |
 | videoUrl | url | no | Watch video |
 | dataNote | string | yes if live | Data source and confidentiality |
-| cover | image path | no | Card and header image |
+| cover | image path | no | Card and header image. Cards show it only when it is a real screenshot, not a placeholder image |
 | coverAlt | string | yes if cover | Alt text for the cover (empty string only for a decorative placeholder image) |
 | order | number | no | Manual sort |
 | date | date | yes | The date the project was added to the site |
@@ -64,7 +65,9 @@ Rule: if `status` is `live`, `appUrl` or `repoUrl` is required and `dataNote` is
 
 Format rules for both collections: an image path is a root-relative path to a file under `public/images/` (for example `/images/projects/<slug>/cover.png`); dates are written unquoted as `YYYY-MM-DD`; required text cannot be empty; unknown or misspelled fields fail the build. The file name is the URL slug.
 
-Body (Markdown) sections, in this order: `## The question`, `## How it works`, `## What it shows`, `## Limits and next steps`.
+Body (Markdown) sections, in this order: `## How it works`, `## What it shows`, `## Limits and next steps`. The question is not repeated in the body; it comes from the `question` field.
+
+While a project has `placeholder: true`, its page shows the header (title, summary, status, tools) and one line in place of the lead and the body: "This project is in construction. The full write-up arrives when it goes live." Lorem ipsum is never shown on the site.
 
 ## Collection `articles`
 

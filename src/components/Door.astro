@@ -1,10 +1,8 @@
 ---
 // One of the two doors of the home page: a reader, a sentence and where to go.
-// Hiring is violet and clients is blue: the two poles of the brand, side by side.
-// A link to a stand-in target (the placeholder CV) works like any other and carries
-// data-placeholder in the markup, so it can be found before the release.
-import { isExternal, resolveHref } from '../lib/links';
 import type { Door } from '../site.config';
+import DoorLink from './DoorLink.astro';
+import DoorPanel from './DoorPanel.astro';
 
 interface Props {
   door: Door;
@@ -13,60 +11,20 @@ interface Props {
 const { door } = Astro.props;
 ---
 
-<section class={`door ${door.id}`} aria-labelledby={`door-${door.id}`}>
-  <h2 id={`door-${door.id}`}>{door.label}</h2>
+<DoorPanel id={door.id} heading={door.label} headingId={`door-${door.id}`}>
   <p>{door.description}</p>
   <ul>
     {
       door.links.map((link) => (
         <li>
-          <a
-            class="door-link"
-            data-placeholder={link.placeholder}
-            href={resolveHref(link.href)}
-            rel={isExternal(link.href) ? 'noopener' : undefined}
-          >
-            {link.label}
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-              <path
-                d={isExternal(link.href) ? 'M5 11l6-6M6 5h5v5' : 'M3 8h10M9 4l4 4-4 4'}
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </a>
+          <DoorLink link={link} />
         </li>
       ))
     }
   </ul>
-</section>
+</DoorPanel>
 
 <style>
-  .door {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-5);
-    border-radius: var(--radius-lg);
-    background: var(--door-color);
-    color: var(--color-surface);
-  }
-
-  .hiring {
-    --door-color: var(--color-brand);
-  }
-
-  .clients {
-    --door-color: var(--color-cfa-text);
-  }
-
-  h2 {
-    font-size: var(--text-2xl);
-  }
-
   p {
     max-width: 30rem;
   }
@@ -78,39 +36,5 @@ const { door } = Astro.props;
     margin-top: auto;
     padding: var(--space-3) 0 0;
     list-style: none;
-  }
-
-  .door-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
-    background: var(--color-surface);
-    border: 1.5px solid var(--color-surface);
-    border-radius: var(--radius-pill);
-    color: var(--door-color);
-    font-weight: var(--weight-bold);
-    text-decoration: none;
-    transition: transform 0.15s ease;
-  }
-
-  .door-link:hover {
-    transform: translateY(-2px);
-  }
-
-  .door-link:focus-visible {
-    outline-color: var(--color-surface);
-  }
-
-  @media (min-width: 48rem) {
-    .door {
-      padding: var(--space-6);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .door-link {
-      transition: none;
-    }
   }
 </style>

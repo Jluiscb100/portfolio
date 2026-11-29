@@ -1,0 +1,79 @@
+---
+// A list of dated entries (education, certifications): title, one line of
+// detail, an optional note, and the date in tabular figures.
+interface Props {
+  items: { title: string; detail: string; date: string; note?: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="entries">
+  {
+    items.map((item) => (
+      <li>
+        <h3>{item.title}</h3>
+        <p class="date tabular">{item.date}</p>
+        <p class="detail">{item.detail}</p>
+        {item.note && <p class="note">{item.note}</p>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .entries {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+
+  li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    letter-spacing: -0.01em;
+  }
+
+  .date,
+  .note {
+    color: var(--color-text-secondary);
+  }
+
+  .date {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  @media (min-width: 40rem) {
+    li {
+      grid-template-columns: 1fr auto;
+      column-gap: var(--space-5);
+    }
+
+    .date {
+      grid-column: 2;
+      grid-row: 1;
+      padding-top: 0.2em;
+      white-space: nowrap;
+    }
+
+    .detail,
+    .note {
+      grid-column: 1;
+    }
+  }
+</style>

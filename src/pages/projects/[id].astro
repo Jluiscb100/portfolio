@@ -30,11 +30,18 @@ const { back } = projectPages.page;
   <article class="container project">
     <a class="back-link" href={resolveHref(back.href)}>{back.label}</a>
     <ProjectHeader project={project} />
-    {placeholder && <PlaceholderNotice />}
-    <Prose sectioned>
-      <Content />
-    </Prose>
-    {dataNote && <DataNote note={dataNote} />}
+    {
+      placeholder ? (
+        <PlaceholderNotice />
+      ) : (
+        <>
+          <Prose sectioned>
+            <Content />
+          </Prose>
+          {dataNote && <DataNote note={dataNote} />}
+        </>
+      )
+    }
     <ClosingCta audience={audience} />
   </article>
 </BaseLayout>

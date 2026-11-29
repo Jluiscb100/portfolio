@@ -1,5 +1,6 @@
 ---
 // Projects index: every published project as a card, with filters by domain and status.
+import PageHeader from '../../components/PageHeader.astro';
 import ProjectFilters from '../../components/ProjectFilters.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -12,10 +13,7 @@ const { heading, intro } = projectPages.index;
 
 <BaseLayout title={heading} description={intro}>
   <section class="container projects">
-    <header>
-      <h1>{heading}</h1>
-      <p class="intro">{intro}</p>
-    </header>
+    <PageHeader heading={heading} lead={intro} />
     <ProjectFilters projects={projects} />
     <ProjectGrid projects={projects} heading="h2" />
   </section>
@@ -26,16 +24,7 @@ const { heading, intro } = projectPages.index;
     padding-block: var(--space-7) var(--space-4);
   }
 
-  header {
-    display: grid;
-    gap: var(--space-4);
+  .projects > :global(.page-header) {
     margin-bottom: var(--space-6);
-  }
-
-  .intro {
-    max-width: 40rem;
-    color: var(--color-text-secondary);
-    font-size: var(--text-xl);
-    line-height: 1.45;
   }
 </style>

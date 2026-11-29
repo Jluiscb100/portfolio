@@ -1,7 +1,7 @@
 // Single source for the owner's identity, contact links, top navigation and
 // page copy. Paths are root-relative with no base prefix; pages add the base
-// with withBase(). Strings marked DRAFT wait for the owner's approval (listed
-// under "Pending owner input" in docs/STATUS.md); the rest is approved.
+// with withBase(). Every string here is approved by the owner. The copy of
+// About, Work with me and Contact lives in src/copy/.
 
 // The stand-in for a link that does not exist yet. Allowed only in a content
 // file marked `placeholder: true`; never render a link that has this value.
@@ -61,7 +61,6 @@ export const labels = {
     'in-construction': 'In construction',
     planned: 'Planned',
   },
-  // DRAFT (all six)
   domains: {
     portfolio: 'Portfolio',
     credit: 'Credit',
@@ -157,11 +156,18 @@ export type ProjectPages = {
     // `all` is the option that clears a filter; `domain` and `status` name the
     // two filter groups. Option names come from labels.domains and labels.status.
     filters: { all: string; domain: string; status: string };
+    // The line that counts the filtered list, for example "Showing 3 of 7
+    // projects". Replace {shown} and {total} with the two numbers. The noun
+    // follows the total: use `one` only when the total is 1, `other` otherwise.
+    count: { one: string; other: string };
     // Shown when no project matches the chosen filters.
     empty: string;
   };
   page: {
-    // Heading of the data note. The four body headings come from the Markdown.
+    // The single line a project page shows in place of the lead and the body
+    // while its entry has `placeholder: true` (docs/CONTRACTS.md).
+    placeholder: string;
+    // Heading of the data note. The three body headings come from the Markdown.
     dataNote: string;
     back: Link;
     // Closing calls to action, one per door. `id` matches a project's
@@ -170,26 +176,25 @@ export type ProjectPages = {
   };
 };
 
-// Projects index and project page (docs/PLAN.md sections 2 and 4). The two
-// closing questions and "Data note" come from the plan; "Projects" and the
-// link labels repeat approved labels.
+// Projects index and project page (docs/PLAN.md sections 2 and 4). Approved
+// by the owner on 29 Nov 2026.
 export const projectPages: ProjectPages = {
   index: {
     heading: 'Projects',
-    // DRAFT
     intro: 'Every project has its own page, with the question behind it, how it works and what it leaves out.',
-    // DRAFT (all three)
     filters: { all: 'All', domain: 'Domain', status: 'Status' },
-    // DRAFT
+    count: {
+      one: 'Showing {shown} of {total} project',
+      other: 'Showing {shown} of {total} projects',
+    },
     empty: 'No projects match these filters yet.',
   },
   page: {
+    placeholder: 'This project is in construction. The full write-up arrives when it goes live.',
     dataNote: 'Data note',
     back: { label: 'All projects', href: '/projects/' },
     closing: [
-      // DRAFT: the target and its label (the same link as in the Hiring door).
       { id: 'hiring', question: 'Hiring for this?', link: { label: 'About', href: '/about/' } },
-      // DRAFT: the target and its label (the same link as in the other door).
       {
         id: 'clients',
         question: 'Want this for your team?',

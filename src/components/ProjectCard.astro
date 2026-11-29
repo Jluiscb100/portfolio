@@ -1,8 +1,10 @@
 ---
-// A project as a card: status, domain, title, summary and tools. The whole card is one link to the project page.
-import { projectPath, type Project } from '../lib/projects';
+// A project as a card: cover (a real screenshot only), status, domain, title,
+// summary and tools. The whole card is one link to the project page.
+import { coverOf, projectPath, type Project } from '../lib/projects';
 import { withBase } from '../lib/withBase';
 import { labels } from '../site.config';
+import Cover from './Cover.astro';
 import StatusBadge from './StatusBadge.astro';
 import ToolList from './ToolList.astro';
 
@@ -14,16 +16,26 @@ interface Props {
 
 const { project, heading: Heading = 'h3' } = Astro.props;
 const { title, summary, status, domain, tools } = project.data;
+const cover = coverOf(project);
 ---
 
 <article class="card">
-  <p class="meta">
-    <StatusBadge status={status} />
-    <span class="domain">{labels.domains[domain]}</span>
-  </p>
-  <Heading class="title"><a href={withBase(projectPath(project))}>{title}</a></Heading>
-  <p class="summary">{summary}</p>
-  <ToolList tools={tools} />
+  {
+    cover && (
+      <div class="media">
+        <Cover src={cover.src} alt={cover.alt} />
+      </div>
+    )
+  }
+  <div class="body">
+    <p class="meta">
+      <StatusBadge status={status} />
+      <span class="domain">{labels.domains[domain]}</span>
+    </p>
+    <Heading class="title"><a href={withBase(projectPath(project))}>{title}</a></Heading>
+    <p class="summary">{summary}</p>
+    <ToolList tools={tools} />
+  </div>
 </article>
 
 <style>
@@ -31,10 +43,7 @@ const { title, summary, status, domain, tools } = project.data;
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: start;
-    gap: var(--space-3);
     height: 100%;
-    padding: var(--space-5);
     background: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
@@ -46,6 +55,23 @@ const { title, summary, status, domain, tools } = project.data;
   .card:hover {
     border-color: var(--color-brand);
     transform: translateY(-2px);
+  }
+
+  /* The image follows the top corners of the card. The card itself does not
+     clip, so the focus ring around it stays visible. */
+  .media {
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-line);
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-3);
+    padding: var(--space-5);
   }
 
   .meta {
@@ -75,7 +101,7 @@ const { title, summary, status, domain, tools } = project.data;
     text-decoration: none;
   }
 
-  /* -1px: out to the card's border edge, so the focus ring follows its corners. */
+  /* -1px: out to the border edge of the card, so the focus ring follows its corners. */
   .title a::after {
     content: '';
     position: absolute;
@@ -97,7 +123,7 @@ const { title, summary, status, domain, tools } = project.data;
   }
 
   /* Tools sit at the bottom so rows of cards line up. */
-  .card > :global(.tools) {
+  .body > :global(.tools) {
     margin-top: auto;
     padding-top: var(--space-2);
   }

@@ -1,0 +1,109 @@
+---
+// About: the story first, then the facts (skills, languages, education,
+// certifications) and the CV. All copy comes from src/copy/about.ts.
+import DoorLink from '../components/DoorLink.astro';
+import DoorPanel from '../components/DoorPanel.astro';
+import EntryList from '../components/EntryList.astro';
+import LanguageList from '../components/LanguageList.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PageSection from '../components/PageSection.astro';
+import SkillGroup from '../components/SkillGroup.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { about } from '../copy/about';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolveHref } from '../lib/links';
+import { withBase } from '../lib/withBase';
+import { site } from '../site.config';
+
+const { meta, heading, lead, story, skills, languages, education, credentials, testimonials, cv } = about;
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <div class="container about">
+    <PageHeader heading={heading} lead={lead} />
+
+    <PageSection heading={story.heading} id="story">
+      <img
+        slot="aside"
+        class="photo"
+        src={withBase(site.photo.path)}
+        width={site.photo.width}
+        height={site.photo.height}
+        alt={site.photo.alt}
+      />
+      <div class="story">
+        {story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <p><a class="arrow-link" href={resolveHref(story.link.href)}>{story.link.label}</a></p>
+      </div>
+    </PageSection>
+
+    <PageSection heading={skills.heading} id="skills">
+      <p class="intro">{skills.intro}</p>
+      {skills.groups.map((group) => <SkillGroup group={group} />)}
+    </PageSection>
+
+    <PageSection heading={languages.heading} id="languages">
+      <LanguageList items={languages.items} />
+    </PageSection>
+
+    <PageSection heading={education.heading} id="education">
+      <EntryList
+        items={education.items.map((item) => ({
+          title: item.school,
+          detail: item.degree,
+          date: item.years,
+          note: item.note,
+        }))}
+      />
+    </PageSection>
+
+    <PageSection heading={credentials.heading} id="credentials">
+      <EntryList
+        items={credentials.items.map((item) => ({ title: item.name, detail: item.issuer, date: item.date }))}
+      />
+    </PageSection>
+
+    {testimonials.items.length > 0 && <Testimonials testimonials={testimonials} />}
+
+    <DoorPanel id="hiring" heading={cv.heading} headingId="cv">
+      <p>{cv.text}</p>
+      <DoorLink link={cv.link} />
+    </DoorPanel>
+  </div>
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-7) var(--space-4);
+  }
+
+  .about > :global(*) {
+    min-width: 0;
+  }
+
+  .photo {
+    width: 9rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  .story {
+    display: grid;
+    gap: var(--space-4);
+    font-size: var(--text-lg);
+  }
+
+  .intro {
+    color: var(--color-text-secondary);
+  }
+
+  @media (min-width: 64rem) {
+    .photo {
+      width: 100%;
+    }
+  }
+</style>

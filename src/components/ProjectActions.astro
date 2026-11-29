@@ -47,4 +47,13 @@ const actions = fields
     padding: 0;
     list-style: none;
   }
+
+  /* Brand marks are not recolored: ink at rest, white on the violet hover fill. */
+  .actions :global(svg) {
+    color: var(--color-ink);
+  }
+
+  .actions a:hover :global(svg) {
+    color: inherit;
+  }
 </style>

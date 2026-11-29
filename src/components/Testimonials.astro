@@ -1,0 +1,78 @@
+---
+// LinkedIn recommendations, quoted exactly, with a link to the source.
+// The page renders this only when there is at least one item.
+import type { About } from '../copy/about';
+import PageSection from './PageSection.astro';
+
+interface Props {
+  testimonials: About['testimonials'];
+}
+
+const { heading, note, source, items } = Astro.props.testimonials;
+---
+
+<PageSection heading={heading} id="testimonials">
+  <p class="note">{note}</p>
+  <ul>
+    {
+      items.map((item) => (
+        <li>
+          <figure>
+            <blockquote lang={item.lang}>{item.quote}</blockquote>
+            <figcaption>
+              {item.name && <span class="name">{item.name}</span>}
+              <span>{item.role}</span>
+              <span>{item.relationship}</span>
+              <span class="tabular">{item.date}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+  <p><a href={source.href} rel="noopener">{source.label}</a></p>
+</PageSection>
+
+<style>
+  .note,
+  figcaption {
+    color: var(--color-text-secondary);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  figure {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  /* pre-line: a recommendation keeps its own paragraphs. */
+  blockquote {
+    margin: 0;
+    font-size: var(--text-lg);
+    white-space: pre-line;
+  }
+
+  figcaption {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+  }
+
+  .name {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+  }
+</style>

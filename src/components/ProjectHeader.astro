@@ -1,7 +1,8 @@
 ---
-// Top of a project page: status, domain, title, summary, tools, action buttons,
-// and the cover when the project has one.
-import type { Project } from '../lib/projects';
+// Top of a project page: status, domain, title, the question as the lead line,
+// summary, tools, action buttons, and the cover when it is a real screenshot.
+// A placeholder entry shows no question (docs/CONTRACTS.md).
+import { coverOf, type Project } from '../lib/projects';
 import { labels } from '../site.config';
 import Cover from './Cover.astro';
 import ProjectActions from './ProjectActions.astro';
@@ -13,41 +14,49 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, status, domain, tools, cover, coverAlt = '' } = project.data;
+const { title, question, summary, status, domain, tools, placeholder } = project.data;
+const cover = coverOf(project);
 ---
 
 <header class:list={['project-header', { 'with-cover': cover }]}>
   <div class="text">
-    <p class="meta">
-      <StatusBadge status={status} />
-      <span class="domain">{labels.domains[domain]}</span>
-    </p>
-    <h1>{title}</h1>
-    <p class="summary">{summary}</p>
-    <ToolList tools={tools} />
-    <ProjectActions project={project} />
+    <div class="intro">
+      <p class="meta">
+        <StatusBadge status={status} />
+        <span class="domain">{labels.domains[domain]}</span>
+      </p>
+      <h1>{title}</h1>
+      {!placeholder && <p class="question">{question}</p>}
+    </div>
+    <div class="detail">
+      <p class="summary">{summary}</p>
+      <ToolList tools={tools} />
+      <ProjectActions project={project} />
+    </div>
   </div>
   {
     cover && (
       <div class="media">
-        <Cover src={cover} alt={coverAlt} eager />
+        <Cover src={cover.src} alt={cover.alt} eager />
       </div>
     )
   }
 </header>
 
 <style>
-  .project-header {
+  .project-header,
+  .text {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
-  .text {
+  .intro,
+  .detail {
     display: flex;
     flex-direction: column;
     align-items: start;
     gap: var(--space-4);
-    max-width: 48rem;
+    max-width: 44rem;
   }
 
   .meta {
@@ -68,10 +77,16 @@ const { title, summary, status, domain, tools, cover, coverAlt = '' } = project.
     letter-spacing: -0.03em;
   }
 
+  .question {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
   .summary {
     color: var(--color-text-secondary);
-    font-size: var(--text-xl);
-    line-height: 1.45;
+    font-size: var(--text-lg);
   }
 
   .media {
@@ -82,9 +97,18 @@ const { title, summary, status, domain, tools, cover, coverAlt = '' } = project.
   }
 
   @media (min-width: 64rem) {
+    /* With a cover: text beside the image. */
     .with-cover {
       grid-template-columns: 1fr 1.1fr;
       align-items: center;
+      gap: var(--space-7);
+    }
+
+    /* Without one: title and question on the left, the facts on the right,
+       so the header spans the page instead of leaving half of it empty. */
+    .project-header:not(.with-cover) .text {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: end;
       gap: var(--space-7);
     }
   }
