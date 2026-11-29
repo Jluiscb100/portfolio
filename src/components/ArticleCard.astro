@@ -1,24 +1,30 @@
 ---
-// An article as a card: cover, category, title, summary and date.
-import type { CollectionEntry } from 'astro:content';
+// An article as a card: cover, category, title, summary and date. The whole
+// card is one link to the article.
+import { articlePath, dateParts, type Article } from '../lib/articles';
 import { withBase } from '../lib/withBase';
+import Cover from './Cover.astro';
 
 interface Props {
-  article: CollectionEntry<'articles'>;
+  article: Article;
+  /** Level of the title: h3 under a section heading, h2 directly under the page title. */
+  heading?: 'h2' | 'h3';
 }
 
-const { article } = Astro.props;
-const { title, summary, category, cover, coverAlt, date } = article.data;
-const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const { article, heading: Heading = 'h3' } = Astro.props;
+const { title, summary, category, cover, coverAlt } = article.data;
+const date = dateParts(article.data.date);
 ---
 
 <article class="card">
-  <img src={withBase(cover)} alt={coverAlt} loading="lazy" />
+  <div class="media">
+    <Cover src={cover} alt={coverAlt} />
+  </div>
   <div class="body">
     <p class="category">{category}</p>
-    <h3><a href={withBase(`/articles/${article.id}/`)}>{title}</a></h3>
+    <Heading class="title"><a href={withBase(articlePath(article))}>{title}</a></Heading>
     <p class="summary">{summary}</p>
-    <time datetime={date.toISOString().slice(0, 10)}>{dateLabel}</time>
+    <time datetime={date.iso}>{date.label}</time>
   </div>
 </article>
 
@@ -28,21 +34,25 @@ const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'sho
     display: flex;
     flex-direction: column;
     height: 100%;
-    overflow: hidden;
     background: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
   }
 
   .card:hover {
     border-color: var(--color-brand);
+    transform: translateY(-2px);
   }
 
-  img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+  /* The image follows the top corners of the card. The card itself does not
+     clip, so the focus ring around it stays visible. */
+  .media {
+    overflow: hidden;
     border-bottom: 1px solid var(--color-line);
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
   }
 
   .body {
@@ -59,29 +69,32 @@ const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'sho
     font-weight: var(--weight-bold);
   }
 
-  h3 {
+  .title {
     font-size: var(--text-xl);
+    line-height: var(--leading-snug);
   }
 
-  h3 a {
+  /* The link covers the card, so the whole card is the click target. */
+  .title a {
     color: inherit;
     text-decoration: none;
   }
 
-  h3 a::after {
+  /* -1px: out to the border edge of the card, so the focus ring follows its corners. */
+  .title a::after {
     content: '';
     position: absolute;
     inset: -1px;
     border-radius: var(--radius-lg);
   }
 
-  h3 a:focus-visible {
+  .title a:focus-visible {
     outline: none;
   }
 
-  h3 a:focus-visible::after {
+  .title a:focus-visible::after {
     outline: 2px solid var(--color-brand);
-    outline-offset: -4px;
+    outline-offset: 3px;
   }
 
   .summary,
@@ -89,9 +102,17 @@ const dateLabel = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'sho
     color: var(--color-text-secondary);
   }
 
+  /* The date sits at the bottom so rows of cards line up. */
   time {
     margin-top: auto;
     padding-top: var(--space-2);
     font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
   }
 </style>

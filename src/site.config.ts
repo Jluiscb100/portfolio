@@ -1,11 +1,15 @@
 // Single source for the owner's identity, contact links, top navigation and
 // page copy. Paths are root-relative with no base prefix; pages add the base
-// with withBase(). Every string here is approved by the owner. The copy of
-// About, Work with me and Contact lives in src/copy/.
+// with withBase(). Every string here is approved by the owner, except the ones
+// marked DRAFT. The copy of About, Work with me and Contact lives in src/copy/.
 
 // The stand-in for a link that does not exist yet. Allowed only in a content
 // file marked `placeholder: true`; never render a link that has this value.
 export const PLACEHOLDER_LINK = '#placeholder';
+
+// Where the stand-in images live (public/images/placeholders/). A page never
+// shows an image whose path starts with this prefix.
+export const PLACEHOLDER_IMAGES = '/images/placeholders/';
 
 export const site = {
   name: 'José Luis Cruz Balderas, CFA',
@@ -201,5 +205,57 @@ export const projectPages: ProjectPages = {
         link: { label: 'Work with me', href: '/work-with-me/' },
       },
     ],
+  },
+};
+
+export type ArticlePages = {
+  index: {
+    meta: { title: string; description: string };
+    heading: string;
+    // The one line the index shows while no published article exists.
+    empty: string;
+  };
+  page: {
+    // The author of every article (docs/CONTRACTS.md).
+    author: string;
+    // Reading time. Replace {minutes} with a whole number, at least 1.
+    readingTime: string;
+    // Only for an article with `originalPublication`. Replace {publication}
+    // with the field's value (outlet and date).
+    originalPublication: string;
+    // Heading of the tag list at the bottom.
+    tags: string;
+    // Plain links, no tracking scripts. `copied` replaces `copy` for a moment
+    // after the link is copied.
+    share: { heading: string; linkedin: string; x: string; copy: string; copied: string };
+    back: Link;
+  };
+};
+
+// Articles index and article page (docs/PLAN.md section 2, docs/CONTRACTS.md).
+// Approved by the owner: `index.empty` (29 Nov 2026) and `page.author`.
+// DRAFT: every other string (docs/STATUS.md, "Pending owner input").
+export const articlePages: ArticlePages = {
+  index: {
+    meta: {
+      title: 'Articles',
+      description: 'Articles by Luis Cruz, CFA on finance and data.',
+    },
+    heading: 'Articles',
+    empty: 'Articles are coming soon',
+  },
+  page: {
+    author: site.shortName,
+    readingTime: '{minutes} min read',
+    originalPublication: 'Originally published in {publication}',
+    tags: 'Tags',
+    share: {
+      heading: 'Share',
+      linkedin: 'Share on LinkedIn',
+      x: 'Share on X',
+      copy: 'Copy link',
+      copied: 'Link copied',
+    },
+    back: { label: 'All articles', href: '/articles/' },
   },
 };

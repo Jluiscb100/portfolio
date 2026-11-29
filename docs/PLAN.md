@@ -17,8 +17,8 @@ A clean, visual site where a recruiter understands in 10 seconds who Luis is and
 | **Home** | Name "José Luis Cruz Balderas, CFA" and photo. Headline (approved 28 Nov): **"I build the tools finance runs on."** Label above the headline: "Credit & Portfolio Analytics". Subline: "CFA charterholder working on credit portfolio analytics, financial models and finance automation." **Two doors:** "Hiring" (CV, LinkedIn, About) and "Need a project done" (Work with me, Contact). Proof strip (CFA charterholder, ex-Nubank, ex-dLocal, tools). Featured project (Portfolio Optimizer) with screenshot and buttons. "What I’m building" section with the project cards (badges stay "In construction"). Latest articles. Footer with contact |
 | **Projects** | Index of project cards, filterable by domain and by status |
 | **Project page** | One template for all projects (section 4) |
-| **Articles** | Index and article page, modeled on the v0 article (category, cover image, date, tags, share buttons). v1 ships with one lorem ipsum placeholder article; real articles are chosen later by the owner. Comments in v2 |
-| **About** | Story, skills (with tool icons), education, a testimonials block from LinkedIn recommendations, CV download (PDF). Source: the final LinkedIn profile (see `CLAUDE.md`). The new CV is being prepared; use a placeholder PDF until it arrives |
+| **Articles** | Index and article page, modeled on the v0 article (category, cover image, date, tags, share buttons). Until a real article exists the page shows "Articles are coming soon"; the lorem ipsum placeholder article stays a hidden draft, used only to test the template. Real articles are chosen later by the owner. Comments in v2 |
+| **About** | Story, skills (with tool icons), languages, education, licenses and certifications, honors, a testimonials block from LinkedIn recommendations (four, chosen by the owner, with photo and a link to each recommender's profile), CV download (PDF). Source: the final LinkedIn profile (see `CLAUDE.md`). The new CV is being prepared; use a placeholder PDF until it arrives |
 | **Work with me** | Three areas: portfolio and credit analytics (including dashboards), finance automation, and financial models. For each: the typical problem, the deliverable, the format. No prices on the page. CTA: email or a short call |
 | **Contact** | Email joseluis.cruz201102@gmail.com, LinkedIn https://www.linkedin.com/in/joseluiscruzbalderas/, GitHub github.com/Jluiscb100. No phone, no form in v1 |
 
@@ -66,7 +66,7 @@ Confirmed by the owner on 28 Nov 2026: seven projects in construction, with no p
 | Project template and Portfolio Optimizer page | v1 | Core of "show and link" |
 | "In construction" cards with status | v1 | Shows direction without promising dates |
 | About with CV, Work with me, Contact | v1 | Expected by both readers |
-| Articles section with one placeholder article | v1 | Owner's request; real articles chosen later |
+| Articles section, showing "Articles are coming soon" until a real article exists | v1 | Owner's request; real articles chosen later. The placeholder article is a hidden draft |
 | Content schema with link validation | v1 | A "live" project cannot ship without a link |
 | Data note and confidentiality line | v1 | Differentiator and protection |
 | Deploy workflow and sitemap | v1 | Low cost |
@@ -145,8 +145,9 @@ Success: copy approved by the owner.
 
 ## Part 7 · Articles
 
-- [ ] Articles collection, index and article page
-- [ ] One lorem ipsum placeholder article with cover image, category and tags
+- [x] Articles collection, index and article page
+- [ ] One lorem ipsum placeholder article with cover image, category and tags, kept as a hidden draft (`draft: true`): visible in local development to test the template, never in the built site
+- [ ] "Articles are coming soon" on the Articles page while no real article exists
 Success: the article page renders like the v0 article (category, cover, date, tags, share) and adding a new article is just adding a Markdown file.
 
 ## Part 8 · Visual and quality pass

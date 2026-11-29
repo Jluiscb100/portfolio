@@ -1,6 +1,5 @@
-// Copy for the Contact page (docs/PLAN.md section 2). DRAFT: every string
-// here waits for the owner's approval (docs/STATUS.md, "Pending owner input").
-// No phone and no form in v1.
+// Copy for the Contact page (docs/PLAN.md section 2). Approved by the owner
+// on 29 Nov 2026. No phone and no form in v1.
 
 import { site } from '../site.config';
 

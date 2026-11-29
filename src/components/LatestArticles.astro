@@ -1,35 +1,18 @@
 ---
 // The three newest articles. Renders nothing while there are no articles.
-import { getCollection } from 'astro:content';
+import { getArticles } from '../lib/articles';
 import { home } from '../site.config';
-import ArticleCard from './ArticleCard.astro';
+import ArticleGrid from './ArticleGrid.astro';
 import SectionHeader from './SectionHeader.astro';
 
-const articles = await getCollection('articles', ({ data }) => !data.draft);
-const latest = articles.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
+const latest = (await getArticles()).slice(0, 3);
 ---
 
 {
   latest.length > 0 && (
     <section class="container section">
       <SectionHeader heading={home.articles.heading} cta={home.articles.cta} />
-      <ul class="grid">
-        {latest.map((article) => (
-          <li>
-            <ArticleCard article={article} />
-          </li>
-        ))}
-      </ul>
+      <ArticleGrid articles={latest} />
     </section>
   )
 }
-
-<style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: var(--space-5);
-    padding: 0;
-    list-style: none;
-  }
-</style>

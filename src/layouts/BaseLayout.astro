@@ -4,6 +4,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { canonicalUrl } from '../lib/canonical';
 import { withBase } from '../lib/withBase';
 import { site } from '../site.config';
 
@@ -17,7 +18,7 @@ interface Props {
 
 const { title, description = site.subline, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>

@@ -1,0 +1,89 @@
+---
+// One template for every article (docs/CONTRACTS.md): one reading column.
+import { render } from 'astro:content';
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import Cover from '../../components/Cover.astro';
+import Prose from '../../components/Prose.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
+import TagList from '../../components/TagList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticles, type Article } from '../../lib/articles';
+import { canonicalUrl } from '../../lib/canonical';
+import { resolveHref } from '../../lib/links';
+import { articlePages } from '../../site.config';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const { title, summary, cover, coverAlt, tags = [], originalPublication } = article.data;
+const { Content } = await render(article);
+const { back, originalPublication: publishedIn } = articlePages.page;
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="container article">
+    <a class="back-link" href={resolveHref(back.href)}>{back.label}</a>
+    <ArticleHeader article={article} />
+    <div class="media">
+      <Cover src={cover} alt={coverAlt} eager />
+    </div>
+    <Prose>
+      <Content />
+    </Prose>
+    <footer>
+      {originalPublication && <p class="published">{publishedIn.replace('{publication}', originalPublication)}</p>}
+      {tags.length > 0 && <TagList tags={tags} />}
+      <ShareLinks url={canonicalUrl(Astro.url.pathname, Astro.site)} title={title} />
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  /* The reading column: about 75 characters of text, plus the page gutters. */
+  .article {
+    display: grid;
+    gap: var(--space-6);
+    max-width: calc(42rem + 2 * var(--page-gutter));
+    padding-block: var(--space-6) var(--space-4);
+  }
+
+  /* Without this a grid item grows past a narrow screen when its content is wide. */
+  .article > :global(*) {
+    min-width: 0;
+  }
+
+  .back-link {
+    justify-self: start;
+    margin-bottom: calc(-1 * var(--space-4));
+    font-weight: var(--weight-medium);
+  }
+
+  .back-link::before {
+    content: '\2190\00a0';
+  }
+
+  .media {
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  footer {
+    display: grid;
+    gap: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .published {
+    color: var(--color-text-secondary);
+  }
+</style>

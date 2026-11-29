@@ -11,7 +11,7 @@ interface Props {
 const { door } = Astro.props;
 ---
 
-<DoorPanel id={door.id} heading={door.label} headingId={`door-${door.id}`}>
+<DoorPanel door={door.id} heading={door.label} headingId={`door-${door.id}`}>
   <p>{door.description}</p>
   <ul>
     {

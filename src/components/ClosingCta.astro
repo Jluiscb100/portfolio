@@ -17,7 +17,7 @@ const closing = projectPages.page.closing.filter((item) => audience === 'both' |
 <div class="closing">
   {
     closing.map((item) => (
-      <DoorPanel id={item.id} heading={item.question} headingId={`closing-${item.id}`}>
+      <DoorPanel door={item.id} heading={item.question} headingId={`closing-${item.id}`}>
         <DoorLink link={item.link} />
       </DoorPanel>
     ))

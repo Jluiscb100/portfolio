@@ -1,0 +1,54 @@
+---
+// Articles index: every published article as a card, newest first. While
+// there is none, one line says so (docs/CONTRACTS.md).
+import ArticleGrid from '../../components/ArticleGrid.astro';
+import Notice from '../../components/Notice.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticles } from '../../lib/articles';
+import { resolveHref } from '../../lib/links';
+import { articlePages, home } from '../../site.config';
+
+const articles = await getArticles();
+const { meta, heading, empty } = articlePages.index;
+// Shown under the empty line, so the page leads somewhere: the approved "All projects" link.
+const elsewhere = home.inConstruction.cta;
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <section class="container articles">
+    <PageHeader heading={heading} />
+    {
+      articles.length > 0 ? (
+        <ArticleGrid articles={articles} heading="h2" />
+      ) : (
+        <div class="empty">
+          <Notice text={empty} />
+          <a class="arrow-link" href={resolveHref(elsewhere.href)}>
+            {elsewhere.label}
+          </a>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .articles {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-7) var(--space-4);
+  }
+
+  /* As wide as the text column of the other pages, with a way on below the line. */
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+    max-width: 44rem;
+  }
+
+  .empty > :global(.notice) {
+    width: 100%;
+  }
+</style>

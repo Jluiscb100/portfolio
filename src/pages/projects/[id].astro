@@ -3,7 +3,7 @@
 import { render } from 'astro:content';
 import ClosingCta from '../../components/ClosingCta.astro';
 import DataNote from '../../components/DataNote.astro';
-import PlaceholderNotice from '../../components/PlaceholderNotice.astro';
+import Notice from '../../components/Notice.astro';
 import ProjectHeader from '../../components/ProjectHeader.astro';
 import Prose from '../../components/Prose.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -23,7 +23,7 @@ interface Props {
 const { project } = Astro.props;
 const { title, summary, dataNote, audience, placeholder } = project.data;
 const { Content } = await render(project);
-const { back } = projectPages.page;
+const { back, placeholder: placeholderLine } = projectPages.page;
 ---
 
 <BaseLayout title={title} description={summary}>
@@ -32,7 +32,7 @@ const { back } = projectPages.page;
     <ProjectHeader project={project} />
     {
       placeholder ? (
-        <PlaceholderNotice />
+        <Notice text={placeholderLine} />
       ) : (
         <>
           <Prose sectioned>

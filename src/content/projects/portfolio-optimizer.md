@@ -10,8 +10,6 @@ order: 1
 date: 2026-11-28
 placeholder: true
 featured: true
-cover: "/images/placeholders/project-cover.svg"
-coverAlt: ""
 ---
 
 ## How it works

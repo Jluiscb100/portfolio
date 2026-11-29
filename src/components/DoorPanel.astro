@@ -5,16 +5,16 @@
 import type { Door } from '../site.config';
 
 interface Props {
-  id: Door['id'];
+  door: Door['id'];
   heading: string;
   /** Unique on the page; names the panel for assistive technology. */
   headingId: string;
 }
 
-const { id, heading, headingId } = Astro.props;
+const { door, heading, headingId } = Astro.props;
 ---
 
-<section class={`door ${id}`} aria-labelledby={headingId}>
+<section class={`door ${door}`} aria-labelledby={headingId}>
   <h2 id={headingId}>{heading}</h2>
   <slot />
 </section>

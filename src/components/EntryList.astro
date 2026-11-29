@@ -1,14 +1,16 @@
 ---
-// A list of dated entries (education, certifications): title, one line of
-// detail, an optional note, and the date in tabular figures.
+// A list of dated entries (education, certifications, honors): title, one
+// line of detail, an optional note, and the date in tabular figures.
 interface Props {
   items: { title: string; detail: string; date: string; note?: string }[];
+  /** Sets the first entry in larger type, for a list that opens with its main entry. */
+  leadFirst?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, leadFirst = false } = Astro.props;
 ---
 
-<ul class="entries">
+<ul class:list={['entries', { 'lead-first': leadFirst }]}>
   {
     items.map((item) => (
       <li>
@@ -58,6 +60,19 @@ const { items } = Astro.props;
     font-weight: var(--weight-medium);
   }
 
+  .lead-first li:first-child {
+    padding-bottom: var(--space-5);
+  }
+
+  .lead-first li:first-child h3 {
+    font-size: var(--text-2xl);
+    letter-spacing: -0.02em;
+  }
+
+  .lead-first li:first-child .detail {
+    font-size: var(--text-lg);
+  }
+
   @media (min-width: 40rem) {
     li {
       grid-template-columns: 1fr auto;
@@ -69,6 +84,10 @@ const { items } = Astro.props;
       grid-row: 1;
       padding-top: 0.2em;
       white-space: nowrap;
+    }
+
+    .lead-first li:first-child .date {
+      padding-top: 0.6em;
     }
 
     .detail,

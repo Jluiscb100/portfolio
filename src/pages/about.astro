@@ -1,6 +1,6 @@
 ---
 // About: the story first, then the facts (skills, languages, education,
-// certifications) and the CV. All copy comes from src/copy/about.ts.
+// certifications, honors), the recommendations and the CV. All copy comes from src/copy/about.ts.
 import DoorLink from '../components/DoorLink.astro';
 import DoorPanel from '../components/DoorPanel.astro';
 import EntryList from '../components/EntryList.astro';
@@ -15,7 +15,7 @@ import { resolveHref } from '../lib/links';
 import { withBase } from '../lib/withBase';
 import { site } from '../site.config';
 
-const { meta, heading, lead, story, skills, languages, education, credentials, testimonials, cv } = about;
+const { meta, heading, lead, story, skills, languages, education, credentials, honors, testimonials, cv } = about;
 ---
 
 <BaseLayout title={meta.title} description={meta.description}>
@@ -39,7 +39,7 @@ const { meta, heading, lead, story, skills, languages, education, credentials, t
 
     <PageSection heading={skills.heading} id="skills">
       <p class="intro">{skills.intro}</p>
-      {skills.groups.map((group) => <SkillGroup group={group} />)}
+      <div>{skills.groups.map((group) => <SkillGroup group={group} />)}</div>
     </PageSection>
 
     <PageSection heading={languages.heading} id="languages">
@@ -59,13 +59,25 @@ const { meta, heading, lead, story, skills, languages, education, credentials, t
 
     <PageSection heading={credentials.heading} id="credentials">
       <EntryList
+        leadFirst
         items={credentials.items.map((item) => ({ title: item.name, detail: item.issuer, date: item.date }))}
+      />
+    </PageSection>
+
+    <PageSection heading={honors.heading} id="honors">
+      <EntryList
+        items={honors.items.map((item) => ({
+          title: item.name,
+          detail: item.issuer,
+          date: item.date,
+          note: item.note,
+        }))}
       />
     </PageSection>
 
     {testimonials.items.length > 0 && <Testimonials testimonials={testimonials} />}
 
-    <DoorPanel id="hiring" heading={cv.heading} headingId="cv">
+    <DoorPanel door="hiring" heading={cv.heading} headingId="cv">
       <p>{cv.text}</p>
       <DoorLink link={cv.link} />
     </DoorPanel>

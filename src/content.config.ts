@@ -4,9 +4,8 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { PLACEHOLDER_LINK } from './site.config';
+import { PLACEHOLDER_IMAGES, PLACEHOLDER_LINK } from './site.config';
 
-const PLACEHOLDER_IMAGES = '/images/placeholders/';
 const linkFields = ['appUrl', 'repoUrl', 'excelUrl', 'videoUrl'] as const;
 
 // Contract type "url". The literal "#placeholder" also parses here; the
@@ -124,18 +123,29 @@ const projects = defineCollection({
 
 const articles = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/articles' }),
-  schema: z.strictObject({
-    title: text,
-    summary: text.max(160),
-    category: text,
-    cover: image,
-    coverAlt: text,
-    date,
-    tags: z.array(z.string()).optional(),
-    originalPublication: z.string().optional(),
-    draft: z.boolean().default(false),
-    placeholder: z.boolean().default(false),
-  }),
+  schema: z
+    .strictObject({
+      title: text,
+      summary: text.max(160),
+      category: text,
+      cover: image,
+      coverAlt: text,
+      date,
+      tags: z.array(z.string()).optional(),
+      originalPublication: z.string().optional(),
+      draft: z.boolean().default(false),
+      placeholder: z.boolean().default(false),
+    })
+    .superRefine((article, ctx) => {
+      // A lorem ipsum article never reaches the built site.
+      if (article.placeholder && !article.draft) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['draft'],
+          message: 'An article with placeholder: true must also have draft: true, so it is never published.',
+        });
+      }
+    }),
 });
 
 export const collections = { projects, articles };

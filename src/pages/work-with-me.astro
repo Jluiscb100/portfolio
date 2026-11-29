@@ -19,7 +19,7 @@ const { meta, heading, intro, labels, areas, cta } = workWithMe;
       {areas.map((area) => <AreaCard area={area} labels={labels} />)}
     </div>
 
-    <DoorPanel id="clients" heading={cta.heading} headingId="cta">
+    <DoorPanel door="clients" heading={cta.heading} headingId="cta">
       <p>{cta.text}</p>
       <DoorLink link={cta.link} />
     </DoorPanel>

@@ -1,0 +1,47 @@
+---
+// The tags of an article, as chips under a small heading.
+import { articlePages } from '../site.config';
+import Chip from './Chip.astro';
+
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+<section class="tags" aria-labelledby="tags">
+  <h2 id="tags">{articlePages.page.tags}</h2>
+  <ul>
+    {
+      tags.map((tag) => (
+        <li>
+          <Chip>{tag}</Chip>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .tags {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h2 {
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+</style>

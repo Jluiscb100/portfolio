@@ -13,6 +13,7 @@ portfolio/
 │  │  ├─ profile/          profile.jpg (owner photo)
 │  │  ├─ projects/<slug>/  covers and screenshots per project
 │  │  ├─ articles/<slug>/  cover and inline images per article
+│  │  ├─ testimonials/     recommenders' photos, 400x400, as provided by the owner
 │  │  └─ placeholders/     neutral images for placeholder content
 │  ├─ cv/                  CV PDF
 │  ├─ favicon.svg          brand favicon (site-builder)
@@ -84,7 +85,9 @@ Modeled on the owner's v0 article page: category above the title, cover image, d
 | tags | array of string | no | Shown at the bottom |
 | originalPublication | string | no | For republished pieces: outlet and date |
 | draft | boolean | no | Hide without deleting |
-| placeholder | boolean | no | Lorem ipsum article to be removed before production |
+| placeholder | boolean | no | Lorem ipsum article to be removed before production. Always combined with `draft: true`, so it never reaches the built site |
+
+`draft: true` entries are left out of the built site and shown only in local development (`npm run dev`). While no published article exists, the Articles page shows "Articles are coming soon" and the home shows no articles section.
 
 Article page: category, title, date, author (Luis Cruz, CFA), reading time, cover, body, tags, share buttons (LinkedIn, X, copy link; plain links, no tracking scripts), link back to Articles.
 

@@ -1,10 +1,15 @@
 ---
-// The one line a project page shows in place of the lead and the body while
-// its entry has `placeholder: true`. Information, not a warning.
-import { projectPages } from '../site.config';
+// One calm line that says something is not here yet: a project page whose
+// write-up is pending, the Articles page before the first article.
+// Information, not a warning.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
 ---
 
-<p class="notice">{projectPages.page.placeholder}</p>
+<p class="notice">{text}</p>
 
 <style>
   .notice {

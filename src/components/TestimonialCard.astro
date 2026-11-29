@@ -1,0 +1,130 @@
+---
+// One LinkedIn recommendation: the quote exactly as in the data, then who
+// wrote it. The photo is the file as provided, shown round by its own border
+// radius: no crop, no filter. Quotation marks come from CSS, not from the text.
+import type { Testimonial } from '../copy/about';
+import { withBase } from '../lib/withBase';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  item: Testimonial;
+  /** Text of the link to the recommender's profile. */
+  profileLabel: string;
+  /** Unique on the page; the link is named by its text plus the person's name. */
+  id: string;
+}
+
+const { item, profileLabel, id } = Astro.props;
+const { quote, note, photo, name, role, relationship, date, profileUrl } = item;
+---
+
+<figure class="card">
+  <blockquote><p>{quote}</p></blockquote>
+  <figcaption>
+    {note && <p class="note">{note}</p>}
+    <div class="person">
+      <img
+        class="photo"
+        src={withBase(photo.path)}
+        width={photo.width}
+        height={photo.height}
+        alt={photo.alt}
+        loading="lazy"
+      />
+      <p class="who">
+        <span class="name" id={`${id}-name`}>{name}</span>
+        <span>{role}</span>
+      </p>
+    </div>
+    <p class="context">
+      <span>{relationship}</span>
+      <span class="tabular">{date}</span>
+    </p>
+    <a class="profile" id={`${id}-link`} aria-labelledby={`${id}-link ${id}-name`} href={profileUrl}>
+      {profileLabel}
+      <Arrow external />
+    </a>
+  </figcaption>
+</figure>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    margin: 0;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  blockquote {
+    margin: 0;
+  }
+
+  blockquote p::before {
+    content: '\201C';
+  }
+
+  blockquote p::after {
+    content: '\201D';
+  }
+
+  /* The caption fills the rest of the card, so the person sits at the bottom
+     and lines up across a row of cards with quotes of different lengths. */
+  figcaption {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-4);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .person {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  /* A square file in a square box: the radius is the only mask. */
+  .photo {
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+  }
+
+  .who {
+    display: grid;
+    gap: 0.125rem;
+    line-height: var(--leading-snug);
+  }
+
+  .name {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+  }
+
+  /* How they worked together, and when. */
+  .context {
+    display: grid;
+    margin-top: calc(-1 * var(--space-2));
+  }
+
+  .profile {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: var(--weight-medium);
+  }
+</style>

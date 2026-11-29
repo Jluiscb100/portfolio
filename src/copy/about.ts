@@ -1,6 +1,6 @@
-// Copy for the About page (docs/PLAN.md section 2). DRAFT: every string here
-// waits for the owner's approval (docs/STATUS.md, "Pending owner input").
-// Career facts come only from the owner's public LinkedIn profile.
+// Copy for the About page (docs/PLAN.md section 2). Approved by the owner on
+// 29 Nov 2026, except the strings marked DRAFT (docs/STATUS.md, "Pending owner
+// input"). Career facts come only from the owner's public LinkedIn profile.
 
 import { site, type Link, type Tool } from '../site.config';
 
@@ -12,18 +12,25 @@ export type SkillGroup = {
   items: string[];
 };
 
+// A LinkedIn recommendation chosen by the owner. The recommender agreed to the
+// use of the photo.
 export type Testimonial = {
-  // The recommendation exactly as written on LinkedIn. Never edit or trim it.
+  // The text the owner approved, character for character. Never edit, trim or
+  // re-punctuate it. His only changes to the LinkedIn text: two typo fixes, one
+  // omission marked with […] and one translation (see `note`).
   quote: string;
-  // Language of the quote, for the `lang` attribute.
-  lang: 'en' | 'es';
-  // The recommender's name as it appears on LinkedIn. Missing until the owner gives it.
-  name?: string;
+  name: string;
   role: string;
+  // How the recommender worked with the owner.
   relationship: string;
   date: string;
-  // The owner picks which recommendations go on the site. Only picked ones are shown.
-  picked: boolean;
+  // A file in public/images/testimonials/, 400x400. Show it round and as
+  // provided: no extra cropping, no filter, no color change.
+  photo: { path: string; width: number; height: number; alt: string };
+  // The recommender's own LinkedIn profile.
+  profileUrl: string;
+  // Shown with the quote when it is not the original text.
+  note?: string;
 };
 
 export type About = {
@@ -38,16 +45,22 @@ export type About = {
     items: { school: string; degree: string; years: string; note: string }[];
   };
   credentials: { heading: string; items: { name: string; issuer: string; date: string }[] };
-  // Render the block only when `items` is not empty.
-  testimonials: { heading: string; note: string; source: Link; items: Testimonial[] };
+  honors: {
+    heading: string;
+    items: { name: string; issuer: string; date: string; note: string }[];
+  };
+  // Render the block only when `items` is not empty. `profileLabel` is the
+  // text of each card's link to `profileUrl`; `source` goes to the owner's
+  // profile, where the recommendations can be read as they were written.
+  testimonials: {
+    heading: string;
+    note: string;
+    profileLabel: string;
+    source: Link;
+    items: Testimonial[];
+  };
   cv: { heading: string; text: string; link: Link };
 };
-
-// OWNER TO PICK. The candidates are kept out of the repo until the owner picks.
-// Add a recommendation here only with `picked: true`, the text confirmed against
-// LinkedIn and the recommender's name.
-const testimonialCandidates: Testimonial[] = [
-];
 
 export const about: About = {
   meta: {
@@ -60,12 +73,12 @@ export const about: About = {
   story: {
     heading: 'My story',
     paragraphs: [
-      'I like problems that don’t have a tool yet. Before I build one, I want to understand the process from the inside: who decides what, and with which numbers. That habit comes from how I started.',
-      'In 2019 I joined PrimeiroPay early in its launch in Mexico, as a finance intern. My job was to match each day’s transactions against the bank files. Later I automated that reconciliation with Excel and VBA.',
-      'dLocal acquired PrimeiroPay’s business in 2021. I became an operations analyst there, and the main operations contact for Argentina, Colombia and Ecuador. In 2022 I moved to a new two-person Business Optimization team. There I worked on processing margins through cost modeling.',
-      'From 2022 to 2024 I was in Vancouver for a two-year co-op program, which I completed alongside my CFA exam preparation. I also worked in accounting there, as a bookkeeper at EnWave and in accounts payable at B2Gold. I earned the CFA charter in 2025.',
+      'I like problems that don’t have a tool yet. Before I build one, I want to understand the process from the inside: who decides what, and with which numbers.',
+      'In 2019 I joined PrimeiroPay early in its launch in Mexico, as a finance intern. My job was to match each day’s transactions against the bank files. Later I automated that reconciliation with Excel and VBA and cut processing time by 75%.',
+      'dLocal acquired PrimeiroPay’s business in 2021. I became an operations analyst there, and the main operations contact for Argentina, Colombia and Ecuador. In 2022 I moved to a new two-person Business Optimization team. There, in three months, we improved processing margins by 15% across the merchant portfolio we optimized, through cost modeling.',
+      'From 2022 to 2024 I did a two-year co-op program in Vancouver, alongside my CFA exam preparation. I also worked in accounting there, as a bookkeeper at EnWave and in accounts payable at B2Gold. I earned the CFA charter in 2025.',
       'At Nubank I was a business analyst in portfolio analytics, and the only finance profile on a team of engineers. I designed credit risk metrics for a new dashboard that covered Brazilian lending products and was later extended to Mexico. I also automated monthly credit monitoring reports for the lending teams.',
-      'Since August 2026 I’ve worked independently on financial models, credit portfolio analytics and finance automation. I build with coding agents such as Claude Code, and the finance logic and the structure still come first. The projects on this site are where that work is taking shape.',
+      'Since August 2026 I’ve worked independently on financial models, credit portfolio analytics and finance automation. I build with coding agents such as Claude Code, and the finance logic and the structure still come first. I sat the AFM exam and I’m now preparing for the CAIA. The projects on this site are where that work is taking shape.',
     ],
     link: { label: 'See the projects', href: '/projects/' },
   },
@@ -158,11 +171,76 @@ export const about: About = {
       },
     ],
   },
+  // Worded as the Honors & Awards entry of the LinkedIn profile.
+  honors: {
+    heading: 'Honors',
+    items: [
+      {
+        name: 'First Place Overall',
+        issuer: 'Talavera Valley Hackathon',
+        date: 'Nov 2026',
+        note: 'Co-designed a retirement-focused WealthTech project that won first place overall among 33 teams, selected by a jury that included Fondo de Fondos’ VP of Venture Capital and Afore Banamex’s Head of Equities.',
+      },
+    ],
+  },
   testimonials: {
     heading: 'What colleagues say',
-    note: 'Recommendations from my LinkedIn profile, quoted as written.',
+    // DRAFT: was "Recommendations from my LinkedIn profile, quoted as written."
+    // Shortened because one quote is translated and one has a marked omission.
+    note: 'Recommendations from my LinkedIn profile.',
+    // DRAFT.
+    profileLabel: 'LinkedIn profile',
     source: { label: 'Read them on LinkedIn', href: site.links.linkedin },
-    items: testimonialCandidates.filter((testimonial) => testimonial.picked),
+    // The owner's four, in his order. Names, roles, dates and links as he gave
+    // them. DRAFT: the `relationship` texts and the role "Direct manager at dLocal".
+    items: [
+      {
+        quote:
+          'José is an absolute beast! He has a great knowledge in finance and also in programming and data. This makes him an incredible asset to any team. Also, he is great to work with - team player, really tries to find good solutions that really bring value and, last but not less important, is a great guy.',
+        name: 'Fernando Garcia',
+        role: 'VP Product, Cross-Border Payments',
+        relationship: 'Worked with Luis on the same team',
+        date: 'May 2024',
+        photo: { path: '/images/testimonials/fernando-garcia.jpg', width: 400, height: 400, alt: 'Fernando Garcia' },
+        profileUrl: 'https://www.linkedin.com/in/fernandogogarcia/',
+      },
+      {
+        quote:
+          'Luis is extremely capable contractor who was able to pick up and learn his responsibilities and duties quickly with minimal errors. He is a team player willing to join and jump in whenever needed and would be an asset to any team.',
+        name: 'Laura Smart',
+        role: 'Corporate Controller, EnWave',
+        relationship: 'Senior to Luis, not his direct manager',
+        date: 'May 2024',
+        photo: { path: '/images/testimonials/laura-smart.jpg', width: 400, height: 400, alt: 'Laura Smart' },
+        profileUrl: 'https://www.linkedin.com/in/laurasmart/',
+      },
+      {
+        quote:
+          'Jose is a professional with a solid and complete academic preparation. […] His passion for finance and his willingness to dedicate himself fully to that discipline is evident.',
+        name: 'Agustin Gandara',
+        role: 'Direct manager at dLocal',
+        relationship: 'Managed Luis directly',
+        date: 'Mar 2023',
+        photo: { path: '/images/testimonials/agustin-gandara.jpg', width: 400, height: 400, alt: 'Agustin Gandara' },
+        profileUrl: 'https://www.linkedin.com/in/agustingandara/',
+      },
+      {
+        quote:
+          'For 4 years, I had the pleasant experience of working with José Luis, as well as learning from him. He has great programming skills and excels in analyzing information to solve any issue. Working in a team with him is enjoyable as he effectively communicates his knowledge in a dynamic manner.',
+        name: 'Ana Laura Martínez',
+        role: 'Regional Business Assurance Lead',
+        relationship: 'Worked with Luis on the same team',
+        date: 'Apr 2023',
+        photo: {
+          path: '/images/testimonials/ana-laura-martinez.jpg',
+          width: 400,
+          height: 400,
+          alt: 'Ana Laura Martínez',
+        },
+        profileUrl: 'https://www.linkedin.com/in/ana-laura-mart%C3%ADnez-57881420a/',
+        note: 'Translated from Spanish',
+      },
+    ],
   },
   cv: {
     heading: 'CV',

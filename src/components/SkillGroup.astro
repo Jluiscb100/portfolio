@@ -1,7 +1,8 @@
 ---
-// One group of skills as chips: tools with their icon first, then the rest as plain chips.
+// One group of skills as a row: the label, then the tools as chips with their
+// icon and every other skill as plain text. Only tools are chips, so the page
+// reads as a short table and not as a cloud of keywords.
 import type { SkillGroup } from '../copy/about';
-import Chip from './Chip.astro';
 import ToolIcon from './ToolIcon.astro';
 
 interface Props {
@@ -13,28 +14,36 @@ const { group } = Astro.props;
 
 <div class="group">
   <h3>{group.label}</h3>
-  <ul>
+  <div class="skills">
     {
-      group.tools.map((tool) => (
-        <li>
-          <ToolIcon tool={tool} />
-        </li>
-      ))
+      group.tools.length > 0 && (
+        <ul class="tools">
+          {group.tools.map((tool) => (
+            <li>
+              <ToolIcon tool={tool} />
+            </li>
+          ))}
+        </ul>
+      )
     }
-    {
-      group.items.map((item) => (
-        <li>
-          <Chip>{item}</Chip>
-        </li>
-      ))
-    }
-  </ul>
+    {group.items.length > 0 && <ul class="items">{group.items.map((item) => <li>{item}</li>)}</ul>}
+  </div>
 </div>
 
 <style>
-  .group {
+  .group,
+  .skills {
     display: grid;
     gap: var(--space-3);
+  }
+
+  .group {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .group:last-child {
+    padding-bottom: 0;
   }
 
   h3 {
@@ -45,8 +54,27 @@ const { group } = Astro.props;
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
     padding: 0;
     list-style: none;
+  }
+
+  .tools {
+    gap: var(--space-2);
+  }
+
+  .items {
+    gap: var(--space-1) 0.4em;
+  }
+
+  /* A comma between skills, as in a sentence. */
+  .items li:not(:last-child)::after {
+    content: ',';
+  }
+
+  @media (min-width: 40rem) {
+    .group {
+      grid-template-columns: 11rem 1fr;
+      column-gap: var(--space-5);
+    }
   }
 </style>

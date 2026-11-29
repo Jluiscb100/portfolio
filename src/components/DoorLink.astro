@@ -4,31 +4,18 @@
 // data-placeholder in the markup, so it can be found before the release.
 import { isExternal, resolveHref } from '../lib/links';
 import type { Link } from '../site.config';
+import Arrow from './Arrow.astro';
 
 interface Props {
   link: Link;
 }
 
 const { link } = Astro.props;
-const external = isExternal(link.href);
 ---
 
-<a
-  class="door-link"
-  data-placeholder={link.placeholder}
-  href={resolveHref(link.href)}
-  rel={external ? 'noopener' : undefined}
->
+<a class="door-link" data-placeholder={link.placeholder} href={resolveHref(link.href)}>
   {link.label}
-  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-    <path
-      d={external ? 'M5 11l6-6M6 5h5v5' : 'M3 8h10M9 4l4 4-4 4'}
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.75"
-      stroke-linecap="round"
-      stroke-linejoin="round"></path>
-  </svg>
+  <Arrow external={isExternal(link.href)} />
 </a>
 
 <style>

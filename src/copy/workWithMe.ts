@@ -1,6 +1,6 @@
-// Copy for the Work with me page (docs/PLAN.md section 2). DRAFT: every
-// string here waits for the owner's approval (docs/STATUS.md, "Pending owner
-// input"). No prices, terms, client names, promised results or timelines.
+// Copy for the Work with me page (docs/PLAN.md section 2). Approved by the
+// owner on 29 Nov 2026. No prices, client names, promised results or
+// timelines; the "How we work" texts describe his method, not terms.
 
 import { site, type Link } from '../site.config';
 
@@ -44,7 +44,7 @@ export const workWithMe: WorkWithMe = {
       problem:
         'Your loan book is growing and the totals look fine, but nobody can say how each cohort is really performing. Or the answer exists, spread across queries and spreadsheets that one person understands.',
       deliverable:
-        'Portfolio metrics such as delinquency, roll rates and vintage curves, defined in writing and calculated on your data. They usually end up in a dashboard your team can open and question.',
+        'Portfolio metrics such as delinquency, roll rates and vintage curves, defined in writing and calculated on your data. They can live in a dashboard your team can open and question.',
       format:
         'A remote project with a scope we agree on first. You keep the code, the metric definitions and a note on the data, the assumptions and what is left out.',
     },

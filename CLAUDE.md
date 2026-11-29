@@ -4,7 +4,7 @@
 
 Read this first. Everything below it is detail.
 
-**Status: Parts 2 and 3 are done; Part 4 (Home) is approved by the owner; Part 5 is done; Part 6 (About, Work with me, Contact) is built and reviewed (PASS) and closes when the owner approves the copy; Part 7 (Articles) is next.** The site is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
+**Status: Parts 2 and 3 are done; Part 4 (Home) is approved by the owner; Parts 5, 6 and 7 are done (reviewer PASS; Part 6 copy approved by the owner); Part 8 (visual and quality pass) is next.** The site is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
 
 ## Identity on the site
 
@@ -94,7 +94,7 @@ These are the whole palette; do not add more. Light mode by default (violet fail
 ## Placeholders: never block on missing information
 
 If a piece of content is missing (copy, a link, an image, an article, the CV), do not stop and do not invent facts. Use a clearly marked placeholder and keep building:
-- Text: lorem ipsum. Links: `#placeholder`. Images: a neutral placeholder image in `public/images/placeholders/`.
+- Text: lorem ipsum in the content file only. Lorem ipsum is never shown on the site: a placeholder page shows a short approved line instead (see `docs/CONTRACTS.md`). Links: `#placeholder`. Images: a neutral placeholder image in `public/images/placeholders/`.
 - Mark the content file with `placeholder: true` (see `docs/CONTRACTS.md`).
 - Log it under "Pending owner input" in `docs/STATUS.md`.
 Before the production release every placeholder is removed or replaced; the reviewer checks it.
@@ -103,7 +103,7 @@ Before the production release every placeholder is removed or replaced; the revi
 
 - Site copy in English, warm and natural, following `context/voice-en.md`, `context/style.md` and `context/positioning.md`. Never cross `context/red-lines.md`. Copy is proposed, the owner approves.
 - Confidentiality: no data, names, metrics or methods from Nubank, dLocal or any employer beyond what the public LinkedIn profile says. Every project uses public or synthetic data and says so.
-- Testimonials only from real, verifiable sources: the owner's LinkedIn recommendations (quoted exactly, with role and a link to his LinkedIn). Nothing invented or paraphrased.
+- Testimonials only from real, verifiable sources: the owner's LinkedIn recommendations, chosen by him, each with name, role, date, photo (used with the recommender's permission, shown as provided) and a link to the recommender's LinkedIn profile. Quoted exactly; the only edits are the ones the owner approves explicitly (an obvious typo, an omission marked with […], a translation marked "Translated from Spanish"). Nothing invented or paraphrased.
 - Source of truth for career facts (About page, CV): the owner's final LinkedIn profile, `context/linkedin-profile-2026-11-27.md`. Use only what it says.
 
 ## Public repo hygiene

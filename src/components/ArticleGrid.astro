@@ -1,0 +1,34 @@
+---
+// A grid of article cards, in the order given.
+import type { Article } from '../lib/articles';
+import ArticleCard from './ArticleCard.astro';
+
+interface Props {
+  articles: Article[];
+  /** Level of the card titles (see ArticleCard). */
+  heading?: 'h2' | 'h3';
+}
+
+const { articles, heading } = Astro.props;
+---
+
+<ul class="grid">
+  {
+    articles.map((article) => (
+      <li>
+        <ArticleCard article={article} heading={heading} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* auto-fill keeps the empty tracks, so one article is a card, not a banner. */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+</style>
