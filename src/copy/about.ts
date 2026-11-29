@@ -1,5 +1,6 @@
 // Copy for the About page (docs/PLAN.md section 2). Approved by the owner on
-// 29 Nov 2026. Career facts come only from the owner's public LinkedIn profile.
+// 29 Nov 2026, except what is marked DRAFT. Career facts come only from the
+// owner's public LinkedIn profile.
 
 import { site, type Link, type Tool } from '../site.config';
 
@@ -41,12 +42,18 @@ export type Credential = {
   issuer: string;
   // Month and year, as on the LinkedIn profile.
   date: string;
-  // A badge image under /images/credentials/, with its alt text.
-  image?: string;
-  imageAlt?: string;
   // The credential's public verification page.
   verifyUrl?: string;
-};
+} & (
+  | {
+      // A badge image under /images/credentials/, shown as provided. Its alt
+      // text is required with it.
+      image: string;
+      imageAlt: string;
+    }
+  // No digital badge: neither field.
+  | { image?: undefined; imageAlt?: undefined }
+);
 
 export type About = {
   meta: { title: string; description: string };
@@ -170,23 +177,39 @@ export const about: About = {
     ],
   },
   // The five of the LinkedIn profile, the CFA charter first. Add one only when
-  // the owner says so. PENDING (docs/STATUS.md, "Pending owner input"): the
-  // badge image and the verification URL of the CFA charter, the Google
-  // certificate and the McKinsey program. Until he provides them, no item has
-  // `image` or `verifyUrl`. DELF B2 and PLIUL have no digital badge and never
-  // get either field.
+  // the owner says so. The three badge images and verification URLs are the
+  // owner's (29 Nov 2026); the images are used as provided. DELF B2 and PLIUL
+  // have no digital badge and never get `image` or `verifyUrl`.
+  // DRAFT (docs/STATUS.md, "Pending owner input"): the three `imageAlt` texts.
   credentials: {
     heading: 'Credentials',
     verifyLabel: 'Verify',
     items: [
-      { name: 'Chartered Financial Analyst (CFA Charter)', issuer: 'CFA Institute', date: 'May 2025' },
+      {
+        name: 'Chartered Financial Analyst (CFA Charter)',
+        issuer: 'CFA Institute',
+        date: 'May 2025',
+        image: '/images/credentials/cfa-charter.png',
+        imageAlt: 'CFA Institute digital badge: CFA Charterholder.',
+        verifyUrl: 'https://credentials.cfainstitute.org/83c5fe4c-7161-4389-93cc-166b87c34c83#acc.45ckjYie',
+      },
       { name: 'DELF B2 (French)', issuer: 'France Éducation international', date: 'Oct 2026' },
       {
         name: 'Google Advanced Data Analytics Professional Certificate',
         issuer: 'Google',
         date: 'Dec 2025',
+        image: '/images/credentials/google-advanced-data-analytics.png',
+        imageAlt: 'Google digital badge: Advanced Data Analytics Certificate.',
+        verifyUrl: 'https://www.credly.com/badges/677f85d8-44ec-4fad-ac6c-d4336903c3a3/public_url',
       },
-      { name: 'McKinsey.org Forward Program', issuer: 'McKinsey & Company', date: 'Jul 2025' },
+      {
+        name: 'McKinsey.org Forward Program',
+        issuer: 'McKinsey & Company',
+        date: 'Jul 2025',
+        image: '/images/credentials/mckinsey-forward.png',
+        imageAlt: 'McKinsey.org digital badge: Forward.',
+        verifyUrl: 'https://www.credly.com/badges/70308c4a-721b-4fb0-b2fd-5d3c076b48b1/public_url',
+      },
       {
         name: 'Diplomado en Liderazgo Ignaciano Universitario Latinoamericano (PLIUL)',
         issuer: 'AUSJAL',

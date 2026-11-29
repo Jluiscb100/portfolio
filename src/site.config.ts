@@ -14,6 +14,8 @@ export const PLACEHOLDER_LINK = '#placeholder';
 export const PLACEHOLDER_IMAGES = '/images/placeholders/';
 
 export const site = {
+  // The social preview image carries copies of `name`, `headline` and
+  // `subline` (src/lib/social-preview.html): render it again if one changes.
   name: 'José Luis Cruz Balderas, CFA',
   shortName: 'Luis Cruz, CFA',
   // Set to false at the v1 release (definition of done in docs/PLAN.md).
@@ -41,7 +43,15 @@ export const site = {
     { label: 'Work with me', path: '/work-with-me/' },
     { label: 'Contact', path: '/contact/' },
   ],
+  // The first link of every page, for keyboard users, and the label of the
+  // button that opens the navigation on a narrow screen.
+  skipLink: 'Skip to content',
+  menuLabel: 'Menu',
 } as const;
+
+// Alt text of the social preview image (public/images/social/preview.png):
+// "José Luis Cruz Balderas, CFA. I build the tools finance runs on."
+export const socialImageAlt = `${site.name}. ${site.headline}`;
 
 // Display names for the values of the content schema (docs/CONTRACTS.md).
 export const labels = {

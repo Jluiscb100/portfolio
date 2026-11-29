@@ -6,7 +6,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { canonicalUrl } from '../lib/canonical';
 import { withBase } from '../lib/withBase';
-import { site } from '../site.config';
+import { site, socialImageAlt } from '../site.config';
 
 interface Props {
   /** Page title. Omit on the home page. */
@@ -16,21 +16,21 @@ interface Props {
   noindex?: boolean;
   /** Publication date of an article: the page is then shared as an article, under its own title. */
   articleDate?: Date;
+  /** The page's own image for the card of a shared link (an article's cover): a path under public/. */
+  image?: { path: string; alt: string };
 }
 
-const { title, description = site.subline, noindex = false, articleDate } = Astro.props;
+const { title, description = site.subline, noindex = false, articleDate, image } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
 
-// The card a link to this page shows when it is shared: one image for the
-// whole site (src/lib/social-preview.html is its source).
+// The card a link to this page shows when it is shared. The image is the
+// page's own when it has one, otherwise the site's (its source is
+// src/lib/social-preview.html). Type and size are declared only for the
+// site's image, whose file is known here.
 const socialTitle = articleDate ? title : fullTitle;
-const socialImage = {
-  url: new URL(withBase('/images/social/preview.png'), Astro.site).href,
-  width: 1200,
-  height: 630,
-  alt: `${site.name}. ${site.headline}`,
-};
+const socialImage = image ?? { path: '/images/social/preview.png', alt: socialImageAlt };
+const socialImageUrl = new URL(withBase(socialImage.path), Astro.site).href;
 ---
 
 <!doctype html>
@@ -47,22 +47,22 @@ const socialImage = {
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={socialImage.url} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content={String(socialImage.width)} />
-    <meta property="og:image:height" content={String(socialImage.height)} />
+    <meta property="og:image" content={socialImageUrl} />
+    {!image && <meta property="og:image:type" content="image/png" />}
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
     <meta property="og:image:alt" content={socialImage.alt} />
     {articleDate && <meta property="article:published_time" content={articleDate.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImage.url} />
+    <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:image:alt" content={socialImage.alt} />
     <link rel="icon" type="image/png" sizes="96x96" href={withBase('/favicon.png')} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{site.skipLink}</a>
     <SiteHeader />
     <main id="main">
       <slot />

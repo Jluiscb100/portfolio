@@ -1,6 +1,7 @@
 // Article queries shared by the home page and the articles pages.
 
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { PLACEHOLDER_IMAGES } from '../site.config';
 
 export type Article = CollectionEntry<'articles'>;
 
@@ -13,14 +14,21 @@ export async function getArticles(): Promise<Article[]> {
   return articles.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-/**
- * The newest real articles, for the home page. The sample article
- * (`placeholder: true`) is listed only on the Articles page: lorem ipsum
- * stays off the home.
- */
+/** The newest articles, for the home page. The sample article counts while it exists. */
 export async function getLatestArticles(limit: number): Promise<Article[]> {
   const articles = await getArticles();
-  return articles.filter((article) => !article.data.placeholder).slice(0, limit);
+  return articles.slice(0, limit);
+}
+
+/**
+ * The image a shared link to the article shows: its cover. Social platforms
+ * do not render SVG, and a stand-in image is not the article's own, so those
+ * two cases return nothing and the page falls back to the site's image.
+ */
+export function socialCover(article: Article): { path: string; alt: string } | undefined {
+  const { cover, coverAlt } = article.data;
+  if (cover.startsWith(PLACEHOLDER_IMAGES) || cover.endsWith('.svg')) return undefined;
+  return { path: cover, alt: coverAlt };
 }
 
 export function articlePath(article: Article): string {

@@ -73,14 +73,14 @@
    on the edge that has more to show says so: the two covers move with the
    content and hide each shade once its end is reached. */
 .prose .table-scroll {
-  --shade: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  --shade: color-mix(in srgb, var(--color-ink) 35%, transparent);
   max-width: 100%;
   overflow-x: auto;
   background:
     linear-gradient(to right, var(--color-bg) 40%, transparent) left / 2.5rem 100% no-repeat local,
     linear-gradient(to left, var(--color-bg) 40%, transparent) right / 2.5rem 100% no-repeat local,
-    linear-gradient(to right, var(--shade), transparent) left / 0.75rem 100% no-repeat scroll,
-    linear-gradient(to left, var(--shade), transparent) right / 0.75rem 100% no-repeat scroll;
+    linear-gradient(to right, var(--shade), transparent) left / 1.25rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--shade), transparent) right / 1.25rem 100% no-repeat scroll;
 }
 
 /* Tables: figures line up by column (tabular-nums comes from global.css). */

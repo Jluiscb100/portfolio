@@ -1,6 +1,7 @@
 ---
 // Articles index: every published article as a card, newest first. While
-// there is none, one line says so (docs/CONTRACTS.md).
+// there is none, one line says so (docs/CONTRACTS.md). The link to the
+// projects closes the page in both cases.
 import ArticleGrid from '../../components/ArticleGrid.astro';
 import Notice from '../../components/Notice.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -10,7 +11,6 @@ import { resolveHref } from '../../lib/links';
 import { articlePages } from '../../site.config';
 
 const articles = await getArticles();
-// `elsewhere` is the link under the empty line, so the page leads somewhere.
 const { meta, heading, empty, elsewhere } = articlePages.index;
 ---
 
@@ -23,12 +23,10 @@ const { meta, heading, empty, elsewhere } = articlePages.index;
       ) : (
         <div class="empty">
           <Notice text={empty} />
-          <a class="arrow-link" href={resolveHref(elsewhere.href)}>
-            {elsewhere.label}
-          </a>
         </div>
       )
     }
+    <a class="arrow-link elsewhere" href={resolveHref(elsewhere.href)}>{elsewhere.label}</a>
   </section>
 </BaseLayout>
 
@@ -39,15 +37,13 @@ const { meta, heading, empty, elsewhere } = articlePages.index;
     padding-block: var(--space-7) var(--space-4);
   }
 
-  /* As wide as the text column of the other pages, with a way on below the line. */
+  /* As wide as the text column of the other pages. */
   .empty {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-5);
     max-width: 44rem;
   }
 
-  .empty > :global(.notice) {
-    width: 100%;
+  /* The way on, under the list or under the empty line. */
+  .elsewhere {
+    justify-self: start;
   }
 </style>

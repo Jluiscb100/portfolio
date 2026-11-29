@@ -8,7 +8,7 @@ import Prose from '../../components/Prose.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
 import TagList from '../../components/TagList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getArticles, type Article } from '../../lib/articles';
+import { getArticles, socialCover, type Article } from '../../lib/articles';
 import { canonicalUrl } from '../../lib/canonical';
 import { resolveHref } from '../../lib/links';
 import { articlePages } from '../../site.config';
@@ -29,7 +29,7 @@ const { back, originalPublication: publishedIn } = articlePages.page;
 const backHref = resolveHref(back.href);
 ---
 
-<BaseLayout title={title} description={summary} articleDate={date}>
+<BaseLayout title={title} description={summary} articleDate={date} image={socialCover(article)}>
   <article class="container article">
     <a class="back-link" href={backHref}>{back.label}</a>
     {placeholder && <Notice tone="alert" text={articlePages.sample.notice} />}

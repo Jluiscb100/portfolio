@@ -39,6 +39,13 @@ portfolio/
 └─ README.md
 ```
 
+## Image naming
+
+- One folder per type under `public/images/`: `profile`, `testimonials`, `credentials`, `projects/<slug>`, `articles/<slug>`, `social`, `placeholders`. No image sits directly in `public/images/`.
+- File names are lowercase kebab-case and say what or who the image is (`laura-smart.jpg`, `cfa-charter.png`), not a camera or export name.
+- No metadata in any image (no EXIF, XMP, IPTC or embedded comments).
+- Images the owner provides (recommenders' photos, credential badges) are used as provided: no cropping, recoloring or recompression.
+
 ## Collection `projects`
 
 | Field | Type | Required | Purpose |
