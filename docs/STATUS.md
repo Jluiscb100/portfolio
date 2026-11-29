@@ -7,6 +7,8 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## Orchestrator
 
+- [2026-11-28] Part 4 built (content-editor: home content, placeholder CV and cover; site-builder: home page and reusable project components). Reviewer PASS with 17 non-blocking findings (docs/reviews/part-4-2026-11-28.md). Deployed to the temporary URL (noindex) so the owner can review it. Waiting at the sign-off gate: visual direction, draft copy, and the questions in the review. Findings are routed after the owner answers, since several depend on his choices.
+- [2026-11-28] Owner decisions: Portfolio Optimizer shows as In construction until its app URL exists, then Live. Tools: optimizer python, streamlit; three-statement model python, excel; Prelegal nextjs, typescript, python, fastapi; FinAlly nextjs, python, fastapi; Reto Financiero, credit analytics and debt markets none yet. Tools enum gains nextjs, typescript, fastapi. Debt markets domain is credit; audience both for all; date is the date a project is added to the site; slugs confirmed; 404 copy approved; contract clarifications approved and written (image path, placeholder does not waive the live rule, unquoted dates, strict fields). Browser and device checks moved to Part 8. Part 4 started.
 - [2026-11-28] Part 3 done: first review FAIL (invented tool on the three-statement model; empty dates became 1970), fixed by content-editor, re-review PASS (docs/reviews/part-3-2026-11-28.md). Additions (404 page, PNG favicon, short name) PASS. Orchestrator edits: content-editor rule 2 reworded to match the contract (placeholder marks unapproved copy, draft hides); article author in CONTRACTS.md set to "Luis Cruz, CFA" per the owner rule that every version of the name keeps CFA. Open for the owner: project facts under Pending owner input, 404 copy, two wording clarifications in CONTRACTS.md. Next: Part 4 (site-builder with content-editor), sign-off gate.
 - [2026-11-28] Owner decisions: 404 page and PNG favicon fallback approved as v1 (PLAN state matrix and CONTRACTS updated; site-builder owns public/favicon.png); short name is "Luis Cruz, CFA" and every version of the name keeps CFA (CLAUDE.md Identity). One-off reassignment: site-builder changed shortName in src/site.config.ts (content-editor file) because the header fix depended on it. Old workflow runs from the replaced history deleted with the owner approval. Part 3 built by content-editor; review pending.
 - [2026-11-28] Part 2 fixes: reviewer PASS (docs/reviews/part-2-fixes-2026-11-28.md). Before the clean commit the orchestrator applied F1 (.gitignore comment), F2 (target months and a market note moved from PLAN.md section 6 to context/plan-private.md, because the plan says no promised dates), F4 (photo capture date removed from this log) and F5 (ownership table in CLAUDE.md). Left for site-builder in Part 4: F3 (separator between the two name spans). To propose to the owner: N2 (404 page) and F7 (PNG favicon fallback).
@@ -18,14 +20,78 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## Pending owner input
 
-- Part 3 project files, all seven are placeholders (lorem ipsum `question` and body; the optimizer `dataNote` too). To confirm or replace per project: title and summary (drafts from the plan), the real question and body copy, and the guessed fields: `domain` (Prelegal as `automation` and Debt markets as `portfolio` are the weakest fits), `audience` (`both` everywhere), `tools` (optimizer `python, streamlit`; the other six empty, including the three-statement model: is it built in Excel? No source says so, so the file has no tool until the owner confirms), `date` (set to 2026-11-28, the day the file was written, not the project's real start), the file names used as URL slugs, and cover images (none yet).
-- New CV PDF (being prepared from the final LinkedIn profile).
+- Project files: all seven are still placeholders (lorem ipsum `question` and body). To confirm or replace per project: title and summary (drafts), the real question and body copy, and a cover image. Draft summary using the owner's facts of 28 Nov, to approve: three-statement model, "A three-statement financial model as an interactive web app in Python, with the model to download in Excel and PDF."
+- Portfolio Optimizer: app URL, repo URL, screenshots and the `dataNote` text. When the app URL exists the file switches to `status: live` (the build then requires the link and the `dataNote`). Its summary still says "with its own repo and Streamlit app" while the card shows no link: keep or reword.
+- Tools not decided yet: Reto Financiero (to be redesigned), credit portfolio analytics, debt markets. Their `tools` are empty.
+- Home page copy, drafts in `src/site.config.ts`, to approve or rewrite:
+  - Hiring door, description: "Hiring for a role or a contract? Start with my CV, my LinkedIn profile or my story."
+  - Need a project done door, description: "Need credit portfolio analytics, finance automation or a financial model? See how I can help, or write to me."
+  - Featured section, heading "Featured project" and link "View project".
+  - In construction section, description: "What I am building now. Each project goes live when you can open it." Link "All projects".
+  - Latest articles section, link "All articles".
+  - Proof strip tools: Python, SQL, Excel (which ones, and how many).
+  - Profile photo alt text: "José Luis Cruz Balderas smiling, in a blue blazer, by a marina."
+  - Button labels taken from the contract's field purposes: "Open app", "View code", "Download Excel", "Watch video".
+- New CV PDF (being prepared from the final LinkedIn profile). Until then `public/cv/cv-placeholder.pdf` stands in: one page that says it is a placeholder and points to LinkedIn.
 - Real articles (owner decides later; v1 uses one placeholder).
 - Which LinkedIn recommendations go on the site, and the recommenders' names as they appear on LinkedIn.
-- Portfolio Optimizer app URL, repo URL and screenshots.
 
 ## site-builder
 
+- [2026-11-28] Part 4 (Home) built (local only, not committed, not deployed, not reviewed; waits for the owner's sign-off on the visual direction).
+  - Page: `src/pages/index.astro` now composes Hero, Doors, ProofStrip, featured project, "In construction" grid and LatestArticles; the Part 2 placeholder and its "under construction" note are gone. All copy and links come from `src/site.config.ts` and the projects collection. The only text typed in a component is a visually hidden ": <project title>" after "View project", so the link has a distinct accessible name.
+  - New components: `Hero`, `Doors`, `Door`, `ProofStrip`, `SectionHeader`, `FeaturedProject`, `ProjectCard`, `ProjectGrid`, `ProjectActions`, `StatusBadge`, `ToolList`, `ToolIcon`, `LatestArticles`, `ArticleCard`. New helpers in `src/lib/`: `links.ts` (`isExternal`, `resolveHref`), `projects.ts` (`getProjects`: no drafts, sorted by `order`; `projectPath`), `toolIcons.ts`. `src/styles/global.css` gains `.visually-hidden`, `.section`, `.button` (violet, plus `.outline`) and `.arrow-link`. Reusable in Part 5: `ProjectCard`, `ProjectGrid`, `StatusBadge`, `ToolList`, `ToolIcon`, `ProjectActions`.
+  - Design decisions.
+    - The two doors are the signature: two solid panels side by side, Hiring in violet `#820AD1` and Need a project done in blue `#1F6FD4`, white text and white pill links in the door's color. The brand pair shown as two poles, without a second gradient. The deep blue is used as the fill (not `#3A8DF2`) because white text on `#3A8DF2` does not reach 4.5.
+    - Gradient: still only the 4px header bar (one gradient surface per page).
+    - Hero: name in violet, headline as the single `h1` (72px at 1440), subline, photo as a rounded square on the right. On phones the photo is 72px beside the name so the doors start early.
+    - Everything else is neutral: white cards with a 1px line border and 20px radius, no shadows. Aqua is not used on the page today (no Live project, no data).
+    - Status badges per the contract: Live aqua fill with ink text (white on `#0BA376` fails contrast), In construction violet outline, Planned gray outline.
+    - Tools are chips with icon and visible name, so the visible name is the accessible name. Icons: one path each from Simple Icons 15.0.0 (CC0), inlined in `src/lib/toolIcons.ts` with the source in a comment, drawn in secondary gray; no dependency. Icons exist for Python, Streamlit, Scala, Spark, Databricks, Looker, Astro, Unity, Next.js, TypeScript, FastAPI. SQL, Excel, VBA and Power BI have no icon in that set and render as text chips. No CFA Institute logo anywhere.
+    - Project cards: the whole card is one link to `/projects/<id>/`; a project with `tools: []` renders no list at all. No dates shown.
+    - Featured cover: `alt=""` (the contract has no cover alt field). On wide screens the whole image shows inside its cell (`object-fit: contain` on the soft line color) instead of being cropped.
+    - `ProjectActions` renders one outline button per link field that exists and is not `#placeholder`; it renders nothing today. Logos on these buttons are Part 5.
+    - Latest articles: `LatestArticles` checks for files with `import.meta.glob` before calling `getCollection`, so the "collection is empty" warning does not appear; with 0 articles it renders nothing. The glob-loader warning (content config) still prints on every build.
+    - External links: `rel="noopener"`, same tab, with a small arrow icon. The CV link works (200, PDF) and carries `data-placeholder` in the markup; it has no visible mark.
+  - Iteration after the first screenshots: (1) a dashed edge on the CV pill looked like a rendering fault, removed in favor of the data attribute; (2) the featured cover was cropped on desktop, now shown whole; (3) on phones the photo moved beside the name, which brought the first door from 495px to 410px at 375 wide.
+  - `npm run build` (defaults, exit 0, final state of `dist/`):
+    ```
+    23:07:38   ├─ /404.html (+69ms)
+    23:07:39   ├─ /index.html (+47ms)
+    23:07:39 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    23:07:39 [build] 2 page(s) built in 2.67s
+    23:07:39 [build] Complete!
+    ```
+  - `npx astro check` (exit 0):
+    ```
+    Result (29 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - Pages build (PowerShell, `SITE_URL=https://jluiscb100.github.io`, `BASE_PATH=/portfolio/`, exit 0, `2 page(s) built`, env vars cleared, default build left in `dist/`). Every `href` and `src` in `dist/index.html`: 20 under `/portfolio/` (home, five nav paths, two CSS files, two favicons, the photo, the cover, the CV and the seven project paths; `/portfolio/projects/` is both a nav path and the "All projects" link), plus `#main`, the canonical, LinkedIn, GitHub and the mailto. None outside the base. One `h1`, 0 em dashes, 0 HTML comments, no "Latest articles" text. Sitemap unchanged (one `<loc>`).
+  - Browser (Playwright, Chromium, `astro preview` of the `/portfolio/` build):
+    | Viewport | Horizontal scroll | Elements past the right edge | Doors (top to bottom, px) | Photo and cover loaded |
+    |---|---|---|---|---|
+    | 1440x900 | no | 0 | both 456 to 683, side by side, above the fold | yes |
+    | 768x1024 | no | 0 | both 425 to 755, side by side, above the fold | yes |
+    | 375x812 | no | 0 | Hiring 410 to 698 (whole door above the fold), clients 714 to 950 (top visible) | yes |
+    | 320x640 | no | 0 | Hiring from 448 | yes |
+    - Requests: 0 failed. `/portfolio/cv/cv-placeholder.pdf` 200 `application/pdf`; `/portfolio/projects/portfolio-optimizer/` 404 with the 404 page (expected until Part 5).
+    - Headings: `h1` headline; `h2` Hiring, Need a project done, Featured project, In construction; `h3` the seven project titles.
+    - Fonts computed: headings Space Grotesk Variable, body Inter Variable.
+    - Contrast, computed in the page from the rendered colors for every text node in `main`: violet on background 6.93; ink on background 16.58; secondary on background 5.21; white on violet 7.21; violet on white 7.21; white on `#1F6FD4` 4.90; `#1F6FD4` on white 4.90; ink on white 17.25; secondary on white 5.42; `#1F6FD4` on background 4.71. Lowest is 4.71.
+    - Keyboard at 1440: skip link, name, five nav links, CV, LinkedIn, About, Work with me, Contact, View project, All projects, the six cards in order, footer. Every stop reports a solid outline: violet on light surfaces, white inside the doors, and on the cards the outline belongs to the pseudo-element that covers the whole card. Read from computed styles, not looked at stop by stop.
+    - Full-page screenshots reviewed by eye at 1440, 768, 375 and 320.
+  - `ArticleCard` was looked at once on a temporary page with made-up data (`src/pages/tmp-article.astro`, deleted, `dist/` rebuilt without it). Mistake, corrected: I ran one Pages build from Git Bash, which rewrote `BASE_PATH=/portfolio/` into a Windows path and broke every URL in that build; the measurements above are all from the PowerShell build that followed. The saved screenshots were taken from that PowerShell build while the temporary page still existed; the home page markup and CSS were the same.
+  - `.playwright-mcp/` deleted. Preview server stopped.
+  - Not checked: the Live and Planned badges in a browser (no project has those states; ink on aqua is about 5.4 by hand calculation, not measured), `LatestArticles` with a real article (0 articles; the card alone was viewed), `ProjectActions` with a real link, hover states by eye, the mobile menu after this change (header untouched), Firefox, Safari, a real phone, a screen reader, 200% zoom (browser and device checks are Part 8), GitHub Pages itself (nothing deployed).
+  - Open, for the owner or the orchestrator:
+    - The name shows twice on the first screen (header and hero), because the brief asks for the full name in the hero. Say if the hero should drop it.
+    - Excel, SQL, VBA and Power BI show as text chips. A neutral icon per tool is possible if preferred.
+    - The featured project and the six cards all read "In construction" under a section also named "In construction"; correct by the data, repetitive to the eye.
+    - Short summaries ("An educational game.") leave some cards mostly empty; real summaries will fix it.
+    - A cover alt field does not exist in the contract; covers are decorative for now.
 - [2026-11-28] Review finding B1 done (local only, not committed, not deployed, not re-reviewed): the 404 page always has `noindex` and has no canonical.
   - `src/layouts/BaseLayout.astro`: one optional boolean prop, `noindex` (default `false`). When a page sets it, the layout always renders `<meta name="robots" content="noindex">` and leaves out `<link rel="canonical">`. Without it nothing changes: canonical on every page, `noindex` only while `site.noindex` is true. `src/pages/404.astro` passes `noindex`. No other file changed.
   - `npm run build` (defaults, exit 0, final state of `dist/`):
@@ -166,6 +232,35 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## content-editor
 
+- [2026-11-28] Owner decisions applied to the content model, and home page content prepared for Part 4 (local only, not committed, not reviewed).
+  - Schema: `tools` enum gains `nextjs`, `typescript`, `fastapi` (contract first, already updated). No other schema change; the `cover` pattern already accepted `.svg`.
+  - `portfolio-optimizer.md`: `status: in-construction`; the two `#placeholder` links and the lorem ipsum `dataNote` are removed, because the live rule no longer asks for them and a link that does not exist should not be in the data. Still `featured: true`, `order: 1`, `placeholder: true`. New `cover: "/images/placeholders/project-cover.svg"`. When the app URL exists: add `appUrl` (and `repoUrl`), write the `dataNote`, set `status: live`.
+  - Tools: three-statement model `[python, excel]`; Prelegal `[nextjs, typescript, python, fastapi]`; trading workstation `[nextjs, python, fastapi]`; optimizer unchanged `[python, streamlit]`; Reto Financiero, credit portfolio analytics and debt markets stay `[]`.
+  - `debt-markets.md`: `domain: credit`. Prelegal already `automation`; `audience: both`, `date: 2026-11-28` and the file names stand as they were.
+  - Summary draft from the owner's facts: three-statement model (text under "Pending owner input"). The other six summaries are unchanged.
+  - `src/site.config.ts`, three exports now. `site` gains `cv` (`path`, `placeholder`) and `photo` (`path`, `width`, `height`, `alt`). New `labels`: display names for the 15 tools, the three statuses and the four project link buttons. New `home` (typed `Home`): `doors` (two, each `id`, `label`, `description`, `links`), `proof` (`items`, `tools`), `featured` (`heading`, `cta`), `inConstruction` (`heading`, `description`, `cta`), `articles` (`heading`, `cta`). A link is `{ label, href, placeholder? }`; `href` is a root-relative path or a full URL. Kept in one file (about 140 lines), not split.
+  - Sources: door labels, door link labels, proof items and the "In construction" and "Latest articles" headings are from PLAN section 2; status labels and button labels from CONTRACTS.md. Proof strip tools are Python, SQL and Excel: all three are in the LinkedIn profile and confirmed by the owner for projects. Every other string is a draft, listed under "Pending owner input".
+  - CV: a placeholder PDF, `public/cv/cv-placeholder.pdf` (1,127 bytes, one page, text only: "CV placeholder", that the CV is being prepared, and the LinkedIn URL). Chosen over a `#placeholder` link because PLAN section 2 asks for a placeholder PDF, and because the Hiring door then has a button that works and can be tested under the base path. The file name and `site.cv.placeholder: true` mark it. Written by hand with a one-off node command; no dependency added, no script left.
+  - Image: `public/images/placeholders/project-cover.svg` (889 bytes, 1200x675, palette colors only, reads "Image placeholder" and "Screenshot coming soon"). Rendered to PNG with `sharp` and viewed. Its text uses the viewer's system sans-serif, since an SVG shown through `<img>` cannot load the site fonts.
+  - Loaded values, read from a temporary endpoint (`src/pages/tmp-content-check.json.ts`, deleted; `dist/` rebuilt without it): 7 projects, all `in-construction`, `audience: both`, `date` 2026-11-28, `placeholder: true`, no links, no `dataNote`; domains portfolio, modeling, credit, automation, education, trading, credit in `order`; tools as listed above; only the optimizer is featured and has a cover. The same file checked at compile time that the tool labels and the schema enum have the same keys (`astro check` with it present: 13 files, 0 errors).
+  - `npm run build` (final state, exit 0):
+    ```
+    22:59:49   ├─ /404.html (+20ms)
+    22:59:49   ├─ /index.html (+6ms)
+    22:59:49 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    22:59:49 [build] 2 page(s) built in 1.56s
+    22:59:49 [build] Complete!
+    ```
+    `dist/cv/cv-placeholder.pdf` and `dist/images/placeholders/project-cover.svg` are in the output.
+  - `npx astro check` (exit 0):
+    ```
+    Result (12 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - For site-builder: render a project button only when its field exists; no project has a link now, so the featured card has no app or code button, only the link to its page. `home.articles` has nothing to show until Part 7 (0 articles). Projects have no cover alt field in the contract; the placeholder cover is decorative (`alt=""`). The Hiring door CV link has `placeholder: true`.
+  - Not done, not checked: no failing-build case was re-run for the enum (unchanged logic); the Pages build with `BASE_PATH`; nothing in a browser (no page uses this content yet).
 - [2026-11-28] Part 3 review fixes done locally (not committed, not re-reviewed): A1 and A2 (blocking), A3, A4 and the `..` part of A5.
   - A1: `src/content/projects/three-statement-model.md` now has `tools: []`. The question (is the model built in Excel) stays under "Pending owner input".
   - A2, root cause, proven: Astro parses frontmatter with the `yaml` package (`node_modules/@astrojs/internal-helpers/dist/yaml.js`, `customTags: ["timestamp"]`). Calling its `parseYaml` directly: unquoted `date: 2026-11-28` arrives as a `Date`, quoted `"2026-11-28"` as a string, an empty `date:` as `null`, `date: true` as a boolean. `z.coerce.date()` then runs `new Date(value)`, and `new Date(null)` is 1970-01-01T00:00:00.000Z, `new Date(true)` is 1970-01-01T00:00:00.001Z. So the coercion was the defect, and it was never needed for the normal case.
@@ -342,6 +437,17 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## reviewer
 
+- [2026-11-28] Part 4 (Home) review: PASS. No blocking findings, 17 non-blocking. Report: `docs/reviews/part-4-2026-11-28.md`. Reviewed the uncommitted working tree on top of `186d500`. The owner's sign-off on the visual direction is still pending.
+  - Run by the reviewer: `npm run build` exit 0 (2 pages), `npx astro check` exit 0 (29 files, 0 errors, 0 warnings, 0 hints), Pages build from PowerShell exit 0 with every `href`, `src` and font `url()` under `/portfolio/`; preview in Chromium with 0 failed requests, CV 200 `application/pdf`, photo and cover 200. Widths 320, 375, 768, 1440: no horizontal scroll. Keyboard at 1440 (23 stops, all with a visible ring), mobile menu at 375, JavaScript disabled: pass.
+  - Owner decisions: PLAN, CONTRACTS, the schema and the seven project files match them value for value. Contract wording: the three approved clarifications are written as approved; three more sentences (empty required text, unknown fields, file name as slug) and one generalization describe the schema as built and do not overstep in substance, but the owner should confirm them.
+  - Design system: only the 13 palette values in the built CSS, two fonts (except Arial inside the placeholder cover SVG), one gradient surface, aqua only on the Live badge, badges as the contract. Contrast measured for every text pair, hover and focus state: lowest 4.71; Live badge ink on aqua 5.35; Planned 5.42; white on the blue door 4.90.
+  - Content: career facts match the LinkedIn profile, no employer data, nothing quoted from `context/` beyond the approved headline and subline, 0 dashes, proof strip and chips state nothing unconfirmed. PDF and SVG opened.
+  - Exercised with temporary files (three projects, one article, one page; all removed): `ProjectActions` renders the four real links and never a `#placeholder` link; Live and Planned badges; `LatestArticles` with one article.
+  - Findings for site-builder: the "In construction" section lists every non-featured project whatever its status (`src/pages/index.astro` line 15); 12 link targets in `main` plus the nav lead to the 404 page until Parts 5 to 7; the CV pill gives a placeholder PDF with no visible mark; square focus ring on rounded cards; the `import.meta.glob` guard in `LatestArticles.astro`; a second `'#placeholder'` literal; letterboxed cover with hard-coded dimensions.
+  - Findings for content-editor: Arial in the cover SVG; each door repeats its heading in the next sentence; subline and proof strip state the same three facts; filler summaries.
+  - For the orchestrator and the owner: the LinkedIn profile says two projects are published on the site while the site shows them In construction; no alt field for covers in the contract; contract sentences to confirm; the gate questions at the end of the report.
+  - Left behind: nothing. `git status` and the SHA-1 of every modified and untracked file equal the snapshot from the start; `dist/` is a default build; env vars cleared; preview stopped; no `.playwright-mcp/`.
+  - Not covered: Firefox, Safari, a real phone, a screen reader, 200% zoom (Part 8), the live URL (nothing deployed), the Simple Icons version number.
 - [2026-11-28] Part 3 re-review: PASS. Additions and orchestrator edits: PASS. No blocking findings, 4 non-blocking. Report: the "Re-review" section of `docs/reviews/part-3-2026-11-28.md`. Reviewed the uncommitted working tree on top of `fc82292`.
   - Run by the reviewer: `npm run build` exit 0 (2 pages), `npx astro check` exit 0 (12 files, 0 errors, 0 warnings, 0 hints), 17 temporary content files one per build, Pages build from PowerShell exit 0 with the heads of both pages read. Temporary files removed, env vars cleared, `dist/` left as a default build, `git status` unchanged at 15 paths.
   - Closed: A1 (`tools: []`), A2 (empty `date:`, `date: true`, empty `updated:`, a quoted date and `date: 5` all fail with a clear message; a valid file builds), A3 (unknown keys fail in both collections), A4 (empty and blank required strings fail), A5 for `..`, A7 (agent rule 2 matches the contract), B1 (404 page: `noindex`, no canonical; home page: canonical and the site-wide `noindex`).

@@ -3,16 +3,14 @@ title: "Portfolio Optimizer"
 summary: "A portfolio optimizer built on Markowitz and other methods, with its own repo and Streamlit app."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: portfolio
-status: live
+status: in-construction
 audience: both
 tools: [python, streamlit]
 order: 1
 date: 2026-11-28
 placeholder: true
 featured: true
-appUrl: "#placeholder"
-repoUrl: "#placeholder"
-dataNote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+cover: "/images/placeholders/project-cover.svg"
 ---
 
 ## The question

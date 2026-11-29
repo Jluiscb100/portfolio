@@ -2,7 +2,7 @@
 title: "Debt markets"
 summary: "A project on debt markets."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
-domain: portfolio
+domain: credit
 status: in-construction
 audience: both
 tools: []

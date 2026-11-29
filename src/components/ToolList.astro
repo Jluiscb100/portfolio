@@ -1,0 +1,33 @@
+---
+// A row of tool chips. Renders nothing for an empty list.
+import type { Tool } from '../site.config';
+import ToolIcon from './ToolIcon.astro';
+
+interface Props {
+  tools: readonly Tool[];
+}
+
+const { tools } = Astro.props;
+---
+
+{
+  tools.length > 0 && (
+    <ul class="tools">
+      {tools.map((tool) => (
+        <li>
+          <ToolIcon tool={tool} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+</style>

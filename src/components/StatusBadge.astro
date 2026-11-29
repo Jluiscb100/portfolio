@@ -1,0 +1,57 @@
+---
+// Status badge per docs/CONTRACTS.md: Live aqua fill, In construction violet outline, Planned gray outline.
+import { labels } from '../site.config';
+
+interface Props {
+  status: keyof typeof labels.status;
+}
+
+const { status } = Astro.props;
+---
+
+<span class={`badge ${status}`}>{labels.status[status]}</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.2rem var(--space-3);
+    border: 1.5px solid;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .badge::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .live {
+    background: var(--color-data-fill);
+    border-color: var(--color-data-fill);
+    color: var(--color-ink);
+  }
+
+  .in-construction {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+
+  /* An outlined dot: work in progress. */
+  .in-construction::before {
+    background: none;
+    border: 1.5px solid currentColor;
+  }
+
+  .planned {
+    border-color: var(--color-text-secondary);
+    color: var(--color-text-secondary);
+  }
+</style>

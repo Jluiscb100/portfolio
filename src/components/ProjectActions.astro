@@ -1,0 +1,41 @@
+---
+// Action buttons of a project: one per link field that exists and is not "#placeholder".
+// Renders nothing when the project has no links.
+import type { Project } from '../lib/projects';
+import { labels } from '../site.config';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const fields = Object.keys(labels.projectLinks) as (keyof typeof labels.projectLinks)[];
+const actions = fields
+  .map((field) => ({ label: labels.projectLinks[field], href: project.data[field] }))
+  .filter((action) => action.href && action.href !== '#placeholder');
+---
+
+{
+  actions.length > 0 && (
+    <ul class="actions">
+      {actions.map((action) => (
+        <li>
+          <a class="button outline" href={action.href} rel="noopener">
+            {action.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+</style>

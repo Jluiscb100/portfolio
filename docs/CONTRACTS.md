@@ -45,21 +45,23 @@ portfolio/
 | domain | enum: portfolio, credit, automation, modeling, education, trading | yes | Filter |
 | status | enum: live, in-construction, planned | yes | Badge and filter |
 | audience | enum: hiring, clients, both | yes | Which door features it |
-| tools | array of enum (python, sql, excel, vba, streamlit, scala, spark, databricks, powerbi, looker, astro, unity) | yes | Tool icons |
+| tools | array of enum (python, sql, excel, vba, streamlit, scala, spark, databricks, powerbi, looker, astro, unity, nextjs, typescript, fastapi) | yes | Tool icons |
 | featured | boolean | no | Show on home as featured |
 | appUrl | url | no | Open app |
 | repoUrl | url | no | View code |
 | excelUrl | url | no | Download Excel |
 | videoUrl | url | no | Watch video |
 | dataNote | string | yes if live | Data source and confidentiality |
-| cover | image | no | Card and header image |
+| cover | image path | no | Card and header image |
 | order | number | no | Manual sort |
-| date | date | yes | Created |
+| date | date | yes | The date the project was added to the site |
 | updated | date | no | Last update |
 | draft | boolean | no | Hide without deleting |
 | placeholder | boolean | no | Lorem ipsum content to be replaced before production |
 
-Rule: if `status` is `live`, `appUrl` or `repoUrl` is required and `dataNote` is required. The build fails otherwise, unless `placeholder: true` (then `#placeholder` links are allowed).
+Rule: if `status` is `live`, `appUrl` or `repoUrl` is required and `dataNote` is required; the build fails otherwise. `placeholder: true` does not waive this rule: it only allows the literal `#placeholder` in place of a real URL. A project whose app or repo is not public yet stays `in-construction` and switches to `live` when its URL exists.
+
+Format rules for both collections: an image path is a root-relative path to a file under `public/images/` (for example `/images/projects/<slug>/cover.png`); dates are written unquoted as `YYYY-MM-DD`; required text cannot be empty; unknown or misspelled fields fail the build. The file name is the URL slug.
 
 Body (Markdown) sections, in this order: `## The question`, `## How it works`, `## What it shows`, `## Limits and next steps`.
 
@@ -72,7 +74,7 @@ Modeled on the owner's v0 article page: category above the title, cover image, d
 | title | string | yes | Title |
 | summary | string, max 160 | yes | Card and meta description |
 | category | string | yes | Shown above the title (e.g., Economy, Technology) |
-| cover | image | yes | Header image and card image |
+| cover | image path | yes | Header image and card image |
 | coverAlt | string | yes | Alt text |
 | date | date | yes | Publication date |
 | tags | array of string | no | Shown at the bottom |

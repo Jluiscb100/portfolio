@@ -1,11 +1,11 @@
 ---
 title: "Three-statement financial model"
-summary: "A three-statement financial model."
+summary: "A three-statement financial model as an interactive web app in Python, with the model to download in Excel and PDF."
 question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: modeling
 status: in-construction
 audience: both
-tools: []
+tools: [python, excel]
 order: 2
 date: 2026-11-28
 placeholder: true

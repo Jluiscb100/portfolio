@@ -117,3 +117,57 @@ a:hover {
   margin-inline: auto;
   padding-inline: var(--page-gutter);
 }
+
+/* Text for assistive technology only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Vertical rhythm between page sections. */
+.section {
+  padding-top: var(--space-8);
+}
+
+/* Actions are violet. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-brand);
+  border: 1.5px solid var(--color-brand);
+  border-radius: var(--radius-pill);
+  color: var(--color-surface);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--color-surface);
+  color: var(--color-brand);
+}
+
+.button.outline {
+  background: var(--color-surface);
+  color: var(--color-brand);
+}
+
+.button.outline:hover {
+  background: var(--color-brand);
+  color: var(--color-surface);
+}
+
+/* A text link that leads to a fuller list. */
+.arrow-link {
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.arrow-link::after {
+  content: ' \2192';
+}

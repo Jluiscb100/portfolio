@@ -5,7 +5,7 @@ question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
 domain: trading
 status: in-construction
 audience: both
-tools: []
+tools: [nextjs, python, fastapi]
 order: 6
 date: 2026-11-28
 placeholder: true

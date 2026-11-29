@@ -1,0 +1,22 @@
+---
+import { home } from '../site.config';
+import Door from './Door.astro';
+---
+
+<div class="container doors">
+  {home.doors.map((door) => <Door door={door} />)}
+</div>
+
+<style>
+  .doors {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .doors {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+    }
+  }
+</style>

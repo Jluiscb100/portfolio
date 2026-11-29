@@ -48,7 +48,7 @@ Follow the design system in `CLAUDE.md`. Light background, white rounded cards w
 
 | Project | Status in v1 | Notes |
 |---|---|---|
-| Portfolio Optimizer (Markowitz and other methods) | Live (when the app is deployed) | Featured. Own repo and Streamlit app |
+| Portfolio Optimizer (Markowitz and other methods) | In construction until its app URL exists, then Live | Featured. Own repo and Streamlit app |
 | Three-statement financial model | In construction | |
 | Credit portfolio analytics | In construction | |
 | Prelegal (contract drafting assistant) | In construction | |
@@ -56,7 +56,7 @@ Follow the design system in `CLAUDE.md`. Light background, white rounded cards w
 | Trading workstation (FinAlly) | In construction | Adaptation |
 | Debt markets | In construction | |
 
-Confirmed by the owner on 28 Nov 2026: one live project and six in construction, with no promised dates. The list will change as projects are added. Until the optimizer app is deployed, its page uses `placeholder: true` with `#placeholder` links; it stays first in the list.
+Confirmed by the owner on 28 Nov 2026: seven projects in construction, with no promised dates. The Portfolio Optimizer switches to Live when its app URL exists; it stays featured and first in the list. The list will change as projects are added.
 
 ## 7. State matrix
 
@@ -122,8 +122,8 @@ Success: all projects load with correct types.
 ## Part 4 · Home
 
 Goal: the home page with the two doors.
-- [ ] Hero with placeholder headline, two doors, proof strip
-- [ ] Featured project card, "In construction" grid, latest articles
+- [x] Hero with the approved headline, two doors, proof strip
+- [x] Featured project card, "In construction" grid, latest articles (hidden until an article exists)
 Tests: build; check at 375px, 768px and 1440px.
 Success: owner approves the visual direction. Sign-off gate.
 
@@ -152,6 +152,7 @@ Success: the article page renders like the v0 article (category, cover, date, ta
 ## Part 8 · Visual and quality pass
 
 - [ ] Responsive check, keyboard navigation, alt text, contrast
+- [ ] Browser and device checks: Firefox, Safari, a real phone, a screen reader
 - [ ] Meta tags and social preview image
 Tests: Lighthouse accessibility at least 95 on home and project page.
 
