@@ -1,7 +1,8 @@
 ---
 // Filters of the projects index, by domain and by status. Progressive
-// enhancement: the block is hidden until the script runs, so without
-// JavaScript the page is the full list. It filters the [data-project] items
+// enhancement: the block shows only when scripts are on (the class "js" that
+// BaseLayout sets on <html> from the head), so it is in the first paint and
+// the list under it does not move; without JavaScript the page is the full list. It filters the [data-project] items
 // rendered by ProjectGrid. A group shows only the values some project has,
 // and only when there is more than one to choose from.
 import type { Project } from '../lib/projects';
@@ -50,7 +51,7 @@ const groups = [
 
 {
   groups.length > 0 && (
-    <div class="filters" data-filters hidden>
+    <div class="filters" data-filters>
       {groups.map((group) => (
         <FilterGroup field={group.field} label={group.label} allLabel={filters.all} options={group.options} />
       ))}
@@ -114,15 +115,18 @@ const groups = [
     }
 
     apply();
-    root.hidden = false;
   }
 </script>
 
 <style>
   .filters {
-    display: grid;
+    display: none;
     gap: var(--space-4);
     margin-bottom: var(--space-5);
+  }
+
+  :global(.js) .filters {
+    display: grid;
   }
 
   .result {

@@ -43,6 +43,19 @@ The main session is the **orchestrator**: it reads the plan, assigns each part t
 
 **The loop for each part:** orchestrator assigns, owner agent builds and logs evidence in `docs/STATUS.md`, reviewer checks against the part's success criteria and writes `docs/reviews/part-N-*.md`, findings go back to the owning agent, repeat until PASS. At a sign-off gate, the orchestrator shows the owner the result and waits.
 
+**Model per task.** The orchestrator picks the model when it assigns a task, by the task and not by the agent:
+- the strongest available model for deciding, planning, judging, deep reviews and ambiguous or high-risk work;
+- a mid-tier model for building what the plan and the contracts already specify;
+- the lightest model for mechanical tasks (renaming, moving, searching, running commands).
+
+When the choice is not the obvious one, it is logged in `docs/STATUS.md` with the reason.
+
+**Two review levels.**
+- **Change review**, for small fixes: only the changed files and the pages they affect, plus build, `astro check` and the link check. One Lighthouse run only if the change is visual.
+- **Full review**, only when closing a part, before the release, or when the orchestrator judges it necessary: everything in `.claude/agents/reviewer.md`.
+
+The orchestrator says which level it wants when it calls the reviewer.
+
 ## How to work: a framework, not a straitjacket
 
 This file, `docs/PLAN.md` and the agent files are a framework. The orchestrator and the agents may adjust them when the context calls for it: create an agent for something not foreseen, merge agents, reassign files, split or reorder a part, or swap a minor tool.

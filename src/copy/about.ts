@@ -1,5 +1,5 @@
 // Copy for the About page (docs/PLAN.md section 2). Approved by the owner on
-// 29 Nov 2026, except what is marked DRAFT. Career facts come only from the
+// 29 Nov 2026. Career facts come only from the
 // owner's public LinkedIn profile.
 
 import { site, type Link, type Tool } from '../site.config';
@@ -180,7 +180,6 @@ export const about: About = {
   // the owner says so. The three badge images and verification URLs are the
   // owner's (29 Nov 2026); the images are used as provided. DELF B2 and PLIUL
   // have no digital badge and never get `image` or `verifyUrl`.
-  // DRAFT (docs/STATUS.md, "Pending owner input"): the three `imageAlt` texts.
   credentials: {
     heading: 'Credentials',
     verifyLabel: 'Verify',

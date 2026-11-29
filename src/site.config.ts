@@ -225,7 +225,7 @@ export type ArticlePages = {
     meta: { title: string; description: string };
     heading: string;
     // The one line the index shows while no published article exists, and the
-    // link under it. Not visible while the sample article is listed.
+    // link that closes the page in both states (`elsewhere`).
     empty: string;
     elsewhere: Link;
   };

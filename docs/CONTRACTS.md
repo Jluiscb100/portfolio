@@ -43,8 +43,9 @@ portfolio/
 
 - One folder per type under `public/images/`: `profile`, `testimonials`, `credentials`, `projects/<slug>`, `articles/<slug>`, `social`, `placeholders`. No image sits directly in `public/images/`.
 - File names are lowercase kebab-case and say what or who the image is (`laura-smart.jpg`, `cfa-charter.png`), not a camera or export name.
-- No metadata in any image (no EXIF, XMP, IPTC or embedded comments).
-- Images the owner provides (recommenders' photos, credential badges) are used as provided: no cropping, recoloring or recompression.
+- No metadata in any image (no EXIF, XMP, IPTC or embedded comments). Format headers do not count as metadata: the JFIF header of a JPEG, the pixel density chunk of a PNG, or the `<title>` of an SVG.
+- Images the owner provides (recommenders' photos, credential badges) are used as provided: no cropping, recoloring or recompression. Removing metadata without re-encoding the image does not count as a change.
+- The two favicons (`favicon.svg`, `favicon.png`) stay at the root of `public/`, where browsers look for them. The naming and no-metadata lines apply to them too.
 
 ## Collection `projects`
 
@@ -88,7 +89,7 @@ Modeled on the owner's v0 article page: category above the title, cover image, d
 | title | string | yes | Title |
 | summary | string, max 160 | yes | Card and meta description |
 | category | string | yes | Shown above the title (e.g., Economy, Technology) |
-| cover | image path | yes | Header image and card image |
+| cover | image path | yes | Header image, card image and the preview image when the article is shared. A raster image (not SVG) at least 1200px wide; only the sample article may use a placeholder image, and it is shared with the site image instead |
 | coverAlt | string | yes | Alt text |
 | date | date | yes | Publication date |
 | tags | array of string | no | Shown at the bottom |

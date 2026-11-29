@@ -38,6 +38,10 @@ const socialImageUrl = new URL(withBase(socialImage.path), Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Runs before the body is parsed, so CSS that depends on scripts (collapsed mobile menu, project filters) applies from the first paint. */}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
