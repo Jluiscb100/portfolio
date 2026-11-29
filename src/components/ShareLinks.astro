@@ -1,7 +1,8 @@
 ---
 // Share an article: two plain links (LinkedIn, X) and a button that copies
 // the page's address. No third-party script and no tracking parameter. The
-// button needs JavaScript and the Clipboard API, so it stays hidden without them.
+// button needs JavaScript and the Clipboard API, so its list item stays hidden
+// without them and the list has two items, not three.
 import { articlePages } from '../site.config';
 
 interface Props {
@@ -21,8 +22,8 @@ const xUrl = `https://x.com/intent/post?${new URLSearchParams({ url, text: title
   <ul>
     <li><a class="button outline" href={linkedinUrl}>{linkedin}</a></li>
     <li><a class="button outline" href={xUrl}>{x}</a></li>
-    <li>
-      <button class="button outline copy" type="button" data-url={url} data-copy={copy} data-copied={copied} hidden>
+    <li hidden>
+      <button class="button outline copy" type="button" data-url={url} data-copy={copy} data-copied={copied}>
         {copy}
       </button>
     </li>
@@ -37,7 +38,7 @@ const xUrl = `https://x.com/intent/post?${new URLSearchParams({ url, text: title
 
   // The Clipboard API exists only on https and on localhost.
   if (navigator.clipboard) {
-    button.hidden = false;
+    button.closest('li')!.hidden = false;
     button.addEventListener('click', async () => {
       await navigator.clipboard.writeText(url!);
       button.textContent = copied!;

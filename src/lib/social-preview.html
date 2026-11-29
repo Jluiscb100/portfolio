@@ -1,0 +1,130 @@
+<!doctype html>
+<!--
+  Source of public/images/social/preview.png (1200x630), the image a shared
+  link shows. Not a page of the site: Astro only serves src/pages/.
+
+  The three texts are copies of site.name, site.headline and site.subline in
+  src/site.config.ts. When one changes, change it here and render again, from
+  the project folder, with the installed Chrome (PowerShell):
+
+  & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 --screenshot="$PWD\public\images\social\preview.png" "$PWD\src\lib\social-preview.html"
+
+  Fonts: the self-hosted variable fonts of the site, read from node_modules.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Social preview</title>
+    <style>
+      @font-face {
+        font-family: 'Space Grotesk Variable';
+        font-weight: 300 700;
+        src: url('../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2')
+          format('woff2-variations');
+      }
+
+      @font-face {
+        font-family: 'Inter Variable';
+        font-weight: 100 900;
+        src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+          format('woff2-variations');
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        grid-template: 1fr auto / 1fr 300px;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #fbfafc;
+        color: #1a1a24;
+        font-family: 'Inter Variable';
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* The single gradient surface: violet to blue, with the monogram of the favicon. */
+      .bridge {
+        display: grid;
+        grid-area: 1 / 2 / 3 / 3;
+        place-items: center;
+        background: linear-gradient(160deg, #820ad1, #3a8df2);
+      }
+
+      .bridge svg {
+        width: 168px;
+        height: 168px;
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 2.8;
+        stroke-linecap: round;
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        padding: 24px 72px 0;
+      }
+
+      h1 {
+        max-width: 13ch;
+        font-family: 'Space Grotesk Variable';
+        font-size: 98px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.035em;
+      }
+
+      .subline {
+        color: #6b6878;
+        font-size: 29px;
+        line-height: 1.4;
+        text-wrap: balance;
+      }
+
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 0 72px;
+        padding: 30px 0 44px;
+        border-top: 2px solid #e4e1ec;
+        font-family: 'Space Grotesk Variable';
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .mark {
+        width: 18px;
+        height: 18px;
+        background: #820ad1;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>I build the tools finance runs on.</h1>
+      <p class="subline">
+        CFA charterholder working on credit portfolio analytics, financial models and finance automation.
+      </p>
+    </main>
+    <footer>
+      <span class="mark"></span>
+      José Luis Cruz Balderas, CFA
+    </footer>
+    <div class="bridge">
+      <svg viewBox="4 6 24 20">
+        <path d="M12.5 8.5V19.75a3.25 3.25 0 0 1-6.5 0" />
+        <path d="M26.4 10.75A4.5 4.5 0 0 0 18 13v5.5a4.5 4.5 0 0 0 8.4 2.25" />
+      </svg>
+    </div>
+  </body>
+</html>

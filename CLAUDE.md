@@ -4,7 +4,7 @@
 
 Read this first. Everything below it is detail.
 
-**Status: Parts 2 and 3 are done; Part 4 (Home) is approved by the owner; Parts 5, 6 and 7 are done (reviewer PASS; Part 6 copy approved by the owner); Part 8 (visual and quality pass) is next.** The site is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
+**Status: Parts 2 and 3 are done; Part 4 (Home) is approved by the owner; Parts 5 to 8 are done (reviewer PASS; Part 6 copy approved by the owner). Open before the production release: the owner's hand checks (Firefox, Safari, a real phone, a screen reader) and the definition of done in `docs/PLAN.md` (placeholders, sample article, `noindex`).** The site is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
 
 ## Identity on the site
 
@@ -94,7 +94,7 @@ These are the whole palette; do not add more. Light mode by default (violet fail
 ## Placeholders: never block on missing information
 
 If a piece of content is missing (copy, a link, an image, an article, the CV), do not stop and do not invent facts. Use a clearly marked placeholder and keep building:
-- Text: lorem ipsum in the content file only. Lorem ipsum is never shown on the site: a placeholder page shows a short approved line instead (see `docs/CONTRACTS.md`). Links: `#placeholder`. Images: a neutral placeholder image in `public/images/placeholders/`.
+- Text: lorem ipsum in the content file only. Lorem ipsum is shown on the site in one place only: the sample article, during the preview, under a "Sample" badge and the notice "Sample article to preview the layout." It is removed before the production release. Everywhere else a placeholder page shows a short approved line instead (see `docs/CONTRACTS.md`). Links: `#placeholder`. Images: a neutral placeholder image in `public/images/placeholders/`.
 - Mark the content file with `placeholder: true` (see `docs/CONTRACTS.md`).
 - Log it under "Pending owner input" in `docs/STATUS.md`.
 Before the production release every placeholder is removed or replaced; the reviewer checks it.
@@ -123,3 +123,5 @@ The repo is public: it shows the method as well as the site. Tracked files must 
 `site` and `base` come from the `SITE_URL` and `BASE_PATH` environment variables (set in `.github/workflows/deploy.yml`; defaults `http://localhost:4321` and `/`). The site is served under a subpath on GitHub Pages, so every internal link and `public/` asset goes through `withBase()` from `src/lib/withBase.ts`, which takes a root-relative path: `withBase('/projects/')`. Do not prefix `import.meta.env.BASE_URL` by hand.
 
 To build as GitHub Pages does, in PowerShell: `$env:SITE_URL='https://jluiscb100.github.io'; $env:BASE_PATH='/portfolio/'; npm run build`. Do not set `BASE_PATH` from Git Bash: it rewrites a leading `/` into a Windows path.
+
+Lighthouse (not a project dependency; needs Chrome installed): with `npm run preview` running in another terminal, in PowerShell: `npx --yes lighthouse@13.6.0 http://localhost:4321/ --quiet --chrome-flags="--headless=new" --output=html --output-path="$env:TEMP\lighthouse.html"`, then open that file; repeat with a project page URL. Build and preview must use the same `SITE_URL` and `BASE_PATH` (add the base to the URL), and `dist/` must not be rebuilt in between: a report that lists 404s under "Browser errors were logged to the console" measured an unstyled page and is not valid.

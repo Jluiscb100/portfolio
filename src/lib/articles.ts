@@ -13,6 +13,16 @@ export async function getArticles(): Promise<Article[]> {
   return articles.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+/**
+ * The newest real articles, for the home page. The sample article
+ * (`placeholder: true`) is listed only on the Articles page: lorem ipsum
+ * stays off the home.
+ */
+export async function getLatestArticles(limit: number): Promise<Article[]> {
+  const articles = await getArticles();
+  return articles.filter((article) => !article.data.placeholder).slice(0, limit);
+}
+
 export function articlePath(article: Article): string {
   return `/articles/${article.id}/`;
 }

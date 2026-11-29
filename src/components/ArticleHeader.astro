@@ -3,20 +3,24 @@
 import { dateParts, type Article } from '../lib/articles';
 import { readingMinutes } from '../lib/readingTime';
 import { articlePages } from '../site.config';
+import SampleBadge from './SampleBadge.astro';
 
 interface Props {
   article: Article;
 }
 
 const { article } = Astro.props;
-const { title, category } = article.data;
+const { title, category, placeholder } = article.data;
 const date = dateParts(article.data.date);
 const { author, readingTime } = articlePages.page;
 const minutes = readingMinutes(article.body ?? '');
 ---
 
 <header class="article-header">
-  <p class="category">{category}</p>
+  <p class="category">
+    {category}
+    {placeholder && <SampleBadge />}
+  </p>
   <h1>{title}</h1>
   <ul class="meta">
     <li><time datetime={date.iso}>{date.label}</time></li>
@@ -32,6 +36,10 @@ const minutes = readingMinutes(article.body ?? '');
   }
 
   .category {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
     color: var(--color-brand);
     font-weight: var(--weight-bold);
   }

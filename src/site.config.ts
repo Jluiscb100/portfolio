@@ -7,8 +7,10 @@
 // file marked `placeholder: true`; never render a link that has this value.
 export const PLACEHOLDER_LINK = '#placeholder';
 
-// Where the stand-in images live (public/images/placeholders/). A page never
-// shows an image whose path starts with this prefix.
+// Where the stand-in images live (public/images/placeholders/). Only the
+// sample article (an article with `placeholder: true`) shows an image whose
+// path starts with this prefix. The schema refuses one as the cover of any
+// other article, and project pages skip it.
 export const PLACEHOLDER_IMAGES = '/images/placeholders/';
 
 export const site = {
@@ -212,9 +214,14 @@ export type ArticlePages = {
   index: {
     meta: { title: string; description: string };
     heading: string;
-    // The one line the index shows while no published article exists.
+    // The one line the index shows while no published article exists, and the
+    // link under it. Not visible while the sample article is listed.
     empty: string;
+    elsewhere: Link;
   };
+  // For the sample article (`placeholder: true`, docs/CONTRACTS.md): `badge`
+  // goes on its card and on its page, `notice` at the top of its page.
+  sample: { badge: string; notice: string };
   page: {
     // The author of every article (docs/CONTRACTS.md).
     author: string;
@@ -233,8 +240,7 @@ export type ArticlePages = {
 };
 
 // Articles index and article page (docs/PLAN.md section 2, docs/CONTRACTS.md).
-// Approved by the owner: `index.empty` (29 Nov 2026) and `page.author`.
-// DRAFT: every other string (docs/STATUS.md, "Pending owner input").
+// Approved by the owner on 29 Nov 2026.
 export const articlePages: ArticlePages = {
   index: {
     meta: {
@@ -243,6 +249,11 @@ export const articlePages: ArticlePages = {
     },
     heading: 'Articles',
     empty: 'Articles are coming soon',
+    elsewhere: { label: 'All projects', href: '/projects/' },
+  },
+  sample: {
+    badge: 'Sample',
+    notice: 'Sample article to preview the layout.',
   },
   page: {
     author: site.shortName,

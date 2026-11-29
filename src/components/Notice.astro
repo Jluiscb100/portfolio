@@ -1,33 +1,48 @@
 ---
-// One calm line that says something is not here yet: a project page whose
-// write-up is pending, the Articles page before the first article.
-// Information, not a warning.
+// One line that says what the reader is looking at. Calm (the default):
+// something is not here yet, as on a project page whose write-up is pending
+// or the Articles page before the first article. Alert: this is not real
+// content, as on the sample article.
 interface Props {
   text: string;
+  tone?: 'calm' | 'alert';
 }
 
-const { text } = Astro.props;
+const { text, tone = 'calm' } = Astro.props;
 ---
 
-<p class="notice">{text}</p>
+<p class:list={['notice', tone]}>{text}</p>
 
 <style>
   .notice {
     display: flex;
     align-items: baseline;
     gap: var(--space-3);
-    padding-block: var(--space-5);
-    border-block: 1px solid var(--color-line);
     font-size: var(--text-lg);
   }
 
+  .calm {
+    padding-block: var(--space-5);
+    border-block: 1px solid var(--color-line);
+  }
+
   /* The outlined dot of the "In construction" badge. */
-  .notice::before {
+  .calm::before {
     content: '';
     flex: none;
     width: 0.6rem;
     height: 0.6rem;
     border: 2px solid var(--color-brand);
     border-radius: 50%;
+  }
+
+  .alert {
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-alert-bg);
+    border: 1px dashed var(--color-alert);
+    border-radius: var(--radius-sm);
+    color: var(--color-alert);
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
   }
 </style>

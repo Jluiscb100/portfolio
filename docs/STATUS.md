@@ -7,6 +7,8 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## Orchestrator
 
+- [2026-11-29] Part 8 done in Chromium: reviewer PASS with 14 non-blocking findings (docs/reviews/part-8-2026-11-29.md); Lighthouse accessibility 100 on home, a project page, About, the Articles index and the sample article. Orchestrator decision, validated by the reviewer: the home does not list the sample article (lorem ipsum stays off the home). The owner asked to skip the Firefox and WebKit installs; the instruction reached the site-builder after it had already installed them into the Playwright cache outside the project and run a sweep, so those results are informational and the browser and device checks stay open for the owner to do by hand. Orchestrator fixed findings 2 and 5 (PLAN row, CONTRACTS folder layout). Deployed. Open before the production release: the definition of done (placeholders, sample article, noindex) and the owner's hand checks.
+- [2026-11-29] Owner decisions after Part 7: everything done beyond his words is approved; the AFM sentence moves to second place and is reworded by him; Agustin Gandara's role is "Business Optimization Manager, dLocal"; relationship lines become short labels next to the date; the "All projects" link on Articles stays; all Articles labels and the meta description approved. Change of plan: the sample article is visible during the preview with a "Sample" badge and the notice "Sample article to preview the layout."; lorem ipsum is allowed only there; removing it is in the definition of done (CLAUDE.md, PLAN and CONTRACTS updated). New: "Credentials" grid of badge cards on About, as a typed list in src/copy/about.ts (fields in CONTRACTS; badge images and verification URLs pending from the owner). Framework change: site-builder owns public/images/social/ for the social preview image. Part 8 started, including the four carried items.
 - [2026-11-29] Part 6 closed (copy approved by the owner; his changes applied exactly, confirmed by the reviewer byte for byte for the four recommendations). Part 7 built (content-editor: hidden draft article, article strings; site-builder: testimonials with photos, Honors, Articles index and article page, draft rule in one helper). Reviewer PASS with 14 non-blocking findings (docs/reviews/part-7-2026-11-29.md); no dead internal link is left. Orchestrator fixed the PLAN leftovers (findings 8 and 9). Deployed. Open for the owner: position of the AFM sentence, Agustin Gandara's job title, the relationship lines, the Articles draft strings, the "All projects" link on the empty Articles page. Next: Part 8 (visual and quality pass).
 - [2026-11-29] Part 6 copy approved by the owner with changes (routed to content-editor): one sentence removed and the Vancouver sentence reworded in the About story, chronology kept; both figures back, worded as on his profile; AFM and CAIA sentence added; new Honors section with the hackathon first place; one Work with me sentence reworded, the four "how we work" phrases kept; LinkedIn language labels kept; Bancomext, volunteering and publications stay out. Testimonials: four recommendations chosen by the owner, with name, role, date, photo (with permission, shown as provided) and a link to each recommender's profile; two typo fixes, one marked omission and one translation approved by him (CLAUDE.md content rule updated to match). Part 7: lorem ipsum is never shown; Articles shows "Articles are coming soon" until a real article exists; the placeholder article is a hidden draft (PLAN and CONTRACTS updated). Part 7 started.
 - [2026-11-29] Part 6 built (content-editor: copy in src/copy/; site-builder: Part 5 decisions applied, About, Work with me and Contact pages; devops: base path for Markdown body links and images, highlighting off). Reviewer PASS with 19 non-blocking findings (docs/reviews/part-6-2026-11-29.md). Orchestrator decisions before the review, validated by the reviewer: the four unpicked LinkedIn recommendations and two employer figures in the About story were moved to context/part6-held-back.md (red lines: when in doubt it stays out; the reviewer recommends the owner reinstates the figures). After the review the orchestrator aligned the Pending owner input list and two lines of the review file with that hold (finding 1). Deployed for the owner to read. Part 6 closes when the owner approves the copy.
@@ -31,21 +33,96 @@ How to append: read the file, insert after this header, write it back. Never use
 - Tools not decided yet: Reto Financiero (to be redesigned), credit portfolio analytics, debt markets. Their `tools` are empty.
 - Home page, one thing to look at (approved as written, so not changed): the section title "What I’m building" is followed by the description "What I am building now. Each project goes live when you can open it.", which repeats the title.
 - New CV PDF (being prepared from the final LinkedIn profile). Until then `public/cv/cv-placeholder.pdf` stands in: one page that says it is a placeholder and points to LinkedIn.
-- Real articles (the owner decides later). Until one exists the Articles page shows "Articles are coming soon". `src/content/articles/placeholder-article.md` is a lorem ipsum draft (`draft: true`, `placeholder: true`) used only to test the template; remove it before production, with `public/images/placeholders/figure.svg` if nothing else uses it.
-- About, draft strings added while applying the approval of 29 Nov (`src/copy/about.ts`); everything else on About, Work with me and Contact is approved.
-  - Testimonials note: "Recommendations from my LinkedIn profile." The approved text ended in ", quoted as written." and was shortened because one quote is now a translation and one has a marked omission. Say which version stays.
-  - Text of the link on each recommendation card, to the recommender’s profile: "LinkedIn profile". The link under the block keeps the approved label "Read them on LinkedIn" and goes to the owner’s profile.
-  - Role shown for Agustin Gandara: "Direct manager at dLocal" (from "my direct manager at dLocal").
-  - The line that says how each person worked with him: "Worked with Luis on the same team" (Fernando Garcia, Ana Laura Martínez), "Senior to Luis, not his direct manager" (Laura Smart), "Managed Luis directly" (Agustin Gandara).
-  - Dates written like the rest of the page: "May 2024", "May 2024", "Mar 2023", "Apr 2023".
-  - Where the sentence "I sat the AFM exam and I’m now preparing for the CAIA." sits: in the last story paragraph, after "the finance logic and the structure still come first." and before "The projects on this site are where that work is taking shape."
-  - The margins sentence keeps "in three months" and "we" from the profile around the quoted phrase: "There, in three months, we improved processing margins by 15% across the merchant portfolio we optimized, through cost modeling."
-- Articles, draft strings (`articlePages` in `src/site.config.ts`). Approved already: "Articles are coming soon" and the author "Luis Cruz, CFA".
-  - Index: page title and heading "Articles"; meta description "Articles by Luis Cruz, CFA on finance and data."
-  - Article page: reading time "{minutes} min read"; "Originally published in {publication}"; heading of the tag list "Tags"; share heading "Share" with "Share on LinkedIn", "Share on X", "Copy link" and, after copying, "Link copied"; back link "All articles".
+- Real articles (the owner decides later). `src/content/articles/sample-article.md` is the lorem ipsum sample shown during the preview (`placeholder: true`, "Sample" badge and notice). Remove it before production, with `public/images/placeholders/cover.svg` and `figure.svg`, which nothing else shows. Once it is gone and until a real article exists, the Articles page shows "Articles are coming soon" and the "All projects" link.
+- Credentials on About (`about.credentials` in `src/copy/about.ts`): the badge image (to go in `public/images/credentials/`) and the public verification URL of three credentials: the CFA charter, the Google Advanced Data Analytics Professional Certificate and the McKinsey.org Forward Program. Until they arrive no credential has `image` or `verifyUrl`, so every card shows the neutral icon and no "Verify" link. DELF B2 and PLIUL have no digital badge and stay that way. The AFM and the CAIA are added when the owner says so.
 
 ## site-builder
 
+- [2026-11-29] Part 8 (visual and quality pass) built, with the owner's decisions after Part 7 (local only, not committed, not deployed, not reviewed).
+  - Owner's decisions.
+    - Testimonials: the relationship is a small outlined label on the same line as the date ("May 2024" then "Same team"), in `TestimonialCard.astro`. No sentence line is left.
+    - Sample article. New `SampleBadge.astro` (text from `articlePages.sample.badge`): the alert pair, a dashed outline and square corners, no dot, so it does not read as a status badge. It sits beside the category on the article card and on the article page. `Notice.astro` gained a `tone` prop; the article page shows `articlePages.sample.notice` in the alert tone right under the first "All articles" link and before the title, only for an article with `placeholder: true`.
+    - Home: `getLatestArticles(limit)` in `src/lib/articles.ts` leaves out an article with `placeholder: true`; `LatestArticles.astro` uses it. With only the sample present the home has no articles section. The Articles index still lists everything through `getArticles()`, and its empty state reads the link from `articlePages.index.elsewhere`.
+    - Credentials: new `CredentialCard.astro` and `CredentialGrid.astro`, from `about.credentials`. One column on a phone, two from 480px, three from 768px. The first entry of the data is a wider card (two columns, badge beside the text, larger name); this follows the order of the data, not the name. With five entries the grid closes exactly (2+1, then 3). A badge image is fitted in a fixed box (64px, 96px in the first card) with `object-fit: contain`, `width`, `height` and its `imageAlt`; without an image the box holds a neutral seal drawn here (gray on the soft line color, `aria-hidden`). "Verify" (`verifyLabel`) renders only with `verifyUrl`, with the accessible name "Verify" plus the credential name. `EntryList` lost its unused `leadFirst` option.
+    - Image state checked with temporary data (three temporary images, wide, square and tall, and two temporary links), then removed: the three were contained and not cropped, the two links were named "Verify Chartered Financial Analyst (CFA Charter)" and "Verify Google Advanced Data Analytics Professional Certificate". `src/copy/about.ts` is byte for byte what it was (same SHA-256 before and after); `public/images/credentials/` does not exist again.
+  - Carried review items.
+    - Finding 12, social preview. `BaseLayout.astro` writes on every page: `og:site_name`, `og:type`, `og:title`, `og:description`, `og:url` (the canonical URL; not on the 404, which has none), `og:image` (absolute, under the site and the base), `og:image:type`, width 1200, height 630, `og:image:alt`, and the `twitter:` card (`summary_large_image`), title, description, image and alt. An article passes its date: type `article`, its own title without the site name, its summary, and `article:published_time`. Other pages use the full page title.
+    - The image is `public/images/social/preview.png`, 1200x630 PNG: headline, subline and name with CFA on the page background, and one gradient panel on the right with the monogram of the favicon. Palette only, no photo, no logo of anyone else. Its source is `src/lib/social-preview.html` (not served: only `src/pages/` is, and `dist/` has no such file). It was rendered once with the installed headless Chrome, command at the top of that file; the fonts are the site's self-hosted variable fonts read from `node_modules`, so Space Grotesk and Inter are the real ones. `sharp` was not needed. The three texts in the source are copies of `site.name`, `site.headline` and `site.subline`: when one changes, the file must be edited and rendered again.
+    - Finding 4: the article page has "All articles" again after the share row; the one at the top stays.
+    - Finding 5: `hidden` moved from the copy button to its list item. Without JavaScript the share list has two items (checked in the three engines).
+    - Finding 6: `.prose .table-scroll` does the scrolling; the table is a table again (`display: table`). The wrapper gets the site's focus ring (2px violet). Cue, CSS only: a soft shade on the side that has more to show, which goes away at each end (four background layers; the shade is the ink color at 22% through `color-mix`, no new color). At 320 the sample table scrolls 60px with the arrow keys in the three engines.
+    - Finding 13: not fixed. `text-wrap: wrap` and `balance` were tried on the quotes: both leave a single word on the last line of two quotes ("guy." and "team."), which is worse than the two words `pretty` leaves. `pretty` stays.
+  - Sweep, nine page types (home, projects index, Portfolio Optimizer page, About, Work with me, Contact, Articles index, sample article, 404) on a Pages-style build served from a private folder.
+
+    | Check | Result |
+    |---|---|
+    | 320, 375, 768, 1024, 1440 in Chromium, Firefox and WebKit (45 loads each) | status as expected, no horizontal page scroll, one `h1`, no broken image, no console error, no failed request |
+    | Keyboard, Chromium and Firefox, 1440 and 375 | every stop in reading order, every stop with a visible 2px ring; skip link first |
+    | Mobile menu | closed at start, Enter opens (`aria-expanded` true, five links, 51px tall), Tab goes to "Projects", Escape closes and focus returns to the button |
+    | Filters | Enter and Space press a button; "Showing 2 of 7 projects" in the `role="status"` line; the query string follows |
+    | Copy link | "Link copied" on the button and in the status line, focus stays, resets after 2.5s; the clipboard holds the canonical URL (read back in Chromium and Firefox) |
+    | Without JavaScript | nav visible, no menu button, no filters, seven projects, two share items |
+    | Heading order | no skipped level on any page |
+    | Landmarks | one header, one `nav` ("Main"), one `main`, one footer per page; every labelled section has a name |
+    | Titles and descriptions | nine different titles, nine different descriptions, 38 to 151 characters; `lang="en"` everywhere |
+    | Text contrast | every pair at 4.5 or more. Lowest: `#B45309` on `#FDF3E7` 4.58 (sample badge and notice), `#1F6FD4` on `#FBFAFC` 4.71 (links), white on `#1F6FD4` 4.90 (blue door) |
+    | UI and focus contrast | focus ring 6.93 on the background, 7.21 on white, white ring on the doors 7.21 and 4.90. The Menu button border was `#E4E1EC` on white (1.29): now `#6B6878` (5.42), like the filter buttons. Card and chip borders (1.29) are decoration around text, not the only sign of a control |
+    | Touch targets | all at least 24px after three fixes: `.arrow-link` is an inline block (26px), the testimonial profile link has a 24px minimum, the 404 link is an inline block. Links inside a sentence are exempt |
+    | Reduced motion | the four transitions (project card, article card, door link, channel link) are off under `prefers-reduced-motion`; nothing else moves |
+    | Text at 200% (root size doubled) at 1440 | no horizontal scroll, nothing cut. One fix: a long credential name ran 7px out of its card; names now break inside it. `body` got `overflow-wrap: break-word` |
+    | Layout shift | every `img` written by a component has `width` and `height`; fonts load with `font-display: swap`. Lighthouse CLS 0 to 0.002 |
+
+    Images and their alt text: profile photo on home and About ("José Luis Cruz Balderas smiling, in a blue blazer, by a marina."); the four recommenders' photos (alt is the person's name); the sample cover on the Articles card and on the article ("Placeholder cover: an image frame on a light background."); the sample figure in the article body ("Placeholder figure: an image frame on a light background."). Icons are inline SVG with `aria-hidden`. No image without `alt`.
+  - Lighthouse 13.6.0, default mobile emulation, headless Chrome, one run, on the private Pages-style build (no console error on any of the four runs).
+
+    | Page | Performance | Accessibility | Best practices | SEO |
+    |---|---|---|---|---|
+    | Home | 100 | 100 | 100 | 66 |
+    | Project page (`/projects/portfolio-optimizer/`) | 100 | 100 | 100 | 63 |
+    | About | 100 | 100 | 100 | 66 |
+    | Sample article | 99 | 100 | 100 | 66 |
+
+    Failing audits: "Page is blocked from indexing" on the four (the `noindex` tag, wanted until the release). No accessibility audit fails. The Part 8 test (accessibility at least 95 on home and project page) passes.
+  - Other engines. The owner's instruction to skip the Firefox and WebKit installs and the cross-engine sweep reached me after both were done: Playwright's Firefox and WebKit were already in the Playwright cache (outside the project; nothing in the project changed) and had run the same sweep. Nothing was running when the instruction arrived, so there was nothing to stop; the two browsers are still in the cache and were not removed. What follows is what that run showed. It does not replace the hand tests: Firefox, Safari, a phone and a screen reader are tested by hand (list below).
+    - Firefox: same as Chromium on every check above.
+    - WebKit (the Windows build Playwright ships, not Safari): layout, menu, filters, copy link, table and code block scrolling by keyboard and the favicon links all pass. Two things it could not show. (1) Tab reached only buttons, the table and the code block: Safari skips links by default and the key that includes them did not work in this build, so link focus order in Safari is unverified. (2) Headings and bold text came out in a light weight: this build does not apply the weight axis of the variable fonts. I believe it is the Windows build and not Safari, but it must be seen on a real iPhone or Mac.
+    - SVG favicon fallback: both `link` tags resolve (PNG 96x96 and SVG) in the three engines; which one a browser picks was not observed.
+  - Not covered here; for the owner to check by hand.
+    - Firefox on the desktop: home, projects index, About and the sample article at a narrow and a wide window, no sideways page scroll; Tab from the top of the home to the footer, every stop shows the violet ring; narrow the window, open the menu with Enter and close it with Escape; filter the projects with the keyboard; Copy link on the sample article says "Link copied"; Tab to the sample table in a narrow window and scroll it with the arrow keys; the favicon shows in the tab.
+    - iPhone, Safari: headings and buttons are bold (Space Grotesk, Inter); the favicon shows in the tab; the menu opens and closes; the doors and the filter buttons are easy to tap; the sample table scrolls sideways with a finger and the page does not.
+    - Android, Chrome: the same five things.
+    - Either phone: rotate to landscape on the home and About; set the system text size to large and read About.
+    - Safari on a Mac if available: Option+Tab through the home; every link shows the violet ring.
+    - Screen reader (VoiceOver or NVDA), home, About and the sample article: the page title is read; headings list in order; the menu button says collapsed or expanded; a status badge and the "Sample" badge are read with their card; each recommendation link says "LinkedIn profile" and the name; the table is announced as "Table" with its column headers; "Link copied" is spoken after Copy link.
+    - Share a page link in a LinkedIn draft or a chat once deployed: the card shows the image, the title and the description.
+  - Final state.
+    - `npm run build` (defaults, exit 0):
+      ```
+      12:49:57   ├─ /articles/sample-article/index.html (+6ms)
+      12:49:57   ├─ /articles/index.html (+7ms)
+      12:49:57 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+      12:49:57 [build] 15 page(s) built in 1.48s
+      12:49:57 [build] Complete!
+      ```
+    - `npx astro check` (exit 0):
+      ```
+      Result (72 files):
+      - 0 errors
+      - 0 warnings
+      - 0 hints
+      ```
+    - Pages build from PowerShell (`SITE_URL`, `BASE_PATH=/portfolio/`, exit 0, 15 pages), variables cleared, then the default build above, which is what `dist/` holds.
+    - Both builds, by script: 207 internal references, all under the base and all present; `og:image` present in each; 0 `#placeholder`; "lorem" only in `articles/index.html` and `articles/sample-article/index.html`; no articles section on the home; no local path; no em or en dash; palette only.
+    - Servers stopped, private build folders removed, temporary data and images removed, no `.playwright-mcp/`.
+  - Strings that did not exist. The alt text of the social image is built from two approved strings (`site.name` and `site.headline`): "José Luis Cruz Balderas, CFA. I build the tools finance runs on." A string of its own in `site.config.ts` would be cleaner. "Skip to content" and the Menu button label are still written in the components, as before.
+  - For others.
+    - devops or content-editor: an image in a Markdown body has no `width` and `height` (the sample figure), so a tall real figure can shift the text while it loads.
+    - content-editor: the region label "Table" is the same for every table (devops noted it).
+  - Open or uncertain.
+    - Text at 200% on a 320px screen (beyond what WCAG asks, which is 200% at 1280 or reflow at 320) scrolls sideways on five pages: the `h1` and the status badges do not wrap. Not fixed.
+    - The social image was judged by eye at full size only, not as LinkedIn or X crop it.
+    - `src/lib/social-preview.html` is a source file among the helpers; say if it should live elsewhere.
+    - The neutral seal is the same on the five cards until the badges arrive; the DELF and PLIUL cards keep it for good.
 - [2026-11-29] About finished after the copy approval (testimonials with photos, Honors) and Part 7 (Articles) built (local only, not committed, not deployed, not reviewed).
   - About.
     - Testimonials: `Testimonials.astro` is the section (heading, note and source link from `about.testimonials`) and the new `TestimonialCard.astro` is one card: `figure` with a `blockquote` and a `figcaption`. The quote is the data string untouched; the quotation marks are CSS (`::before`, `::after`), no `text-transform`, no truncation. The photo is a plain `img` of the file through `withBase`, with `width`, `height`, `alt` and lazy loading from the data, shown at 64 by 64 with `border-radius: 50%` and nothing else (no `object-fit`, no filter, no blend mode). Under the quote: the `note` when present, then photo, name and role, then the relationship and the date, then the link to `profileUrl` with the text `profileLabel`. The link is named by its own text plus the name through `aria-labelledby` ("LinkedIn profile Fernando Garcia"), so no new string was needed. One column on a phone, two by two from a content column of about 38rem (768 and up); the person block sits at the bottom of each card, so rows line up with quotes of different lengths. The `lang` error of `astro check` is gone.
@@ -434,6 +511,39 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## content-editor
 
+- [2026-11-29] Owner decisions after Part 7 applied in the content files (local only, not committed, not deployed, not reviewed).
+  - `src/copy/about.ts`. The file is approved in full; no DRAFT mark is left.
+    - Last story paragraph, the owner’s sentence as the second one (typographic apostrophe): "Since August 2026 I’ve worked independently on financial models, credit portfolio analytics and finance automation. I sat the Advanced Financial Modeler (AFM) exam, awaiting results, and I’m now preparing for the CAIA. I build with coding agents such as Claude Code, and the finance logic and the structure still come first. The projects on this site are where that work is taking shape."
+    - Agustin Gandara’s role: "Business Optimization Manager, dLocal".
+    - `relationship` keeps its name (so the card component needs no change to compile) and now holds the short label for the place next to the date: "Same team" (Fernando Garcia, Ana Laura Martínez), "Senior colleague" (Laura Smart), "Direct manager" (Agustin Gandara).
+    - Credentials: new exported type `Credential` with the contract’s fields (`name`, `issuer`, `date`, optional `image`, `imageAlt`, `verifyUrl`). `about.credentials` is `{ heading: 'Credentials', verifyLabel: 'Verify', items: Credential[] }`. The same five as before, in the same order, the CFA charter first; names, issuers and dates as on the LinkedIn profile. No item has `image` or `verifyUrl` yet: a made-up badge or a `#placeholder` link must not be shown, so the honest state is the neutral icon and no link. No extra field says which credentials will get a badge later; a comment above the data and "Pending owner input" do. AFM and CAIA not added.
+  - Sample article. `placeholder-article.md` renamed to `sample-article.md`, so the URL is `/articles/sample-article/`. `draft` removed, `placeholder: true` kept. The body gained a fenced code block (Python, lorem ipsum names, one long line to test horizontal scrolling). Cover and inline image are still the two files in `public/images/placeholders/`.
+  - Schema (`src/content.config.ts`). The rule "placeholder needs draft" is gone, as the contract now says. One new rule: an article without `placeholder: true` cannot use a cover under `/images/placeholders/` (review finding 7). It covers the cover only; an image inside a Markdown body is not seen by the schema. The contract does not state this rule in words; it follows from "the sample article is the only place" and can be added to the contract if the owner wants it written.
+  - `src/site.config.ts`. `articlePages.sample.badge` "Sample" and `articlePages.sample.notice` "Sample article to preview the layout."; `articlePages.index.elsewhere` is the page’s own "All projects" link (review finding 10). The empty state is not visible while the sample is listed; `index.empty` and `index.elsewhere` stay for after its removal. DRAFT marks cleared on the Articles strings. The `PLACEHOLDER_IMAGES` comment now says what is true: only the sample article shows a stand-in image (findings 7 and 11).
+  - "Pending owner input": the approved About and Articles drafts are removed; the sample article line is rewritten; the three badge images and verification URLs are added.
+  - `npm run build` (exit 0), one page more than before:
+    ```
+    ├─ /articles/sample-article/index.html (+6ms)
+    ├─ /articles/index.html (+8ms)
+    [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    [build] 15 page(s) built in 1.43s
+    ```
+    The first try failed on another agent’s temporary article in `src/content/articles/` (no cover); it passed once that file was gone.
+  - `npx astro check` (exit 0): the data shapes changed without breaking a component.
+    ```
+    Result (69 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - A temporary article without `placeholder: true` and with the stand-in cover failed the build, then was removed:
+    ```
+    [InvalidContentEntryDataError] articles → zz-tmp-content-editor data does not match collection schema.
+      cover: An image in /images/placeholders/ is only allowed in the sample article (placeholder: true). Use the article's own cover.
+    ```
+  - Seen in `dist/` after the final build: About has the new sentence, the new role and the three labels; the sample page has a `pre`.
+  - For site-builder (not done here, none of it is rendered yet): the Credentials grid of badge cards with the neutral icon, `verifyLabel` and the "Verify" link only when `verifyUrl` exists (About still draws the list with `EntryList`, under the new heading); the "Sample" badge on the card and the page and the notice at the top, from `articlePages.sample`; `src/pages/articles/index.astro` still reads `home.inConstruction.cta` and should read `articlePages.index.elsewhere`; the short label next to the date on the testimonial cards.
+  - To decide: the home now lists the sample under "Latest articles", so lorem ipsum shows on a home card too, without a badge until the card has one. Lorem ipsum is in `dist/index.html`, `dist/articles/index.html` and the sample page.
 - [2026-11-29] Part 6 approval applied and Part 7 content prepared (local only, not committed, not deployed, not reviewed).
   - Part 6, the owner’s changes, in `src/copy/`. The three files are marked approved; the Part 6 strings are off "Pending owner input".
     - About story: "That habit comes from how I started." removed. The Vancouver paragraph opens with "From 2022 to 2024 I did a two-year co-op program in Vancouver, alongside my CFA exam preparation."; its other two sentences are unchanged. Chronology kept.
@@ -624,6 +734,55 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## devops
 
+- [2026-11-29] Part 8, two devops items done locally (not committed, not pushed, not run in CI, not reviewed): keyboard-scrollable Markdown tables, and a documented Lighthouse run.
+  - Tables (Part 7 review finding 6). The inline plugin in `astro.config.mjs` now wraps every Markdown table: `<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>...</table></div>`. The `table` itself is untouched (no attribute added), so it can go back to `display: table` and keep its role; the `div` is the element meant to scroll. A focusable scroll container needs a role and a name, which is why the three attributes go together. `pre` is unchanged (`<pre tabindex="0">`).
+  - Label. A Markdown table has no caption, and its first header cell names the first column, not the table, so the label is the neutral "Table" (constant `tableLabel` at the top of the config). It is copy: content-editor owns the wording. Every table gets the same label.
+  - Part 6 review finding 15, both notes applied. The skip for "a path already under the base" is gone: content writes root-relative paths without the base, so there is one way to write a link. A body link that includes the base is now doubled (shown below). The JSDoc type now comes from `@astrojs/markdown-satteri` (`SatteriProcessorOptions`), a direct dependency; nothing imports from `satteri` any more. No dependency added or changed.
+  - Proof, with a temporary project file (new file, removed afterwards), Pages build from PowerShell (`SITE_URL=https://jluiscb100.github.io`, `BASE_PATH=/portfolio/`, exit 0, `16 page(s) built`). Body of the built page:
+    ```
+    <p>A link to <a href="/portfolio/projects/">the projects</a> and one written with the base, <a href="/portfolio/portfolio/projects/">against the content rule</a>.</p>
+    <div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+    <thead>
+    <tr>
+    <th>Scenario</th>
+    <th style="text-align: right">Amount</th>
+    ...
+    </tbody>
+    </table></div>
+    <pre tabindex="0"><code class="language-python">x = 1
+    </code></pre>
+    ```
+    A second table in the same file got the same wrapper. The config file type-checks on its own (`tsc --checkJs` on `astro.config.mjs`, exit 0).
+  - Lighthouse. Command documented in the Commands section of `CLAUDE.md`: `npx --yes lighthouse@13.6.0 <url> --quiet --chrome-flags="--headless=new"` against `npm run preview`, with the installed Chrome. No project dependency; `package.json` and the lockfile are unchanged. Run once, Lighthouse 13.6.0, default mobile emulation, headless Chrome 157, on a Pages-style build served by `astro preview` under `/portfolio/`:
+
+    | Page | Performance | Accessibility | Best practices | SEO |
+    |---|---|---|---|---|
+    | Home | 100 | 100 | 100 | 66 |
+    | Project page (`/projects/portfolio-optimizer/`) | 100 | 100 | 100 | 63 |
+    | Sample article (has a table) | 99 | 100 | 100 | 66 |
+
+    Failing accessibility audits: none on the three pages. The only failing SEO audit is "Page is blocked from indexing", which is the `noindex` meta tag, wanted until the release. The Part 8 test (accessibility at least 95 on home and project page) passes on this run.
+  - A first run was invalid and is discarded: `dist/` was rebuilt with the default base by the parallel content work while my preview served it under `/portfolio/`, so the stylesheet and images returned 404 and Lighthouse measured an unstyled page (accessibility 95, with "touch targets" failing on the unstyled nav and footer links). The valid run used a private output folder (`astro build --outDir`, `astro preview --outDir`), removed afterwards. The Commands note says how to recognize this case.
+  - Final state: temporary file removed, private build folder removed, both preview servers stopped, env vars cleared, `dist/` is a default build (canonical `http://localhost:4321/`).
+    ```
+    [build] 15 page(s) built in 1.36s
+    [build] Complete!
+    ```
+    `npx astro check` (exit 0):
+    ```
+    Result (69 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - For site-builder: in `src/styles/prose.css`, move `max-width: 100%` and `overflow-x: auto` from `.prose table` to `.prose .table-scroll` and drop `display: block` from the table. Until then the table still scrolls itself inside the wrapper and the wrapper is a tab stop that scrolls nothing. The wrapper needs a visible focus ring like `pre`.
+  - For content-editor: the string "Table" (`tableLabel` in `astro.config.mjs`) is yours to word; tell devops the text. Body links stay root-relative without the base.
+  - Lighthouse in CI: not added. I would not make it a gate now: the score depends on the runner's Chrome, it adds a download and about a minute per run to every deploy, and a single score hides what a manual pass finds. If wanted later, a separate non-blocking job on the built artifact is the shape.
+  - Open or uncertain.
+    - Lighthouse checks only what a machine can: 10 accessibility audits per page are "manual" and many do not apply. A score of 100 is not the keyboard, Safari or screen-reader check of Part 8.
+    - The wrapper was not tested with a screen reader or in Safari or Firefox. Each table adds a tab stop and a region named "Table", whether or not it overflows; with several tables on a page the regions share one name.
+    - The scores are from one run on this machine; performance varies between runs.
+    - Raw HTML `<table>` in a Markdown body was not tested.
 - [2026-11-29] Part 5 review findings 10 and 11 fixed in `astro.config.mjs` (local only, not committed, not pushed, not run in CI, not reviewed).
   - What changed. Astro 7 renders Markdown with its own processor (Sätteri); `markdown.rehypePlugins` is deprecated and would need a second Markdown package. The config now passes one inline plugin (18 lines, `markdownFixes`) to `satteri({ hastPlugins })` and sets `markdown.syntaxHighlight: false`.
     - Finding 10: in a Markdown body, an image `src` or a link `href` that starts with one `/` gets the base path in front. Left alone: external URLs, `#` anchors, `mailto:`, protocol-relative `//`, relative paths, and a path already under the base. With the default base `/` it changes nothing.
@@ -766,6 +925,15 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## reviewer
 
+- [2026-11-29] Part 8 (visual and quality pass) and the owner's decisions after Part 7: PASS. No blocking findings, 14 non-blocking. Report: `docs/reviews/part-8-2026-11-29.md`. Reviewed the uncommitted working tree on top of `9b669c1`, in Chromium only (the owner's scope). The checklist line "Firefox, Safari, a real phone, a screen reader" is not covered by this PASS and stays open with the owner.
+  - Run by the reviewer: `npm run build` exit 0 (15 pages), `npx astro check` exit 0 (72 files, 0 errors, 0 warnings, 0 hints), Pages-style build from PowerShell into a private folder exit 0. Both builds: 207 internal references all under the base and present, `noindex` on the 15 pages, palette only, 0 dashes, 0 local paths, "Lorem" only in the Articles index and the sample page. Sitemap 14 URLs, the sample among them. Lighthouse 13.6.0 with the command of `CLAUDE.md`, no console error: home 100/100/100/66, project page 100/100/100/63, About 100/100/100/66, Articles 100/100/100/66, sample article 99/100/100/66 (performance, accessibility, best practices, SEO); the only failing audit is the `noindex` one. The Part 8 test passes.
+  - Owner message: every item applied as written, with one to confirm. The AFM sentence is his text, in second place; Agustin Gandara's role and the three labels are exact and sit beside the date; the four quotes equal the Part 7 commit byte for byte in the source and in both built pages, and only `role` and `relationship` changed. Sample article: badge on card and page, the exact notice at the top, listed on Articles, absent from the home. Rule and definition of done updated in `CLAUDE.md`, PLAN and CONTRACTS. Credentials: five cards in the profile's order, data equal to the profile, five neutral seals and no link; the image and "Verify" states work with temporary data (`src/copy/about.ts` restored, same SHA-256; temporary images removed). To confirm: the "All projects" link exists only in the empty state, so the Articles page does not show it while the sample is listed.
+  - Social preview: tags complete and consistent on the 15 pages; the image URL is absolute under the site and the base and answers 200; the sample article is `og:type` article; the 404 has no canonical and no `og:url`. The image carries the three approved strings exactly, palette only, one gradient, the favicon monogram, no CFA Institute logo, no metadata.
+  - Sweep, nine page types at 320, 375, 768, 1024, 1440: no horizontal scroll, one `h1`, no skipped heading, landmarks complete, every image with alt, focus in document order with a visible ring at 1440 and 375, mobile menu, filters and copy link work by keyboard, no text pair under 4.5 (lowest 4.58), Menu button border 5.42, no target under 24px, transitions off under reduced motion, no horizontal scroll at 200%. Table: a named focusable region that scrolls by keyboard, and a real table with headers in the accessibility tree.
+  - Keep or revert: all kept. Home without the sample, the neutral credential state, the wider first card (needs the owner's yes), the stand-in cover rule, the Menu border, `src/lib/social-preview.html` (not served, not bundled; to be named in CONTRACTS), the single social image and its composed alt, the removed base skip, the label "Table".
+  - Not changed by the other browsers: `package.json` and the lockfile are unmodified, `node_modules` has no Playwright, no browser binary in the repo.
+  - Routed findings. Orchestrator: PLAN state matrix row still says "hidden draft"; name `social-preview.html` in the CONTRACTS folder layout; at the release remove the sample before `noindex`. content-editor: `imageAlt` is not enforced with `image`; the stand-in cover rule as a sentence in CONTRACTS; the small strings never approved ("Skip to content", "Menu", "Table", the social alt). site-builder: drop the `imageAlt = ''` default; faint scroll cue on the right edge; hand copies of three strings in the social image source; a role that breaks at its hyphen. devops: every table is a tab stop named "Table"; Markdown images have no dimensions.
+  - Left behind: default build in `dist/`, server stopped, private build folders removed, temporary article removed, no `.playwright-mcp/`.
 - [2026-11-29] Part 7 (Articles), the owner changes to the Part 6 copy and the testimonials block: PASS. No blocking findings, 14 non-blocking. Report: `docs/reviews/part-7-2026-11-29.md`. Reviewed the uncommitted working tree on top of `fbef49e`.
   - Run by the reviewer: `npm run build` exit 0 (14 pages), `npx astro check` exit 0 (69 files, 0 errors, 0 warnings, 0 hints), Pages build from PowerShell exit 0 with 177 internal references all under `/portfolio/` and present in `dist/` (no dead internal link left, `/articles/` resolves), sitemap 13 URLs, `noindex` on every page, palette only, 0 dashes, 0 lorem ipsum and 0 matches for the draft slug in both builds. Chromium at 320, 375, 768, 1440 on About, the empty Articles page, the draft article and the index in development (16 loads): no horizontal scroll, one `h1` each. Default build left in `dist/`, servers stopped, temporary article removed.
   - Owner message: every item applied as written. The four quotes equal his text byte for byte in `src/copy/about.ts` and in the built About page (by script), in his order, with names, roles, links and the "Translated from Spanish" note. The four photos in `dist/` are identical to the provided files (SHA-256), 400x400 with no EXIF, shown 64 by 64, round, no crop, no filter, no blend. Figures and the Honors text match the profile and stay within the red lines.

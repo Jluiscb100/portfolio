@@ -7,12 +7,11 @@ import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getArticles } from '../../lib/articles';
 import { resolveHref } from '../../lib/links';
-import { articlePages, home } from '../../site.config';
+import { articlePages } from '../../site.config';
 
 const articles = await getArticles();
-const { meta, heading, empty } = articlePages.index;
-// Shown under the empty line, so the page leads somewhere: the approved "All projects" link.
-const elsewhere = home.inConstruction.cta;
+// `elsewhere` is the link under the empty line, so the page leads somewhere.
+const { meta, heading, empty, elsewhere } = articlePages.index;
 ---
 
 <BaseLayout title={meta.title} description={meta.description}>

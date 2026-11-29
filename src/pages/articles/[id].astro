@@ -3,6 +3,7 @@
 import { render } from 'astro:content';
 import ArticleHeader from '../../components/ArticleHeader.astro';
 import Cover from '../../components/Cover.astro';
+import Notice from '../../components/Notice.astro';
 import Prose from '../../components/Prose.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
 import TagList from '../../components/TagList.astro';
@@ -22,14 +23,16 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { title, summary, cover, coverAlt, tags = [], originalPublication } = article.data;
+const { title, summary, cover, coverAlt, date, tags = [], originalPublication, placeholder } = article.data;
 const { Content } = await render(article);
 const { back, originalPublication: publishedIn } = articlePages.page;
+const backHref = resolveHref(back.href);
 ---
 
-<BaseLayout title={title} description={summary}>
+<BaseLayout title={title} description={summary} articleDate={date}>
   <article class="container article">
-    <a class="back-link" href={resolveHref(back.href)}>{back.label}</a>
+    <a class="back-link" href={backHref}>{back.label}</a>
+    {placeholder && <Notice tone="alert" text={articlePages.sample.notice} />}
     <ArticleHeader article={article} />
     <div class="media">
       <Cover src={cover} alt={coverAlt} eager />
@@ -41,6 +44,7 @@ const { back, originalPublication: publishedIn } = articlePages.page;
       {originalPublication && <p class="published">{publishedIn.replace('{publication}', originalPublication)}</p>}
       {tags.length > 0 && <TagList tags={tags} />}
       <ShareLinks url={canonicalUrl(Astro.url.pathname, Astro.site)} title={title} />
+      <a class="back-link" href={backHref}>{back.label}</a>
     </footer>
   </article>
 </BaseLayout>
@@ -59,10 +63,14 @@ const { back, originalPublication: publishedIn } = articlePages.page;
     min-width: 0;
   }
 
+  /* The way back, before the article and again after it. */
   .back-link {
     justify-self: start;
-    margin-bottom: calc(-1 * var(--space-4));
     font-weight: var(--weight-medium);
+  }
+
+  .article > .back-link {
+    margin-bottom: calc(-1 * var(--space-4));
   }
 
   .back-link::before {

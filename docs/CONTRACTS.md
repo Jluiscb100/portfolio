@@ -14,6 +14,8 @@ portfolio/
 │  │  ├─ projects/<slug>/  covers and screenshots per project
 │  │  ├─ articles/<slug>/  cover and inline images per article
 │  │  ├─ testimonials/     recommenders' photos, 400x400, as provided by the owner
+│  │  ├─ credentials/      badge images provided by the owner
+│  │  ├─ social/           social preview image (site-builder)
 │  │  └─ placeholders/     neutral images for placeholder content
 │  ├─ cv/                  CV PDF
 │  ├─ favicon.svg          brand favicon (site-builder)
@@ -27,7 +29,7 @@ portfolio/
 │  ├─ content.config.ts     Zod schemas (this contract)
 │  ├─ components/           one component per file
 │  ├─ layouts/
-│  ├─ lib/                  helpers that are not components (e.g., the base-path helper)
+│  ├─ lib/                  helpers that are not components (e.g., the base-path helper); also `social-preview.html`, the source of the social preview image (not served)
 │  ├─ pages/                index, projects/, articles/, about, work-with-me, contact, 404
 │  ├─ styles/               tokens.css, global.css, prose.css
 │  └─ site.config.ts        name, links, nav, CTA texts, noindex flag
@@ -68,7 +70,7 @@ Format rules for both collections: an image path is a root-relative path to a fi
 
 Body (Markdown) sections, in this order: `## How it works`, `## What it shows`, `## Limits and next steps`. The question is not repeated in the body; it comes from the `question` field.
 
-While a project has `placeholder: true`, its page shows the header (title, summary, status, tools) and one line in place of the lead and the body: "This project is in construction. The full write-up arrives when it goes live." Lorem ipsum is never shown on the site.
+While a project has `placeholder: true`, its page shows the header (title, summary, status, tools) and one line in place of the lead and the body: "This project is in construction. The full write-up arrives when it goes live." Lorem ipsum from a project file is never shown on the site.
 
 ## Collection `articles`
 
@@ -85,9 +87,24 @@ Modeled on the owner's v0 article page: category above the title, cover image, d
 | tags | array of string | no | Shown at the bottom |
 | originalPublication | string | no | For republished pieces: outlet and date |
 | draft | boolean | no | Hide without deleting |
-| placeholder | boolean | no | Lorem ipsum article to be removed before production. Always combined with `draft: true`, so it never reaches the built site |
+| placeholder | boolean | no | Marks the sample article: lorem ipsum, shown during the preview with a "Sample" badge on its card and page and the notice "Sample article to preview the layout." at the top. Removed before production |
 
-`draft: true` entries are left out of the built site and shown only in local development (`npm run dev`). While no published article exists, the Articles page shows "Articles are coming soon" and the home shows no articles section.
+`draft: true` entries are left out of the built site and shown only in local development (`npm run dev`). While no published article exists, the Articles page shows "Articles are coming soon" and the home shows no articles section. The sample article is the only place lorem ipsum appears on the site.
+
+## Credentials (About page)
+
+Not a collection: a typed list in `src/copy/about.ts`, shown as a grid of badge cards under the heading "Credentials".
+
+| Field | Type | Required | Purpose |
+|---|---|---|---|
+| name | string | yes | Credential name |
+| issuer | string | yes | Issuing body |
+| date | string | yes | Month and year, as on the LinkedIn profile |
+| image | image path | no | Badge image under `public/images/credentials/`. Without it the card shows a neutral icon |
+| imageAlt | string | yes if image | Alt text for the badge |
+| verifyUrl | url | no | Public verification page. The "Verify" link renders only when it exists |
+
+A credential without a digital badge has no `image` and no `verifyUrl`. Add a credential only when the owner says so.
 
 Article page: category, title, date, author (Luis Cruz, CFA), reading time, cover, body, tags, share buttons (LinkedIn, X, copy link; plain links, no tracking scripts), link back to Articles.
 

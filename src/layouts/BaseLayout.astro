@@ -14,11 +14,23 @@ interface Props {
   description?: string;
   /** For pages with no URL of their own (404): always noindex, no canonical. */
   noindex?: boolean;
+  /** Publication date of an article: the page is then shared as an article, under its own title. */
+  articleDate?: Date;
 }
 
-const { title, description = site.subline, noindex = false } = Astro.props;
+const { title, description = site.subline, noindex = false, articleDate } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
+
+// The card a link to this page shows when it is shared: one image for the
+// whole site (src/lib/social-preview.html is its source).
+const socialTitle = articleDate ? title : fullTitle;
+const socialImage = {
+  url: new URL(withBase('/images/social/preview.png'), Astro.site).href,
+  width: 1200,
+  height: 630,
+  alt: `${site.name}. ${site.headline}`,
+};
 ---
 
 <!doctype html>
@@ -30,6 +42,22 @@ const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
     {(noindex || site.noindex) && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={articleDate ? 'article' : 'website'} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={socialImage.url} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(socialImage.width)} />
+    <meta property="og:image:height" content={String(socialImage.height)} />
+    <meta property="og:image:alt" content={socialImage.alt} />
+    {articleDate && <meta property="article:published_time" content={articleDate.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage.url} />
+    <meta name="twitter:image:alt" content={socialImage.alt} />
     <link rel="icon" type="image/png" sizes="96x96" href={withBase('/favicon.png')} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
   </head>

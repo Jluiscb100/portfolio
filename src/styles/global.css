@@ -21,6 +21,9 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: var(--leading-body);
+  /* A word longer than its line breaks instead of running out of its box
+     (large text zoom, narrow cards). */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -167,8 +170,10 @@ a:hover {
   color: var(--color-surface);
 }
 
-/* A text link that leads to a fuller list. */
+/* A text link that leads to a fuller list. A block of its own line height,
+   so the target is at least 24px tall. */
 .arrow-link {
+  display: inline-block;
   font-weight: var(--weight-medium);
   white-space: nowrap;
 }

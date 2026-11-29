@@ -137,12 +137,14 @@ const articles = defineCollection({
       placeholder: z.boolean().default(false),
     })
     .superRefine((article, ctx) => {
-      // A lorem ipsum article never reaches the built site.
-      if (article.placeholder && !article.draft) {
+      // `placeholder: true` marks the sample article, the only one that may show
+      // a stand-in image. The check covers the cover; images inside the body
+      // are not seen by the schema.
+      if (!article.placeholder && article.cover.startsWith(PLACEHOLDER_IMAGES)) {
         ctx.addIssue({
           code: 'custom',
-          path: ['draft'],
-          message: 'An article with placeholder: true must also have draft: true, so it is never published.',
+          path: ['cover'],
+          message: `An image in ${PLACEHOLDER_IMAGES} is only allowed in the sample article (placeholder: true). Use the article's own cover.`,
         });
       }
     }),

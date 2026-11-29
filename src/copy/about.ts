@@ -1,6 +1,5 @@
 // Copy for the About page (docs/PLAN.md section 2). Approved by the owner on
-// 29 Nov 2026, except the strings marked DRAFT (docs/STATUS.md, "Pending owner
-// input"). Career facts come only from the owner's public LinkedIn profile.
+// 29 Nov 2026. Career facts come only from the owner's public LinkedIn profile.
 
 import { site, type Link, type Tool } from '../site.config';
 
@@ -21,7 +20,8 @@ export type Testimonial = {
   quote: string;
   name: string;
   role: string;
-  // How the recommender worked with the owner.
+  // A short label for how the recommender worked with the owner, shown next
+  // to the date.
   relationship: string;
   date: string;
   // A file in public/images/testimonials/, 400x400. Show it round and as
@@ -31,6 +31,21 @@ export type Testimonial = {
   profileUrl: string;
   // Shown with the quote when it is not the original text.
   note?: string;
+};
+
+// One card of the "Credentials" grid (docs/CONTRACTS.md, "Credentials (About
+// page)"). A credential without `image` shows the neutral icon; the "Verify"
+// link renders only when `verifyUrl` exists.
+export type Credential = {
+  name: string;
+  issuer: string;
+  // Month and year, as on the LinkedIn profile.
+  date: string;
+  // A badge image under /images/credentials/, with its alt text.
+  image?: string;
+  imageAlt?: string;
+  // The credential's public verification page.
+  verifyUrl?: string;
 };
 
 export type About = {
@@ -44,7 +59,8 @@ export type About = {
     heading: string;
     items: { school: string; degree: string; years: string; note: string }[];
   };
-  credentials: { heading: string; items: { name: string; issuer: string; date: string }[] };
+  // `verifyLabel` is the text of each card's link to `verifyUrl`.
+  credentials: { heading: string; verifyLabel: string; items: Credential[] };
   honors: {
     heading: string;
     items: { name: string; issuer: string; date: string; note: string }[];
@@ -78,7 +94,7 @@ export const about: About = {
       'dLocal acquired PrimeiroPay’s business in 2021. I became an operations analyst there, and the main operations contact for Argentina, Colombia and Ecuador. In 2022 I moved to a new two-person Business Optimization team. There, in three months, we improved processing margins by 15% across the merchant portfolio we optimized, through cost modeling.',
       'From 2022 to 2024 I did a two-year co-op program in Vancouver, alongside my CFA exam preparation. I also worked in accounting there, as a bookkeeper at EnWave and in accounts payable at B2Gold. I earned the CFA charter in 2025.',
       'At Nubank I was a business analyst in portfolio analytics, and the only finance profile on a team of engineers. I designed credit risk metrics for a new dashboard that covered Brazilian lending products and was later extended to Mexico. I also automated monthly credit monitoring reports for the lending teams.',
-      'Since August 2026 I’ve worked independently on financial models, credit portfolio analytics and finance automation. I build with coding agents such as Claude Code, and the finance logic and the structure still come first. I sat the AFM exam and I’m now preparing for the CAIA. The projects on this site are where that work is taking shape.',
+      'Since August 2026 I’ve worked independently on financial models, credit portfolio analytics and finance automation. I sat the Advanced Financial Modeler (AFM) exam, awaiting results, and I’m now preparing for the CAIA. I build with coding agents such as Claude Code, and the finance logic and the structure still come first. The projects on this site are where that work is taking shape.',
     ],
     link: { label: 'See the projects', href: '/projects/' },
   },
@@ -153,8 +169,15 @@ export const about: About = {
       },
     ],
   },
+  // The five of the LinkedIn profile, the CFA charter first. Add one only when
+  // the owner says so. PENDING (docs/STATUS.md, "Pending owner input"): the
+  // badge image and the verification URL of the CFA charter, the Google
+  // certificate and the McKinsey program. Until he provides them, no item has
+  // `image` or `verifyUrl`. DELF B2 and PLIUL have no digital badge and never
+  // get either field.
   credentials: {
-    heading: 'Licenses and certifications',
+    heading: 'Credentials',
+    verifyLabel: 'Verify',
     items: [
       { name: 'Chartered Financial Analyst (CFA Charter)', issuer: 'CFA Institute', date: 'May 2025' },
       { name: 'DELF B2 (French)', issuer: 'France Éducation international', date: 'Oct 2026' },
@@ -185,21 +208,18 @@ export const about: About = {
   },
   testimonials: {
     heading: 'What colleagues say',
-    // DRAFT: was "Recommendations from my LinkedIn profile, quoted as written."
-    // Shortened because one quote is translated and one has a marked omission.
     note: 'Recommendations from my LinkedIn profile.',
-    // DRAFT.
     profileLabel: 'LinkedIn profile',
     source: { label: 'Read them on LinkedIn', href: site.links.linkedin },
-    // The owner's four, in his order. Names, roles, dates and links as he gave
-    // them. DRAFT: the `relationship` texts and the role "Direct manager at dLocal".
+    // The owner's four, in his order. Names, roles, labels, dates and links as
+    // he gave them.
     items: [
       {
         quote:
           'José is an absolute beast! He has a great knowledge in finance and also in programming and data. This makes him an incredible asset to any team. Also, he is great to work with - team player, really tries to find good solutions that really bring value and, last but not less important, is a great guy.',
         name: 'Fernando Garcia',
         role: 'VP Product, Cross-Border Payments',
-        relationship: 'Worked with Luis on the same team',
+        relationship: 'Same team',
         date: 'May 2024',
         photo: { path: '/images/testimonials/fernando-garcia.jpg', width: 400, height: 400, alt: 'Fernando Garcia' },
         profileUrl: 'https://www.linkedin.com/in/fernandogogarcia/',
@@ -209,7 +229,7 @@ export const about: About = {
           'Luis is extremely capable contractor who was able to pick up and learn his responsibilities and duties quickly with minimal errors. He is a team player willing to join and jump in whenever needed and would be an asset to any team.',
         name: 'Laura Smart',
         role: 'Corporate Controller, EnWave',
-        relationship: 'Senior to Luis, not his direct manager',
+        relationship: 'Senior colleague',
         date: 'May 2024',
         photo: { path: '/images/testimonials/laura-smart.jpg', width: 400, height: 400, alt: 'Laura Smart' },
         profileUrl: 'https://www.linkedin.com/in/laurasmart/',
@@ -218,8 +238,8 @@ export const about: About = {
         quote:
           'Jose is a professional with a solid and complete academic preparation. […] His passion for finance and his willingness to dedicate himself fully to that discipline is evident.',
         name: 'Agustin Gandara',
-        role: 'Direct manager at dLocal',
-        relationship: 'Managed Luis directly',
+        role: 'Business Optimization Manager, dLocal',
+        relationship: 'Direct manager',
         date: 'Mar 2023',
         photo: { path: '/images/testimonials/agustin-gandara.jpg', width: 400, height: 400, alt: 'Agustin Gandara' },
         profileUrl: 'https://www.linkedin.com/in/agustingandara/',
@@ -229,7 +249,7 @@ export const about: About = {
           'For 4 years, I had the pleasant experience of working with José Luis, as well as learning from him. He has great programming skills and excels in analyzing information to solve any issue. Working in a team with him is enjoyable as he effectively communicates his knowledge in a dynamic manner.',
         name: 'Ana Laura Martínez',
         role: 'Regional Business Assurance Lead',
-        relationship: 'Worked with Luis on the same team',
+        relationship: 'Same team',
         date: 'Apr 2023',
         photo: {
           path: '/images/testimonials/ana-laura-martinez.jpg',

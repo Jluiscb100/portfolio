@@ -1,11 +1,11 @@
 ---
-// The three newest articles. Renders nothing while there are no articles.
-import { getArticles } from '../lib/articles';
+// The three newest real articles. Renders nothing while there is none.
+import { getLatestArticles } from '../lib/articles';
 import { home } from '../site.config';
 import ArticleGrid from './ArticleGrid.astro';
 import SectionHeader from './SectionHeader.astro';
 
-const latest = (await getArticles()).slice(0, 3);
+const latest = await getLatestArticles(3);
 ---
 
 {

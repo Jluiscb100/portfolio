@@ -1,9 +1,10 @@
 ---
 // An article as a card: cover, category, title, summary and date. The whole
-// card is one link to the article.
+// card is one link to the article. The sample article carries its badge.
 import { articlePath, dateParts, type Article } from '../lib/articles';
 import { withBase } from '../lib/withBase';
 import Cover from './Cover.astro';
+import SampleBadge from './SampleBadge.astro';
 
 interface Props {
   article: Article;
@@ -12,7 +13,7 @@ interface Props {
 }
 
 const { article, heading: Heading = 'h3' } = Astro.props;
-const { title, summary, category, cover, coverAlt } = article.data;
+const { title, summary, category, cover, coverAlt, placeholder } = article.data;
 const date = dateParts(article.data.date);
 ---
 
@@ -21,7 +22,10 @@ const date = dateParts(article.data.date);
     <Cover src={cover} alt={coverAlt} />
   </div>
   <div class="body">
-    <p class="category">{category}</p>
+    <p class="category">
+      {category}
+      {placeholder && <SampleBadge />}
+    </p>
     <Heading class="title"><a href={withBase(articlePath(article))}>{title}</a></Heading>
     <p class="summary">{summary}</p>
     <time datetime={date.iso}>{date.label}</time>
@@ -64,6 +68,11 @@ const date = dateParts(article.data.date);
   }
 
   .category {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
     color: var(--color-brand);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);

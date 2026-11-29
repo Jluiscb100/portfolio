@@ -7,7 +7,6 @@ coverAlt: "Placeholder cover: an image frame on a light background."
 date: 2026-11-29
 tags: ["Lorem", "Ipsum", "Dolor sit"]
 originalPublication: "Lorem Ipsum, 29 Nov 2026"
-draft: true
 placeholder: true
 ---
 
@@ -46,3 +45,15 @@ The numbers in this table are made up, only to test the layout.
 | Eiusmod | 12,075.25 | 120.7% | 104 |
 
 Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat. Inline code looks like `lorem_ipsum(42)`.
+
+A code block, with one long line to test how it scrolls:
+
+```python
+def lorem_ipsum(dolor, sit_amet=0.125):
+    """Lorem ipsum dolor sit amet, consectetur adipiscing elit."""
+    consectetur = [amet * sit_amet for amet in dolor if amet > 0]
+    return {"lorem": sum(consectetur), "ipsum": len(consectetur), "dolor": max(consectetur, default=0), "sit": min(consectetur, default=0)}
+
+
+print(lorem_ipsum([1250.00, 980.40, 12075.25]))
+```
