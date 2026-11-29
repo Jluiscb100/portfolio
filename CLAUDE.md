@@ -4,7 +4,7 @@
 
 Read this first. Everything below it is detail.
 
-**Status: Parts 2 and 3 are done; Part 4 (Home) is approved by the owner; Parts 5 to 8 are done (reviewer PASS; Part 6 copy approved by the owner). Open before the production release: the owner's hand checks (Firefox, Safari, a real phone, a screen reader) and the definition of done in `docs/PLAN.md` (placeholders, sample article, `noindex`).** The site is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
+**Status: Parts 2 and 3 are done; Part 4 (Home) is approved by the owner; Parts 5 to 8 are done (reviewer PASS; Part 6 copy approved by the owner). The work is paused since 29 Nov 2026, waiting for the owner's hand checks (Firefox, Safari, a real phone, a screen reader). To resume, read the "Resume here" section at the top of `docs/STATUS.md`: state, next steps and known items. Open before the production release: those hand checks and the definition of done in `docs/PLAN.md` (placeholders, sample article, `noindex`).** The site is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
 
 ## Identity on the site
 
@@ -26,9 +26,9 @@ Two readers, two doors on the home page:
 |---|---|---|
 | `docs/PLAN.md` | Product spec (what) and delivery plan by parts (how), with the state matrix | Always, before any work |
 | `docs/CONTRACTS.md` | The binding content contract: collections, frontmatter fields, validation rules | Before adding or changing content or schemas |
-| `docs/STATUS.md` | Build log, one section per agent, newest first | To resume work |
+| `docs/STATUS.md` | "Resume here" snapshot at the top, then the build log, one section per agent, newest first | To resume work |
 | `context/` | **Local only, never published.** The owner's brand identity, positioning, English voice, style, red lines and final LinkedIn profile, copied from his private notes, plus the non-public parts of the plan (`context/plan-private.md`). See `context/README.md` | Before any design or copy work |
-| `docs/reviews/` | One review per part from the reviewer | Before closing a part |
+| `docs/reviews/` | One file per review: `part-N-*.md` and `final-*.md` for full reviews, `change-*.md` for change reviews | Before closing a part |
 
 ## The agent team
 

@@ -5,8 +5,36 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ---
 
+## Resume here
+
+Snapshot of 29 Nov 2026, written when the owner paused the work. Update this section whenever the work stops; the dated entries below are the history.
+
+**State.** Parts 1 to 8 are built, reviewed (PASS) and deployed. The live site and the `main` branch match: last commit before this snapshot `d7128e0`, CI green. The site is a preview: `noindex` is on, and one lorem ipsum sample article is listed with a "Sample" badge.
+
+**Whose turn it is: the owner's.** Nothing is in progress and no agent is running.
+
+**Next steps, in order.**
+1. Owner's hand checks: Firefox, Safari, a real phone, a screen reader, and one shared link. Checklist: `docs/reviews/part-8-2026-11-29.md` (also the site-builder entry of Part 8 below). First things to look at: headings and buttons look bold in Safari; the mobile menu never shows open on load on a real phone; the three "Verify" links on About open the right pages.
+2. Route whatever the hand checks find to the owning agent, with a change review.
+3. Content the owner still has to provide: see "Pending owner input" below.
+4. Production release, when the definition of done in `docs/PLAN.md` is met. Order matters: replace or remove placeholders, remove the sample article (and `public/images/placeholders/cover.svg` and `figure.svg`), then set `noindex: false` in `src/site.config.ts`. Run a full review before it.
+
+**Known items, decided or deferred by the owner.**
+- Font loading: a small layout shift when the web fonts arrive (worst 0.037 on Contact, within the "good" band). Deferred until after the release. The real fix is a metric-adjusted fallback font; see `docs/reviews/final-2026-11-29.md`, finding 2.
+- Menu button: under heavy CPU slowdown it can paint its icon one frame before its label. No content moves. The owner decided to leave it.
+- Short last lines in two recommendation quotes at some widths: cosmetic, the CSS alternatives were worse. Left as is.
+- A recommender's role breaks at its hyphen at 1440px ("Cross-" / "Border Payments"): cosmetic, needs a markup change. Not done.
+- Every Markdown table is a keyboard stop named "Table", even when it does not scroll. Accepted for now.
+- Images inside a Markdown body have no `width` and `height`. Only the sample article has one. Not done.
+- Final host, domain, comments on articles and the contact form are v2 (state matrix in `docs/PLAN.md`).
+
+**How to restart a session.** Read `CLAUDE.md` (status line, the loop, model per task, the two review levels, hard lines), then this section, then `docs/PLAN.md` and `docs/CONTRACTS.md`. Before design or copy work read `context/` (local only). Commands are in `CLAUDE.md`. The latest review of each kind is in `docs/reviews/`: `part-8-2026-11-29.md` (full), `final-2026-11-29.md` (full, with the image table and the definition-of-done status), `change-2026-11-29-menu-flash.md` (change review).
+
+**Environment notes.** Windows; set `BASE_PATH` from PowerShell, never Git Bash. A failing build on Windows ends with a libuv assertion after Astro's own error; the error above it is the real one. Playwright's Firefox and WebKit are installed in the user's Playwright cache, outside the project, and stay there at the owner's request. Helper scripts used by agents live in a session scratch folder and are not part of the repo: do not rely on them.
+
 ## Orchestrator
 
+- [2026-11-29] Paused at the owner's instruction: "The site is done for now. Stop here; I will do the hand checks later." His last decisions: leave the Menu button as it is; all five wording additions approved (three in CONTRACTS.md, one in reviewer.md, one in CLAUDE.md); the font loading shift waits until after the release and is logged as a known item. The "Resume here" section at the top of this file holds the state, the next steps and the known items.
 - [2026-11-29] Mobile menu flash fixed (site-builder): the collapsed state is set in the head before first paint, not by a deferred script; the project filters had the same race and were fixed the same way (scope extension by the builder, judged justified by the reviewer). Badges enlarged to 80px and 120px on the CFA card. Change review PASS (docs/reviews/change-2026-11-29-menu-flash.md): the owner's named test, reproduced independently, shows 0 occurrences in 209 loads at 4x and 6x CPU slowdown and slow 4G, with a control on the previous build that still reproduces the defect. Deployed. STOPPED HERE at the owner's instruction for his hand checks. Open for the owner: one-frame growth of the Menu button under heavy CPU slowdown (no content moves); wording that goes slightly beyond his words in CONTRACTS.md, CLAUDE.md and reviewer.md (listed in the review, finding 2); the font-swap shift, within the good band; the definition of done.
 - [2026-11-29] Framework change by the owner, to save time and usage. (1) Model per task: the orchestrator picks the model by the task, not by the agent (strongest for deciding, planning, judging, deep reviews and ambiguous or high-risk work; mid-tier for building what the plan and contracts specify; lightest for mechanical tasks) and logs non-obvious choices here. (2) Two review levels: a change review for small fixes (changed files and affected pages, build, astro check, link check, one Lighthouse run only if visual) and a full review only when closing a part, before the release, or when judged necessary. CLAUDE.md and .claude/agents/reviewer.md updated. First use: the menu flash fix gets a change review that includes the owner's named test (4x CPU slowdown and slow 4G, zero occurrences); it runs on the strongest model because it must reproduce a race and judge a proof.
 - [2026-11-29] Owner decisions: fix the mobile menu flash before his phone checks (the menu must never appear open on load and the content must not jump, on any device or connection speed; site-builder fixes, the reviewer reproduces the original test at 4x CPU slowdown and slow 4G and must show zero occurrences); the three badge alt texts approved; badges enlarged to about 80px, 120px on the CFA card; image rule gains the reviewer's two sentences; the article cover is also the share image and must be a raster image at least 1200px wide (CONTRACTS updated). One-off orchestrator edits in content-editor files, comments only: DRAFT marks on the approved alts removed in src/copy/about.ts, a stale comment corrected in src/site.config.ts.
