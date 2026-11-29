@@ -4,11 +4,11 @@
 
 Read this first. Everything below it is detail.
 
-**Status: Part 2 (Scaffolding) is done; Part 3 (Content model) is next.** The placeholder page is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
+**Status: Parts 2 (Scaffolding) and 3 (Content model) are done; Part 4 (Home) is next and ends in a sign-off gate.** The placeholder page is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
 
 ## Identity on the site
 
-- Name: **José Luis Cruz Balderas, CFA** (add new credentials only when the owner says so).
+- Name: **José Luis Cruz Balderas, CFA** (add new credentials only when the owner says so). Short form where space is tight: **Luis Cruz, CFA**. Every version of the name on the site keeps "CFA".
 - Photo: `public/images/profile/profile.jpg`.
 - Email: joseluis.cruz201102@gmail.com · GitHub: https://github.com/Jluiscb100 · LinkedIn: https://www.linkedin.com/in/joseluiscruzbalderas/.
 

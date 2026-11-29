@@ -1,17 +1,19 @@
 ---
 import { withBase } from '../lib/withBase';
 import { site } from '../site.config';
+import { splitName } from '../lib/splitName';
 import SiteNav from './SiteNav.astro';
+
+// The name is printed once. The parts the short name drops are hidden on small screens,
+// so the link text without CSS is the full name and the accessible name is what is visible.
+const nameParts = splitName(site.name, site.shortName);
 
 // The menu button is hidden until the script runs: without JavaScript the nav simply stays visible.
 ---
 
 <header class="site-header">
   <div class="container inner">
-    <a class="brand" href={withBase('/')}>
-      <span class="full-name">{site.name}</span>
-      <span class="short-name">{site.shortName}</span>
-    </a>
+    <a class="brand" href={withBase('/')}>{nameParts.map((part) => (part.inShortName ? part.text : <span class="full-only">{part.text}</span>))}</a>
 
     <button class="menu-toggle" type="button" aria-controls="site-menu" hidden>
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -83,19 +85,14 @@ import SiteNav from './SiteNav.astro';
     color: var(--color-brand);
   }
 
-  .short-name,
   .menu-toggle {
     display: none;
   }
 
   /* Below 375px the full name and the Menu button do not fit on one row (they need 353px, plus a scrollbar). */
   @media (max-width: 23.4rem) {
-    .full-name {
+    .full-only {
       display: none;
-    }
-
-    .short-name {
-      display: inline;
     }
   }
 

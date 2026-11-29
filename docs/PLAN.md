@@ -71,7 +71,8 @@ Confirmed by the owner on 28 Nov 2026: one live project and six in construction,
 | Data note and confidentiality line | v1 | Differentiator and protection |
 | Deploy workflow and sitemap | v1 | Low cost |
 | `noindex` on every page until the v1 release | v1 | Keeps the unfinished site out of search results (owner, 28 Nov) |
-| Favicon from the brand colors | v1 | Owner's request (28 Nov) |
+| Favicon from the brand colors, SVG with a PNG fallback | v1 | Owner's request (28 Nov) |
+| Simple 404 page | v1 | Owner approved (28 Nov); keeps visitors inside the site's design |
 | Headline | v1 | Approved by the owner on 28 Nov |
 | Comments on articles | v2 | Depends on the final host |
 | Contact form | v2 | Needs a form service or a host that provides it |
@@ -112,9 +113,9 @@ Success: the placeholder page is live at the temporary URL with the right fonts 
 ## Part 3 · Content model
 
 Goal: content collections with the schema of `CONTRACTS.md`.
-- [ ] `src/content.config.ts` with `projects` and `articles`
-- [ ] One Markdown file per project from section 6
-- [ ] Validation: a `live` project without `appUrl` or `repoUrl` fails the build
+- [x] `src/content.config.ts` with `projects` and `articles`
+- [x] One Markdown file per project from section 6
+- [x] Validation: a `live` project without `appUrl` or `repoUrl` fails the build
 Tests: build passes with valid content; a deliberately broken file fails the build (then removed).
 Success: all projects load with correct types.
 

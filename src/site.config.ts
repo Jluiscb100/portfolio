@@ -4,7 +4,7 @@
 
 export const site = {
   name: 'José Luis Cruz Balderas, CFA',
-  shortName: 'Luis Cruz',
+  shortName: 'Luis Cruz, CFA',
   // Set to false at the v1 release (definition of done in docs/PLAN.md).
   noindex: true,
   headline: 'I build the tools finance runs on.',

@@ -16,6 +16,7 @@ portfolio/
 │  │  └─ placeholders/     neutral images for placeholder content
 │  ├─ cv/                  CV PDF
 │  ├─ favicon.svg          brand favicon (site-builder)
+│  ├─ favicon.png          PNG fallback for browsers without SVG favicon support
 │  └─ robots.txt
 ├─ src/
 │  ├─ content/
@@ -25,7 +26,7 @@ portfolio/
 │  ├─ components/           one component per file
 │  ├─ layouts/
 │  ├─ lib/                  helpers that are not components (e.g., the base-path helper)
-│  ├─ pages/                index, projects/, articles/, about, work-with-me, contact
+│  ├─ pages/                index, projects/, articles/, about, work-with-me, contact, 404
 │  ├─ styles/               tokens.css, global.css
 │  └─ site.config.ts        name, links, nav, CTA texts, noindex flag
 ├─ astro.config.mjs
@@ -79,7 +80,7 @@ Modeled on the owner's v0 article page: category above the title, cover image, d
 | draft | boolean | no | Hide without deleting |
 | placeholder | boolean | no | Lorem ipsum article to be removed before production |
 
-Article page: category, title, date, author (Luis Cruz), reading time, cover, body, tags, share buttons (LinkedIn, X, copy link; plain links, no tracking scripts), link back to Articles.
+Article page: category, title, date, author (Luis Cruz, CFA), reading time, cover, body, tags, share buttons (LinkedIn, X, copy link; plain links, no tracking scripts), link back to Articles.
 
 ## Status badges
 

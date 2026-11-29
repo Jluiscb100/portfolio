@@ -7,6 +7,8 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## Orchestrator
 
+- [2026-11-28] Part 3 done: first review FAIL (invented tool on the three-statement model; empty dates became 1970), fixed by content-editor, re-review PASS (docs/reviews/part-3-2026-11-28.md). Additions (404 page, PNG favicon, short name) PASS. Orchestrator edits: content-editor rule 2 reworded to match the contract (placeholder marks unapproved copy, draft hides); article author in CONTRACTS.md set to "Luis Cruz, CFA" per the owner rule that every version of the name keeps CFA. Open for the owner: project facts under Pending owner input, 404 copy, two wording clarifications in CONTRACTS.md. Next: Part 4 (site-builder with content-editor), sign-off gate.
+- [2026-11-28] Owner decisions: 404 page and PNG favicon fallback approved as v1 (PLAN state matrix and CONTRACTS updated; site-builder owns public/favicon.png); short name is "Luis Cruz, CFA" and every version of the name keeps CFA (CLAUDE.md Identity). One-off reassignment: site-builder changed shortName in src/site.config.ts (content-editor file) because the header fix depended on it. Old workflow runs from the replaced history deleted with the owner approval. Part 3 built by content-editor; review pending.
 - [2026-11-28] Part 2 fixes: reviewer PASS (docs/reviews/part-2-fixes-2026-11-28.md). Before the clean commit the orchestrator applied F1 (.gitignore comment), F2 (target months and a market note moved from PLAN.md section 6 to context/plan-private.md, because the plan says no promised dates), F4 (photo capture date removed from this log) and F5 (ownership table in CLAUDE.md). Left for site-builder in Part 4: F3 (separator between the two name spans). To propose to the owner: N2 (404 page) and F7 (PNG favicon fallback).
 - [2026-11-28] Framework decisions (owner instruction: CLAUDE.md, PLAN.md and agent files are a framework; log every adjustment). (1) Part 2 was split across devops, site-builder and content-editor instead of devops alone, because the devops agent does not own src/styles, src/layouts or src/site.config.ts. (2) File ownership changed: site-builder now owns src/lib/** and public/favicon.svg; devops now owns .gitattributes. (3) CONTRACTS.md: added src/lib/ and public/favicon.svg (owner approved), and the noindex flag in site.config.ts. (4) PLAN.md: noindex and favicon added to the state matrix as v1 (owner decisions), remove noindex added to the definition of done. (5) Public repo hygiene: private note paths and the non-public plan rows moved from PLAN.md to context/plan-private.md; rule added to CLAUDE.md. (6) Owner approved replacing the git history with one clean commit, because the early commits contained the removed content and the photo with metadata. (7) Reviewer finding N2 (404 page) not actioned: it is a scope addition and will be proposed to the owner.
 - [2026-11-28] Part 2 done: reviewer PASS (docs/reviews/part-2-2026-11-28.md), no blocking findings, 13 non-blocking. Owner chose to make the repo public after GitHub refused Pages on a private repo. Live at https://jluiscb100.github.io/portfolio/. Open decisions for the owner before Part 3: noindex on the temporary URL, favicon, profile photo optimization, src/lib/ in CONTRACTS.md. Next: Part 3 (content-editor), after the owner reviews this report.
@@ -16,6 +18,7 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## Pending owner input
 
+- Part 3 project files, all seven are placeholders (lorem ipsum `question` and body; the optimizer `dataNote` too). To confirm or replace per project: title and summary (drafts from the plan), the real question and body copy, and the guessed fields: `domain` (Prelegal as `automation` and Debt markets as `portfolio` are the weakest fits), `audience` (`both` everywhere), `tools` (optimizer `python, streamlit`; the other six empty, including the three-statement model: is it built in Excel? No source says so, so the file has no tool until the owner confirms), `date` (set to 2026-11-28, the day the file was written, not the project's real start), the file names used as URL slugs, and cover images (none yet).
 - New CV PDF (being prepared from the final LinkedIn profile).
 - Real articles (owner decides later; v1 uses one placeholder).
 - Which LinkedIn recommendations go on the site, and the recommenders' names as they appear on LinkedIn.
@@ -23,6 +26,74 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## site-builder
 
+- [2026-11-28] Review finding B1 done (local only, not committed, not deployed, not re-reviewed): the 404 page always has `noindex` and has no canonical.
+  - `src/layouts/BaseLayout.astro`: one optional boolean prop, `noindex` (default `false`). When a page sets it, the layout always renders `<meta name="robots" content="noindex">` and leaves out `<link rel="canonical">`. Without it nothing changes: canonical on every page, `noindex` only while `site.noindex` is true. `src/pages/404.astro` passes `noindex`. No other file changed.
+  - `npm run build` (defaults, exit 0, final state of `dist/`):
+    ```
+    22:46:18 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    22:46:18 [build] 2 page(s) built in 1.03s
+    22:46:18 [build] Complete!
+    ```
+  - `npx astro check` (exit 0):
+    ```
+    Result (12 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - Canonical and robots tags found in the built files, three builds, each exit 0 with `2 page(s) built`:
+    | Build | `dist/404.html` | `dist/index.html` |
+    |---|---|---|
+    | Pages (`SITE_URL=https://jluiscb100.github.io`, `BASE_PATH=/portfolio/`, PowerShell), `site.noindex` true | `noindex`, no canonical | canonical `https://jluiscb100.github.io/portfolio/`, `noindex` |
+    | Same Pages build with `noindex: false` set temporarily in `src/site.config.ts` | `noindex`, no canonical | canonical `https://jluiscb100.github.io/portfolio/`, no robots tag |
+    | Defaults, flag back to true | `noindex`, no canonical | canonical `http://localhost:4321/`, `noindex` |
+  - `src/site.config.ts` restored: `git diff src/site.config.ts` shows one changed line, the earlier `shortName`. Env vars are not set; `dist/` is a default build.
+  - Mistake, corrected: I flipped the flag with PowerShell 5.1 `Get-Content -Raw` and `Set-Content -Encoding utf8`, which read the UTF-8 file as ANSI and wrote it back with a BOM, so the name became "JosÃ© ..." in `src/site.config.ts`. `git diff` showed it on the restore; fixed with a normal file edit. After the fix: the one-line diff above, no BOM (first bytes `2f 2f 20`), LF endings, built titles read "José Luis Cruz Balderas, CFA". The flag-off build ran with the damaged name; only its head tags were read, and the final default build and `astro check` ran after the fix.
+  - Not checked: a browser (the change is two head tags, read in the built HTML), the sitemap (not touched), GitHub Pages itself (nothing deployed).
+- [2026-11-28] Short name, F3, 404 page and PNG favicon done (owner-approved items; local only, not committed, not deployed, not reviewed).
+  - Short name: `shortName` in `src/site.config.ts` is now `'Luis Cruz, CFA'` (content-editor's file; this one line was authorized by the orchestrator as a one-off). No breakpoint or spacing change was needed: the longer short name is 104px wide and fits at 320px with 74px to spare next to the Menu button (table below).
+  - F3: the home link now prints the name once. New `src/lib/splitName.ts` splits `site.name` into the parts `site.shortName` keeps and the parts it drops; `src/components/SiteHeader.astro` wraps only the dropped parts in `<span class="full-only">`, hidden at 374px and below. Built markup: `<a class="brand"><span class="full-only">José </span>Luis Cruz<span class="full-only"> Balderas</span>, CFA</a>`. `textContent` is "José Luis Cruz Balderas, CFA" at every width (was "...CFALuis Cruz"). The helper throws at build time if the short name is not contained, in order, in the full name.
+  - 404: new `src/pages/404.astro` on the base layout. Draft copy for the owner: title "Page not found", heading "Page not found", sentence "This page does not exist or has moved.", link "Back to the home page" (`withBase('/')`). The build emits `dist/404.html`.
+  - Favicon: `public/favicon.png`, 96x96, 3,230 bytes, RGBA, rendered from `public/favicon.svg` with a one-off `node -e` command using the `sharp` in `node_modules` (density 216, `resize(96, 96)`, `png`); no dependency added, no script left. Why 96: it is an exact multiple of 16 and 32 (tab sizes at 1x and 2x) and of 48 (the multiple Google asks for), so it scales down cleanly and stays sharp on high-density screens, at 3 KB. Viewed: same monogram as the SVG. Layout tags, PNG first with `sizes` and SVG last so SVG-capable browsers keep the SVG:
+    ```
+    <link rel="icon" type="image/png" sizes="96x96" href="/portfolio/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg">
+    ```
+    No `apple-touch-icon`: the PNG has transparent rounded corners, which iOS fills with black, so the same file is not a good home screen icon; a proper one needs a second, square asset that the contract does not list.
+  - `npm run build` (defaults, final state of `dist/`):
+    ```
+    22:31:10   ├─ /404.html (+13ms)
+    22:31:10   ├─ /index.html (+4ms)
+    22:31:10 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    22:31:10 [build] 2 page(s) built in 1.12s
+    22:31:10 [build] Complete!
+    ```
+    The expected `[WARN] [glob-loader] No files found matching "*.md" in directory "src\content\articles"` appears on every build.
+  - `npx astro check` (exit 0):
+    ```
+    Result (12 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - Build with `SITE_URL=https://jluiscb100.github.io` and `BASE_PATH=/portfolio/` (PowerShell, exit 0, `2 page(s) built in 1.07s`, env vars cleared afterwards, default build left in `dist/`). `dist/404.html` read in full: every `href` is absolute under the base (`/portfolio/`, the five nav paths, `/portfolio/favicon.png`, `/portfolio/favicon.svg`, `/portfolio/_astro/BaseLayout.2D3ik-AM.css`) or external; no relative URL; `<meta name="robots" content="noindex">` present. `sitemap-0.xml` has one `<loc>`, `https://jluiscb100.github.io/portfolio/`: the 404 page is not listed.
+  - Browser check (Playwright, Chromium, `astro preview` of the `/portfolio/` build). Header, each width measured with a forced 15px scrollbar and with none:
+    | Viewport | Brand text | Brand width | Gap to Menu, scrollbar / none | One row | Header height | Horizontal scroll |
+    |---|---|---|---|---|---|---|
+    | 320 | Luis Cruz, CFA | 104px | 74px / 89px | yes | 72px | no |
+    | 360 | Luis Cruz, CFA | 104px | 114px / 129px | yes | 72px | no |
+    | 374 | Luis Cruz, CFA | 104px | 128px / 143px | yes | 72px | no |
+    | 375 | full name | 214px | 19px / 35px | yes | 72px | no |
+    | 768 | full name | 214px | 384px / 398px | yes | 72px | no |
+    | 1440 | full name | 241px | button hidden, nav inline | yes | 72px | no |
+  - Accessible name of the home link, read from Chromium's accessibility tree (CDP `Accessibility.getFullAXTree`): "Luis Cruz, CFA" at 320px, "José Luis Cruz Balderas, CFA" at 1440px. One name at each width, equal to the visible text. Playwright's own name computation (`ariaSnapshot`, `getByRole`) reports "Luis Cruz , CFA" at 320px, with a space where the hidden span sits; Chromium's tree does not have it.
+  - 404 in the browser: `/portfolio/projects/does/not/exist`, `/portfolio/no-such-page/` and `/portfolio/deep/er/missing` all answer 404 with the 404 page (3,599 bytes), so the preview server does serve it for unknown URLs. At 375 and 1440px from the three-level-deep URL: stylesheet and both fonts loaded, one `h1`, home link resolves to `/portfolio/`, noindex present, no nav item marked current, no horizontal scroll. Screenshots at both widths reviewed by eye. The only console error is the 404 status of the page itself.
+  - Requests: `/portfolio/favicon.png` 200 `image/png` 3,230 bytes; `/portfolio/favicon.svg` 200 `image/svg+xml` 550 bytes.
+  - Keyboard at 320px: Tab reaches skip link, brand ("Luis Cruz, CFA"), Menu; Enter opens (`aria-expanded="true"`); five Tabs walk Projects, Articles, About, Work with me, Contact; Escape closes and focus returns to the button; Space opens again. Every stop had the solid violet outline.
+  - `.playwright-mcp/` deleted.
+  - Mistake, corrected: my first insert into this file picked up a stale `entry.md` left in the shared scratchpad by an earlier agent (an old copy of the devops phase C entry, 47 lines) and put it at the top of this section. Removed in the next command, after checking the 47 lines matched that file exactly; `git diff` shows no line of the previous file deleted and the stale text is gone.
+  - Open: the 404 page gets a canonical like every page, `https://jluiscb100.github.io/portfolio/404/`, a URL that does not exist. Harmless while `noindex` is on; to drop it the layout needs an option, not added because nobody asked. Decide before `noindex` is removed.
+  - Not checked: which icon a real browser tab picks (the tag order follows the usual SVG-with-fallback pattern; headless Chromium shows no tab), Safari and Firefox, a real phone, a screen reader, 200% text zoom, the no-JavaScript fallback after this change, GitHub Pages itself serving `404.html` (nothing is deployed).
 - [2026-11-28] Part 2 review fixes done (local only; not committed, not deployed, not re-reviewed): N1, N3, N6, N9, N10, N12. N7 needed no code change. N2 (404 page) not done: not approved.
   - N12 noindex: `src/layouts/BaseLayout.astro` renders `<meta name="robots" content="noindex">` when `site.noindex` is true (field added by content-editor). Present in both builds.
   - N3 favicon: new `public/favicon.svg`, linked in the layout as `<link rel="icon" type="image/svg+xml">` through `withBase('/favicon.svg')`. A white "JC" monogram drawn as stroked paths (no font dependency) on a rounded square with the diagonal violet to blue gradient (`#820AD1` to `#3A8DF2`, white `#FFFFFF`). Rasterized at 16px and 32px in Chromium and reviewed enlarged: both letters are readable at 16px (soft edges, 1.4px strokes), clean at 32px. The plain-gradient fallback was not needed. SVG only: Chromium, Firefox and Edge use it; Safari support for SVG favicons is limited, so Safari may show a blank or default tab icon. Suggest adding a 32px PNG or ICO fallback before v1, not needed for the temporary URL.
@@ -95,6 +166,79 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## content-editor
 
+- [2026-11-28] Part 3 review fixes done locally (not committed, not re-reviewed): A1 and A2 (blocking), A3, A4 and the `..` part of A5.
+  - A1: `src/content/projects/three-statement-model.md` now has `tools: []`. The question (is the model built in Excel) stays under "Pending owner input".
+  - A2, root cause, proven: Astro parses frontmatter with the `yaml` package (`node_modules/@astrojs/internal-helpers/dist/yaml.js`, `customTags: ["timestamp"]`). Calling its `parseYaml` directly: unquoted `date: 2026-11-28` arrives as a `Date`, quoted `"2026-11-28"` as a string, an empty `date:` as `null`, `date: true` as a boolean. `z.coerce.date()` then runs `new Date(value)`, and `new Date(null)` is 1970-01-01T00:00:00.000Z, `new Date(true)` is 1970-01-01T00:00:00.001Z. So the coercion was the defect, and it was never needed for the normal case.
+  - A2, fix: `date` and `updated` (projects) and `date` (articles) use one shared `z.date({ error: "Must be a date written as YYYY-MM-DD, without quotes." })`; `updated` is that plus `.optional()`.
+  - Decision: a quoted ISO string (`date: "2026-11-28"`) is no longer accepted. Reason: accepting it needs a second branch (string check plus conversion) for a form no file uses, and the error message tells the author to drop the quotes. Say if quoted dates should work and I will add the branch.
+  - A3: both schemas are `z.strictObject`; an unknown key fails the build.
+  - A4: required strings (`title`, `summary`, `question`, `category`, `coverAlt`) and the optional `dataNote` use a shared `z.string().trim().min(1)`, message "Must not be empty.". Values are trimmed. `summary` keeps `.max(160)`.
+  - A5: the `cover` pattern now rejects a `/../` segment (one negative lookahead). Extensions and file existence left for when the first cover exists.
+  - Cases, each a temporary `zz-broken.md` copied from the three-statement file with one change, one `npx astro build` per case, removed after each:
+    | Case | Exit | Output |
+    |---|---|---|
+    | valid content only | 0 | `2 page(s) built` |
+    | `date:` empty | 127 | `date: Must be a date written as YYYY-MM-DD, without quotes.` |
+    | `date: true` | 127 | same message on `date` |
+    | `updated:` empty | 127 | `updated: Must be a date written as YYYY-MM-DD, without quotes.` |
+    | `date: "2026-11-28"` (quoted) | 127 | same message on `date` (by decision, above) |
+    | `date: 5`, `date: not a date` | 127 | same message on `date` |
+    | unquoted `date`, plus `updated: 2026-11-29` and a valid `cover` | 0 | builds |
+    | `fetured: true` | 127 | `****: Unrecognized key: "fetured"` |
+    | `datanote: "Public data."` | 127 | `****: Unrecognized key: "datanote"` |
+    | `title: ""`, `question: "   "` | 127 | `title: Must not be empty.` and `question: Must not be empty.` |
+    | `cover: "/images/../../x.png"` | 127 | the existing `cover` message |
+    | article, valid | 0 | builds |
+    | article, empty `date:`, `category: ""`, unknown key `tag` | 127 | `category: Must not be empty.`, the date message, `****: Unrecognized key: "tag"` |
+    Every failure is `[InvalidContentEntryDataError] <collection> → zz-broken data does not match collection schema.` with the file path. Exit 127 is the Windows libuv assertion after the Astro error (review A9).
+  - Did not work, still open: an impossible calendar date written unquoted passes. `date: 2026-13-45` builds (exit 0); the YAML parser rolls it over before the schema runs (`parseYaml` returns 2027-02-14 for it, and 2026-03-02 for `2026-02-30`), so the schema receives a valid `Date` and cannot tell. Closing it means reading the raw frontmatter text, which is more machinery than this fix; not done.
+  - Cosmetic: for an unknown key Astro prints the field name as `****` (an empty path in bold); the key itself is named in the message.
+  - Final state: `npm run build` exit 0 (`2 page(s) built in 1.12s`, `Complete!`); `npx astro check` exit 0 (`Result (12 files): 0 errors, 0 warnings, 0 hints`). `dist/` is a default build, no temporary file in the tree, `git status` lists the same 15 paths as before.
+  - Not checked: the failing cases on Linux or in CI, and the Pages build with `BASE_PATH` (no page uses the content yet).
+- [2026-11-28] Part 3 (Content model) done locally (not committed, not deployed, not reviewed): schema, seven project files, validation rule.
+  - Files: `src/content.config.ts`, `src/content/projects/` (`portfolio-optimizer.md`, `three-statement-model.md`, `credit-portfolio-analytics.md`, `prelegal.md`, `reto-financiero.md`, `trading-workstation.md`, `debt-markets.md`), `src/content/articles/.gitkeep`.
+  - API (checked in the installed astro 7.4.13, zod 4.6.7): `defineCollection` from `astro:content`, `glob` from `astro/loaders`, `z` from `astro/zod` (`z` from `astro:content` is deprecated in this version). The entry id is the file name; it is the slug for URLs and for `public/images/projects/<slug>/`.
+  - Schema decisions. (1) URL fields accept a full http(s) URL or the literal `#placeholder`; the literal is rejected unless the file has `placeholder: true`. (2) A live project needs `appUrl` or `repoUrl`, and a `dataNote`; `placeholder: true` does not waive this, it only lets the link be `#placeholder` (the stricter reading of the contract rule). (3) Contract type "image" is a string: the root-relative path of a file under `public/images/` (for example `/images/projects/<slug>/cover.png`), rendered with `withBase()`. Astro's `image()` helper was not used because it only takes files under `src/`, and the contract puts images in `public/`. The schema checks the shape of the path, not that the file exists. (4) `featured`, `draft` and `placeholder` are optional in the file and default to `false`. (5) `tools` is required but may be an empty array. (6) `date` and `updated` are `Date` objects.
+  - Content: titles and summaries are plain drafts taken from PLAN section 6. Everything else in every file (`question`, the four body sections, the optimizer `dataNote`) is lorem ipsum, so all seven files have `placeholder: true`. None has `draft: true`: in the contract that field hides the entry, which would empty the site. No project has a `cover` yet.
+  - `npm run build` (valid content, exit 0):
+    ```
+    22:26:59 [content] Syncing content
+    22:26:59 [WARN] [glob-loader] No files found matching "*.md" in directory "src\content\articles"
+    22:26:59 [content] Synced content
+    22:27:00 [build] 1 page(s) built in 1.04s
+    22:27:00 [build] Complete!
+    ```
+  - `npx astro check` (exit 0):
+    ```
+    Result (10 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - Broken files (a temporary `zz-broken.md`, one case per build, removed after each). All five builds stopped at content sync:
+    ```
+    A, live without appUrl or repoUrl:
+    [InvalidContentEntryDataError] projects → zz-broken data does not match collection schema.
+      status: A live project needs appUrl or repoUrl.
+    B, live without dataNote:
+      dataNote: A live project needs a dataNote (data source and confidentiality).
+    C, "#placeholder" without placeholder: true:
+      repoUrl: "#placeholder" is only allowed when placeholder: true. Use the real URL or remove the field.
+    D, live with placeholder: true but no link and no dataNote:
+      status: A live project needs appUrl or repoUrl.
+      dataNote: A live project needs a dataNote (data source and confidentiality).
+    E, wrong status, URL without scheme, bare cover file name, summary of 161 characters:
+      summary: Too big: expected string to have <=160 characters
+      status: Invalid option: expected one of "live"|"in-construction"|"planned"
+      appUrl: Must be a full http(s) URL, or "#placeholder" in a file marked placeholder: true.
+      cover: Must be a root-relative path to a file in public/images/, for example "/images/projects/<slug>/cover.png".
+    ```
+    An article without `cover` also failed (`cover: Required`).
+  - Did not work as expected: each failing build ended with exit code 127 and `Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src/win/async.c (libuv; backslashes in the original), line 94` after the Astro error. That is Node crashing while it shuts down on Windows, after the schema error is already printed. The build still fails (non-zero), but the code is not Astro's own. Not observed on Linux, so the exit code in CI is unverified.
+  - Types and loading, proven with a temporary endpoint (`src/pages/tmp-content-check.json.ts`, deleted; `dist/` rebuilt without it): 7 projects and 0 articles loaded; sorted by `order` the ids are portfolio-optimizer, three-statement-model, credit-portfolio-analytics, prelegal, reto-financiero, trading-workstation, debt-markets; every `date` is a `Date`; every body has the four contract headings in order. The same file held a compile-time equality assertion for each field type of both collections, and `astro check` passed with it present (11 files, 0 errors).
+  - Empty `articles` collection: the build passes. Two warnings: the glob loader one above on every build, and `[WARN] [content] The collection "articles" does not exist or is empty. Please check your content config file for errors.` when a page calls `getCollection('articles')` (it returns an empty array). Both go away with the Part 7 article. `.gitkeep` keeps the folder in git; without the folder the loader warns that the base directory does not exist (read in the loader source, not run).
+  - Guesses and drafts for the owner are listed under "Pending owner input".
+  - Not checked: the Pages build with `BASE_PATH` (no page uses the content yet), and the failing builds in CI.
 - [2026-11-28] Part 2 review fixes done (owner-approved; local only, not committed, not built or type-checked by me): profile photo optimized and `noindex` flag added.
   - Photo, before: `public/images/profile/profile.jpg` 1,307,441 bytes, 2353x2353, sRGB, baseline JPEG, EXIF 1,010 bytes, XMP 641 bytes, no ICC, no IPTC, no EXIF orientation tag.
   - Photo, after: 107,870 bytes, 800x800, sRGB, progressive JPEG quality 82 (mozjpeg), and sharp metadata reports no EXIF, no XMP, no IPTC and no ICC. Made with a one-off `node -e` command using the `sharp` already in `node_modules` (`.rotate()` before the resize); no dependency added, no script left in the repo. Viewed after writing: upright, no visible artifacts.
@@ -198,6 +342,24 @@ How to append: read the file, insert after this header, write it back. Never use
 
 ## reviewer
 
+- [2026-11-28] Part 3 re-review: PASS. Additions and orchestrator edits: PASS. No blocking findings, 4 non-blocking. Report: the "Re-review" section of `docs/reviews/part-3-2026-11-28.md`. Reviewed the uncommitted working tree on top of `fc82292`.
+  - Run by the reviewer: `npm run build` exit 0 (2 pages), `npx astro check` exit 0 (12 files, 0 errors, 0 warnings, 0 hints), 17 temporary content files one per build, Pages build from PowerShell exit 0 with the heads of both pages read. Temporary files removed, env vars cleared, `dist/` left as a default build, `git status` unchanged at 15 paths.
+  - Closed: A1 (`tools: []`), A2 (empty `date:`, `date: true`, empty `updated:`, a quoted date and `date: 5` all fail with a clear message; a valid file builds), A3 (unknown keys fail in both collections), A4 (empty and blank required strings fail), A5 for `..`, A7 (agent rule 2 matches the contract), B1 (404 page: `noindex`, no canonical; home page: canonical and the site-wide `noindex`).
+  - `src/site.config.ts`: no BOM, valid UTF-8, LF, one-line diff (`shortName`); both built pages read "José Luis Cruz Balderas, CFA" with no mojibake.
+  - Quoted dates rejected: accepted as a decision.
+  - R1, not blocking, content-editor: an impossible unquoted date (`2026-13-45`, `2026-02-30`) is rolled over by the YAML parser and builds as a different valid date. It needs an unusual typo, gives a plausible date and not 1970, and no page prints dates yet. Revisit when dates are first printed (Part 5).
+  - Hygiene pass over the 43 files that will be tracked: no BOM, no invalid UTF-8, no CRLF, no private or local paths, no secrets, no commercial plans, no em or en dashes; `context/` ignored and not tracked. R2: line 50 of this file quotes the damaged name on purpose in the site-builder's entry; optional to reword.
+  - Still with the orchestrator (R3): A8 contract wording, which can also record that dates are unquoted and unknown keys fail; B5 status line in `CLAUDE.md`; and the article author "Luis Cruz" in `docs/CONTRACTS.md` line 83 against the rule that every version of the name keeps "CFA". Still open as routed: A6, A9, A10, B2, B3, B4.
+  - Not covered: a browser in this round, the failing cases on Linux, CI, the live URL (nothing deployed).
+- [2026-11-28] Part 3 review: FAIL, 2 blocking findings (both one-line fixes), 8 non-blocking. Owner-approved additions (404 page, PNG favicon, short name, F3 fix) and orchestrator edits: PASS, 5 non-blocking. Report: `docs/reviews/part-3-2026-11-28.md`. Reviewed the uncommitted working tree on top of `fc82292`.
+  - Run by the reviewer: `npm run build` exit 0 (2 pages), `npx astro check` exit 0 (12 files, 0 errors, 0 warnings, 0 hints), Pages build from PowerShell exit 0, 13 broken project files one per build, collections read through a temporary endpoint (7 projects, 0 articles, dates are `Date`, four headings in order). Temporary files removed, env vars cleared, `dist/` left as a default build, `.playwright-mcp/` deleted, `git status` unchanged.
+  - Part 3 criteria all met; schema matches the contract field by field except dates. Blocking, content-editor: A1 `tools: [excel]` in `three-statement-model.md` has no source (set `[]` or get the owner's confirmation); A2 `z.coerce.date()` lets an empty `date:` or `updated:` build as 1 Jan 1970.
+  - The three interpretation calls (placeholder does not waive the live rule, `cover` as a path under `public/images/`, drafts not marked `draft: true`) are all correct against the contract. To route to the orchestrator: A7 reword rule 2 of the content-editor agent file, A8 tighten two contract sentences with the owner's approval.
+  - Other guesses (`domain`, `audience`, optimizer `tools`, `date`) are acceptable as flagged placeholders and are all listed under "Pending owner input". No employer data, no dashes, nothing quoted from `context/`, no private paths in the new files.
+  - Exit code 127 with the libuv assertion: reproduced with a page that only throws, so it is Node 24.19.0 on Windows closing after any failed build, not the schema. Astro's error prints first and the code is non-zero. Linux exit code not verified (Docker daemon was not running).
+  - Additions: header on one row at 12 widths from 320 to 1440px with and without a scrollbar; home link has one accessible name per width, with CFA; `splitName.ts` judged justified; 404 served at deep URLs with all links under the base, `noindex`, not in the sitemap; favicon PNG 96x96 renders the same mark as the SVG. To route to site-builder: B1 the 404 page needs its own `noindex` and no canonical before the site-wide flag is removed; for Parts 4 and 5, never render a `#placeholder` button, no project date for placeholder files, no empty "Latest articles" section.
+  - For the owner: tool of the three-statement model; whether the optimizer shows "Live" before its app URL exists; 404 copy; optional phone home screen icon; two contract wording clarifications.
+  - Not covered: Firefox, Safari, a physical phone, a real screen reader, 200% zoom, the live URL (nothing deployed).
 - [2026-11-28] Part 2 fixes and orchestrator decisions, second review: PASS, no blocking findings, 7 non-blocking. Report: `docs/reviews/part-2-fixes-2026-11-28.md`. Reviewed the uncommitted working tree on top of `5364f78`; git history not reviewed.
   - Run by the reviewer: `npm run build` exit 0, `npx astro check` exit 0 (9 files, 0 errors, 0 warnings, 0 hints), Pages build from PowerShell exit 0 (noindex, favicon, CSS and all links under `/portfolio/`). Env vars cleared, `dist/` left as a default build, `.playwright-mcp/` deleted.
   - Owner items all done as asked: How to work section, noindex with its definition-of-done box, private paths and the commercial row moved to `context/plan-private.md` (ignored, confirmed), photo 800x800 and 107,870 bytes with no metadata segments at byte level, favicon readable at 16px and 32px, `src/lib/` in the contract.
