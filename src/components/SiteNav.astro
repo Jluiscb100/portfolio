@@ -1,0 +1,65 @@
+---
+import { withBase } from '../lib/withBase';
+import { site } from '../site.config';
+
+const current = Astro.url.pathname;
+const links = site.nav.map((item) => {
+  const href = withBase(item.path);
+  return { label: item.label, href, isCurrent: current.startsWith(href) };
+});
+---
+
+<nav aria-label="Main">
+  <ul>
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href} aria-current={link.isCurrent ? 'page' : undefined}>
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding-block: var(--space-2);
+    color: var(--color-ink);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  a:hover,
+  a[aria-current='page'] {
+    color: var(--color-brand);
+    border-bottom-color: var(--color-brand);
+  }
+
+  @media (max-width: 55.99rem) {
+    ul {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    a {
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--color-line-soft);
+    }
+
+    li:last-child a {
+      border-bottom-color: transparent;
+    }
+  }
+</style>

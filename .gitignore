@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+# Browser tooling output
+.playwright-mcp/
+# Owner context (private notes): local only, never published
+context/

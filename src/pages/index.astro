@@ -1,0 +1,48 @@
+---
+// Part 2 placeholder. The real home page is built in Part 4.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config';
+---
+
+<BaseLayout>
+  <section class="container intro">
+    <p class="name">{site.name}</p>
+    <h1>{site.headline}</h1>
+    <p class="subline">{site.subline}</p>
+    <p class="note"><strong>Site under construction.</strong> The pages in the menu are not published yet.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .name {
+    color: var(--color-brand);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+  }
+
+  h1 {
+    max-width: 14ch;
+  }
+
+  .subline {
+    max-width: 38rem;
+    color: var(--color-text-secondary);
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+  }
+
+  .note {
+    justify-self: start;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-alert-bg);
+    color: var(--color-alert);
+    border-radius: var(--radius-md);
+  }
+</style>

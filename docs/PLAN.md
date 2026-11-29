@@ -1,0 +1,165 @@
+# Plan · Portfolio site
+
+Spec and delivery plan for the site described in the root `CLAUDE.md`. Part A is the product spec. Part B is the delivery plan: each part has a goal, a checklist, the tests that must pass and success criteria. Work the parts in order.
+
+Inputs: comparables research and the owner's decisions. Their locations, and the parts of the plan that are not public, are in `context/plan-private.md` (local only).
+
+# Part A · Spec
+
+## 1. Vision
+
+A clean, visual site where a recruiter understands in 10 seconds who Luis is and can reach his CV, and a CFO or founder sees tools that work, can open them, and knows how to start a conversation. The site shows and links; products live apart.
+
+## 2. Pages
+
+| Page | Content |
+|---|---|
+| **Home** | Name "José Luis Cruz Balderas, CFA" and photo. Headline (approved 28 Nov): **"I build the tools finance runs on."** Subline: "CFA charterholder working on credit portfolio analytics, financial models and finance automation. Ex-Nubank, ex-dLocal." **Two doors:** "Hiring" (CV, LinkedIn, About) and "Need a project done" (Work with me, Contact). Proof strip (CFA charterholder, ex-Nubank, ex-dLocal, tools). Featured project (Portfolio Optimizer) with screenshot and buttons. "In construction" cards. Latest articles. Footer with contact |
+| **Projects** | Index of project cards, filterable by domain and by status |
+| **Project page** | One template for all projects (section 4) |
+| **Articles** | Index and article page, modeled on the v0 article (category, cover image, date, tags, share buttons). v1 ships with one lorem ipsum placeholder article; real articles are chosen later by the owner. Comments in v2 |
+| **About** | Story, skills (with tool icons), education, a testimonials block from LinkedIn recommendations, CV download (PDF). Source: the final LinkedIn profile (see `CLAUDE.md`). The new CV is being prepared; use a placeholder PDF until it arrives |
+| **Work with me** | Three areas: credit portfolio analytics, finance automation, financial models. For each: the typical problem, the deliverable, the format. No prices on the page. CTA: email or a short call |
+| **Contact** | Email joseluis.cruz201102@gmail.com, LinkedIn https://www.linkedin.com/in/joseluiscruzbalderas/, GitHub github.com/Jluiscb100. No phone, no form in v1 |
+
+## 3. Navigation
+
+Top bar: Projects · Articles · About · Work with me · Contact. Name on the left links home. Mobile: collapsible menu.
+
+## 4. Project page template
+
+Inspired by what the owner liked in comparables (tool icons, description, images, video, clear links, rounded shapes, good flow), plus what nobody else does (the question, assumptions and limits).
+
+In this order:
+1. Title, one-line summary, status badge, tool icons (Python, SQL, Excel, Streamlit...).
+2. Action buttons that carry the logo of the product or tool instead of a plain text label, integrated naturally as in Asher Georgy's project cards: Streamlit logo to open the app, GitHub logo for the code, Excel logo to download the model, YouTube logo for the video. Each button has a short label or tooltip and an `aria-label`, and appears only if its link exists. Use an open icon set; if a brand logo is not available, use a neutral icon.
+3. The question: the business problem in 2 or 3 sentences.
+4. How it works: method and assumptions.
+5. What it shows: screenshots and 2 or 3 figures with their caveat.
+6. Limits and next steps.
+7. Data note: source of the data and confidentiality statement.
+8. Closing CTA: "Hiring for this?" / "Want this for your team?".
+
+## 5. Visual direction
+
+Follow the design system in `CLAUDE.md`. Light background, white rounded cards with a soft line border, violet for actions, blue for links, aqua only for data. Space Grotesk headings, Inter body. Status badges: Live (aqua), In construction (violet outline), Planned (gray). Generous whitespace; nothing dense.
+
+## 6. Initial content
+
+| Project | Status in v1 | Notes |
+|---|---|---|
+| Portfolio Optimizer (Markowitz and other methods) | Live (when the app is deployed) | Featured. Own repo and Streamlit app |
+| Three-statement financial model | In construction | |
+| Credit portfolio analytics | In construction | |
+| Prelegal (contract drafting assistant) | In construction | |
+| Reto Financiero (educational game) | In construction | Social piece |
+| Trading workstation (FinAlly) | In construction | Adaptation |
+| Debt markets | In construction | |
+
+Confirmed by the owner on 28 Nov 2026: one live project and six in construction, with no promised dates. The list will change as projects are added. Until the optimizer app is deployed, its page uses `placeholder: true` with `#placeholder` links; it stays first in the list.
+
+## 7. State matrix
+
+| Feature | State | Reason |
+|---|---|---|
+| Home with two doors | v1 | Serves both readers from the first screen |
+| Project template and Portfolio Optimizer page | v1 | Core of "show and link" |
+| "In construction" cards with status | v1 | Shows direction without promising dates |
+| About with CV, Work with me, Contact | v1 | Expected by both readers |
+| Articles section with one placeholder article | v1 | Owner's request; real articles chosen later |
+| Content schema with link validation | v1 | A "live" project cannot ship without a link |
+| Data note and confidentiality line | v1 | Differentiator and protection |
+| Deploy workflow and sitemap | v1 | Low cost |
+| `noindex` on every page until the v1 release | v1 | Keeps the unfinished site out of search results (owner, 28 Nov) |
+| Favicon from the brand colors | v1 | Owner's request (28 Nov) |
+| Headline | v1 | Approved by the owner on 28 Nov |
+| Comments on articles | v2 | Depends on the final host |
+| Contact form | v2 | Needs a form service or a host that provides it |
+| Custom domain and email | v2 | Owner decides name and host |
+| Spanish version | v2 | LATAM advantage later |
+| Testimonials from LinkedIn recommendations | v1 | Real and verifiable; quoted exactly with role and link (as in the v0). Owner picks which ones |
+| Case studies with clients | deferred | Only when real and with permission |
+| Newsletter, search | deferred | Not needed at this size |
+| Login, shop, embedded apps | out of scope | Static site; products live apart |
+
+# Part B · Delivery plan
+
+**Sign-off gates:** Part 1 and Part 4 (visual direction). Other parts proceed without waiting.
+
+The plan is a framework: parts can be split, reordered or reassigned when the context calls for it, with the decision logged in `docs/STATUS.md` (see "How to work" in `CLAUDE.md`). Changes of scope go to the owner.
+
+**Who does what:** Part 2 devops · Part 3 content-editor · Parts 4 to 7 site-builder with content-editor · Part 8 site-builder with reviewer. Every part ends with a reviewer PASS (see the loop in `CLAUDE.md`).
+
+## Part 1 · Plan
+
+Goal: an approved spec and plan.
+- [x] Owner reviews `CLAUDE.md`, this plan and `CONTRACTS.md`
+- [x] Owner confirms the project list and states (section 6)
+- [x] Owner approves (28 Nov 2026)
+Success: explicit approval. Sign-off gate.
+
+## Part 2 · Scaffolding
+
+Goal: an Astro site that builds and deploys a placeholder page.
+- [x] Create the Astro project (minimal template), `src/` layout per `CONTRACTS.md`
+- [x] Tokens in `src/styles/tokens.css`, global styles, self-hosted fonts
+- [x] Base layout with header, nav and footer
+- [x] GitHub Actions workflow to deploy to GitHub Pages
+- [x] Fill the Commands section of `CLAUDE.md`
+Tests: `npm run build` passes; `npx astro check` passes.
+Success: the placeholder page is live at the temporary URL with the right fonts and colors.
+
+## Part 3 · Content model
+
+Goal: content collections with the schema of `CONTRACTS.md`.
+- [ ] `src/content.config.ts` with `projects` and `articles`
+- [ ] One Markdown file per project from section 6
+- [ ] Validation: a `live` project without `appUrl` or `repoUrl` fails the build
+Tests: build passes with valid content; a deliberately broken file fails the build (then removed).
+Success: all projects load with correct types.
+
+## Part 4 · Home
+
+Goal: the home page with the two doors.
+- [ ] Hero with placeholder headline, two doors, proof strip
+- [ ] Featured project card, "In construction" grid, latest articles
+Tests: build; check at 375px, 768px and 1440px.
+Success: owner approves the visual direction. Sign-off gate.
+
+## Part 5 · Projects and project page
+
+Goal: index with filters and the template of section 4.
+- [ ] Project cards and filters (domain, status)
+- [ ] Project page template with tool icons and conditional buttons
+- [ ] Portfolio Optimizer page with placeholder links and lorem ipsum where content is missing; real links and screenshots when the app is live
+Tests: build; every button points to a real URL; no empty sections render.
+Success: the Portfolio Optimizer page reads well end to end.
+
+## Part 6 · About, Work with me, Contact
+
+- [ ] About with skills icons, education and CV PDF download
+- [ ] Work with me with the three areas
+- [ ] Contact page
+Success: copy approved by the owner.
+
+## Part 7 · Articles
+
+- [ ] Articles collection, index and article page
+- [ ] One lorem ipsum placeholder article with cover image, category and tags
+Success: the article page renders like the v0 article (category, cover, date, tags, share) and adding a new article is just adding a Markdown file.
+
+## Part 8 · Visual and quality pass
+
+- [ ] Responsive check, keyboard navigation, alt text, contrast
+- [ ] Meta tags and social preview image
+Tests: Lighthouse accessibility at least 95 on home and project page.
+
+## Definition of done (v1)
+
+- [ ] Live at the temporary URL; every link works
+- [ ] Placeholders: allowed in the v1 preview; all removed or replaced before the production release
+- [ ] Remove the `noindex` meta tag (set `noindex: false` in `src/site.config.ts`)
+- [ ] Build and `astro check` clean in CI
+- [ ] No employer confidential information; data notes present
+- [ ] Owner approved home, Portfolio Optimizer page and copy
+- [ ] `STATUS.md` updated

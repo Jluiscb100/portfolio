@@ -1,0 +1,50 @@
+---
+import { site } from '../site.config';
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <p class="name">{site.name}</p>
+    <ul>
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.links.linkedin} rel="me noopener">LinkedIn</a></li>
+      <li><a href={site.links.github} rel="me noopener">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-8);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-6);
+  }
+
+  .name {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-bold);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    overflow-wrap: anywhere;
+  }
+</style>

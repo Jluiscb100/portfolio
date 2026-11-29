@@ -1,0 +1,215 @@
+# Status · Portfolio site
+
+One section per agent; append only to your own. Newest entry first. Format: `- [YYYY-MM-DD] <status>: <detail>`.
+How to append: read the file, insert after this header, write it back. Never use a string-replacement substitution on this file.
+
+---
+
+## Orchestrator
+
+- [2026-11-28] Part 2 fixes: reviewer PASS (docs/reviews/part-2-fixes-2026-11-28.md). Before the clean commit the orchestrator applied F1 (.gitignore comment), F2 (target months and a market note moved from PLAN.md section 6 to context/plan-private.md, because the plan says no promised dates), F4 (photo capture date removed from this log) and F5 (ownership table in CLAUDE.md). Left for site-builder in Part 4: F3 (separator between the two name spans). To propose to the owner: N2 (404 page) and F7 (PNG favicon fallback).
+- [2026-11-28] Framework decisions (owner instruction: CLAUDE.md, PLAN.md and agent files are a framework; log every adjustment). (1) Part 2 was split across devops, site-builder and content-editor instead of devops alone, because the devops agent does not own src/styles, src/layouts or src/site.config.ts. (2) File ownership changed: site-builder now owns src/lib/** and public/favicon.svg; devops now owns .gitattributes. (3) CONTRACTS.md: added src/lib/ and public/favicon.svg (owner approved), and the noindex flag in site.config.ts. (4) PLAN.md: noindex and favicon added to the state matrix as v1 (owner decisions), remove noindex added to the definition of done. (5) Public repo hygiene: private note paths and the non-public plan rows moved from PLAN.md to context/plan-private.md; rule added to CLAUDE.md. (6) Owner approved replacing the git history with one clean commit, because the early commits contained the removed content and the photo with metadata. (7) Reviewer finding N2 (404 page) not actioned: it is a scope addition and will be proposed to the owner.
+- [2026-11-28] Part 2 done: reviewer PASS (docs/reviews/part-2-2026-11-28.md), no blocking findings, 13 non-blocking. Owner chose to make the repo public after GitHub refused Pages on a private repo. Live at https://jluiscb100.github.io/portfolio/. Open decisions for the owner before Part 3: noindex on the temporary URL, favicon, profile photo optimization, src/lib/ in CONTRACTS.md. Next: Part 3 (content-editor), after the owner reviews this report.
+- [2026-11-28] Part 1 approved by the owner. Project list confirmed: Portfolio Optimizer live, six projects in construction (three-statement model, credit analytics, Prelegal, Reto Financiero, FinAlly, debt markets). Next: Part 2 (devops).
+- [2026-11-28] Agent team defined: site-builder, content-editor, devops, reviewer.
+- [2026-11-28] Part 1 in review: CLAUDE.md, docs/PLAN.md and docs/CONTRACTS.md drafted from the comparables research and the owner's decisions. Waiting for owner approval and the project list.
+
+## Pending owner input
+
+- New CV PDF (being prepared from the final LinkedIn profile).
+- Real articles (owner decides later; v1 uses one placeholder).
+- Which LinkedIn recommendations go on the site, and the recommenders' names as they appear on LinkedIn.
+- Portfolio Optimizer app URL, repo URL and screenshots.
+
+## site-builder
+
+- [2026-11-28] Part 2 review fixes done (local only; not committed, not deployed, not re-reviewed): N1, N3, N6, N9, N10, N12. N7 needed no code change. N2 (404 page) not done: not approved.
+  - N12 noindex: `src/layouts/BaseLayout.astro` renders `<meta name="robots" content="noindex">` when `site.noindex` is true (field added by content-editor). Present in both builds.
+  - N3 favicon: new `public/favicon.svg`, linked in the layout as `<link rel="icon" type="image/svg+xml">` through `withBase('/favicon.svg')`. A white "JC" monogram drawn as stroked paths (no font dependency) on a rounded square with the diagonal violet to blue gradient (`#820AD1` to `#3A8DF2`, white `#FFFFFF`). Rasterized at 16px and 32px in Chromium and reviewed enlarged: both letters are readable at 16px (soft edges, 1.4px strokes), clean at 32px. The plain-gradient fallback was not needed. SVG only: Chromium, Firefox and Edge use it; Safari support for SVG favicons is limited, so Safari may show a blank or default tab icon. Suggest adding a 32px PNG or ICO fallback before v1, not needed for the temporary URL.
+  - N6: `src/components/withBase.ts` moved to `src/lib/withBase.ts`; imports updated in `BaseLayout.astro`, `SiteHeader.astro`, `SiteNav.astro`. Use `withBase()` from `src/lib/` for every internal link and `public/` asset.
+  - N1 header: two changes in `src/components/SiteHeader.astro`. (1) At 374px and below (`max-width: 23.4rem`) the brand link shows `site.shortName` ("Luis Cruz") in place of the full name; both are in the markup and one is `display: none`, so assistive technology reads only the visible one. (2) The Menu button's side padding went from `--space-4` to `--space-3` (button 103px to 95px), so the full name still fits at 375px when a 15px desktop scrollbar is present. The full name with the CFA designation stays in the header from 375px up, and on the page and footer at every width.
+  - N9: `src/components/PaletteSwatches.astro` deleted with its use and style in `src/pages/index.astro`. The page still shows both fonts and violet, link blue, ink, secondary text, the alert pair and the gradient bar. The aqua and the blue fill are no longer shown anywhere until Part 4. "CFA blue" no longer appears in the built HTML.
+  - N10: `.visually-hidden` removed from `src/styles/global.css`; the HTML comment in the header is now a frontmatter comment. The built HTML has 0 comments.
+  - `npm run build` (defaults, final state of `dist/`):
+    ```
+    22:16:20 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    22:16:20 [build] 1 page(s) built in 659ms
+    22:16:20 [build] Complete!
+    ```
+  - `npx astro check`:
+    ```
+    Result (9 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+    (9 files, was 10: one component deleted.)
+  - Build with `SITE_URL=https://jluiscb100.github.io` and `BASE_PATH=/portfolio/` (PowerShell, exit 0, env vars cleared afterwards, default build left in `dist/`). Head tags:
+    ```
+    <link rel="canonical" href="https://jluiscb100.github.io/portfolio/">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg">
+    <link rel="stylesheet" href="/portfolio/_astro/index.Iq4ifUYv.css">
+    ```
+    Every root-relative `href` is under `/portfolio/` (`/portfolio/`, the five nav paths, `favicon.svg`, the CSS); 0 CSS `url()` outside `/portfolio/_astro/`; sitemap `<loc>` is `https://jluiscb100.github.io/portfolio/`. This inspection ran before the button padding change; the rebuild after it (CSS `index.CGjcB8yi.css`) was checked in the browser only.
+  - Browser check (Playwright, Chromium, `astro preview` of the `/portfolio/` build). Header measured at each width, with a 15px scrollbar present up to 375px:
+    | Width | Brand text | Brand and button on one row | Header height | Horizontal scroll |
+    |---|---|---|---|---|
+    | 320 | Luis Cruz | yes | 72px | no |
+    | 360 | Luis Cruz | yes | 72px | no |
+    | 374 | Luis Cruz | yes | 72px | no |
+    | 375 | full name | yes (19px between name and button) | 72px | no |
+    | 768 | full name | yes | 72px | no |
+    | 1440 | full name | button hidden, nav inline | 72px | no |
+    Before the padding change, 375px with the scrollbar wrapped (header 105px); that is why the second change was made. Full-page screenshots at 320 and 375 reviewed by eye.
+  - Requests: page, CSS, both latin woff2 and `/portfolio/favicon.svg` all 200 (`image/svg+xml`); 0 console errors (the `favicon.ico` 404 is gone).
+  - Keyboard at 320px: Tab reaches skip link, brand ("Luis Cruz"), Menu; Enter opens (`aria-expanded="true"`); five Tabs walk Projects, Articles, About, Work with me, Contact; Escape closes and focus returns to the button; Space opens again. Every focused element had the solid violet outline.
+  - Not checked: Firefox, Safari (including how it treats the SVG favicon), a real phone, a screen reader, the favicon in a real browser tab (checked as a 200 response and as a 16px and 32px raster, not by looking at a tab), the no-JavaScript fallback after these changes, and the live URL (nothing is deployed).
+  - Open: the nav links still 404 on the public URL (N2). `CLAUDE.md` Commands now names `withBase()` in `src/lib/` (devops), matching the code.
+- [2026-11-28] Part 2 site-builder share done (local only; not deployed, not reviewed): tokens, global styles, base layout and a placeholder home page.
+  - Files: `src/styles/tokens.css`, `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `src/components/SiteHeader.astro`, `SiteNav.astro`, `SiteFooter.astro`, `PaletteSwatches.astro`, `withBase.ts`, and `src/pages/index.astro` (replaced the devops template page).
+  - Base path: `withBase()` in `src/components/withBase.ts` is the one place that prefixes `import.meta.env.BASE_URL`; use it for every internal link and `public/` asset. It lives in `components/` because that is the folder I own; move it if a `src/lib/` is ever agreed.
+  - Fonts: imported from `@fontsource-variable/*` in the layout (no external font links). Family names are `Space Grotesk Variable` and `Inter Variable`.
+  - Decision, tabular figures: `font-variant-numeric: tabular-nums` is applied to `table`, `time` and a `.tabular` utility class, not to `body`. Measured cause: with Inter, the tabular feature also widens hyphens ("Ex-Nubank, ex-dLocal" at 22px measured 240.2px with it against 231.6px without), which looked broken in the subline. Numbers shown as data must sit in one of those three contexts.
+  - Gradient: one surface per page, the 4px bar at the top of the header.
+  - Mobile menu: below 56rem (896px) the nav collapses behind a "Menu" button (`aria-expanded`, `aria-controls`, Escape closes and returns focus). Without JavaScript the button stays hidden and the nav stays visible. 768px therefore shows the collapsed menu; the full name plus five links does not fit on one row there.
+  - Placeholder page: name, approved headline and subline from `site`, an alert-style note ("Site under construction. The pages in the menu are not published yet."), and four palette swatches. The note sentence and the swatch labels are the only text not taken from `site`; both go away in Part 4.
+  - `npm run build` (defaults):
+    ```
+    21:38:03   ├─ /index.html (+13ms)
+    21:38:04 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    21:38:04 [build] 1 page(s) built in 727ms
+    21:38:04 [build] Complete!
+    ```
+  - `npx astro check`:
+    ```
+    Result (10 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - Build with `SITE_URL=https://jluiscb100.github.io` and `BASE_PATH=/portfolio/` (PowerShell, env vars cleared afterwards): every root-relative `href` in `dist/index.html` is under `/portfolio/` (`/portfolio/`, `/portfolio/projects/`, `/portfolio/articles/`, `/portfolio/about/`, `/portfolio/work-with-me/`, `/portfolio/contact/`, `/portfolio/_astro/index.B72OR3Nx.css`); all 10 font `url()` in the CSS are under `/portfolio/_astro/`; canonical is `https://jluiscb100.github.io/portfolio/`. Default build gives `/`, `/projects/` and so on, no doubled slashes.
+  - Browser check (Playwright, Chromium, `astro preview` of the `/portfolio/` build) at 375, 768 and 1440px: no horizontal scroll at any width; full-page screenshots reviewed by eye. Requests: page, CSS, `space-grotesk-latin-wght-normal` and `inter-latin-wght-normal` woff2 all 200. Computed: h1 `"Space Grotesk Variable"`, body `"Inter Variable"`, both reported loaded by `document.fonts`; background `rgb(251, 250, 252)`, text `rgb(26, 26, 36)`, footer links `rgb(31, 111, 212)`. Keyboard at 375px: Tab reaches skip link, name, Menu button; Enter opens (`aria-expanded="true"`), next Tab lands on Projects with a 2px violet focus outline; Escape closes and focus returns to the button. At 1440px the button is hidden and the nav is inline.
+  - Not checked: Firefox and Safari, a real phone, a screen reader, the no-JavaScript fallback in a browser, and widths under 375px.
+  - Open: no favicon exists in `public/` (not my folder), so the layout has no favicon link and the browser logs one 404 for `/favicon.ico`; that was the only console error. The five nav targets 404 until their pages are built (expected in Part 2). Social preview meta tags are left for Part 8.
+
+## content-editor
+
+- [2026-11-28] Part 2 review fixes done (owner-approved; local only, not committed, not built or type-checked by me): profile photo optimized and `noindex` flag added.
+  - Photo, before: `public/images/profile/profile.jpg` 1,307,441 bytes, 2353x2353, sRGB, baseline JPEG, EXIF 1,010 bytes, XMP 641 bytes, no ICC, no IPTC, no EXIF orientation tag.
+  - Photo, after: 107,870 bytes, 800x800, sRGB, progressive JPEG quality 82 (mozjpeg), and sharp metadata reports no EXIF, no XMP, no IPTC and no ICC. Made with a one-off `node -e` command using the `sharp` already in `node_modules` (`.rotate()` before the resize); no dependency added, no script left in the repo. Viewed after writing: upright, no visible artifacts.
+  - Original kept untouched at `context/profile-original.jpg` (gitignored, confirmed with `git check-ignore`; SHA-256 matched the tracked file before it was overwritten).
+  - `src/site.config.ts`: added `noindex: true` to `site`, with a comment that it becomes `false` at the v1 release (PLAN definition of done). Nothing else changed. The layout (site-builder) renders the meta tag from it.
+  - Open: the 1.3 MB original with EXIF and XMP stays in git history (commit `9156ff7`) on the public repo, and the live URL serves it until the new file is pushed. Removing it from history needs a history rewrite and a force push; that is the owner's decision.
+- [2026-11-28] Part 2, done, not yet type-checked: created `src/site.config.ts` (export `site`): name, short name, approved headline and subline (PLAN section 2), email, LinkedIn and GitHub URLs, top nav in PLAN section 3 order with root-relative paths and no base prefix. No CTA texts or other copy included; those wait for owner approval. No npm command was run (install in progress), so `astro check` on this file is still pending.
+
+## devops
+
+- [2026-11-28] Part 2 review fixes N6 (Commands sentence) and N11 (workflow order) done locally: not committed, not pushed, the reordered workflow has not run yet.
+  - `.github/workflows/deploy.yml` (N11): `npm ci` and `npx astro check` now run before `actions/configure-pages`; the build stays after it because it reads `steps.pages.outputs.origin` and `base_path`. Step order in the `build` job: checkout, setup-node, `npm ci`, `npx astro check`, configure-pages, `npm run build`, upload-pages-artifact. Nothing else changed (two lines moved). A Pages problem now fails after install and type check have reported.
+  - Validation: parsed with the `yaml` package already in `node_modules` (no install); top-level keys `name`, `on`, `permissions`, `concurrency`, `jobs`; jobs `build`, `deploy`; the seven steps in the order above, with `id: pages` still on the configure-pages step and the build `env` unchanged. Not run in CI: that needs a push. No local build was run (site-builder is the only one building in this round).
+  - `CLAUDE.md`, Commands section (N6): one convention for the base path. The sentence now says every internal link and `public/` asset goes through `withBase()` from `src/lib/withBase.ts` with a root-relative path (`withBase('/projects/')`), and not to prefix `import.meta.env.BASE_URL` by hand. Table, env var sentence and PowerShell note unchanged. When I wrote it the helper was still at `src/components/withBase.ts`; the sentence is correct once site-builder finishes the move.
+  - `.gitattributes` added with `* text=auto eol=lf`. Cause of the warnings: `core.autocrlf=true` on this machine, with every file LF in the index and in the working tree. Checked with `git ls-files --eol` after adding it: 27 files `i/lf w/lf`, 1 file `i/-text w/-text` (`profile.jpg`, detected as binary), so there is nothing to renormalize and `git status` shows `.gitattributes` only as a new file. Not observed: a commit after the change, to confirm the warnings are gone.
+  - Still open from N11: actions pinned to major tags (accepted by the reviewer, unchanged); a push-triggered run with Pages enabled has not been observed.
+- [2026-11-28] Part 2 phase C done (repo public, Pages enabled, CI green, site live at the temporary URL; this entry is not committed): https://jluiscb100.github.io/portfolio/
+  - Check before publishing: `git ls-tree -r origin/main` lists the same 27 files as phase B; `git log --all --name-only` shows no other path was ever committed. No `context/`, no `.env*`, no build output. A pattern search of the pushed tree for keys, tokens, passwords and phone numbers found nothing. `public/images/profile/profile.jpg` carries EXIF: camera make and model and the capture date; no GPS block.
+  - Visibility (owner's decision, this repo only): `gh repo edit Jluiscb100/portfolio --visibility public --accept-visibility-change-consequences`, then `gh repo view --json visibility` gave `{"isPrivate":false,"visibility":"PUBLIC"}`.
+  - `gh api -X POST repos/Jluiscb100/portfolio/pages -f build_type=workflow`:
+    ```
+    {"url":"https://api.github.com/repos/Jluiscb100/portfolio/pages","status":null,"cname":null,"custom_404":false,"html_url":"https://jluiscb100.github.io/portfolio/","build_type":"workflow","source":{"branch":"main","path":"/"},"public":true,"protected_domain_state":null,"pending_domain_unverified_at":null,"https_enforced":true}
+    ```
+  - CI: `gh workflow run deploy.yml --ref main` started https://github.com/Jluiscb100/portfolio/actions/runs/46221638470 on `6bb078a`, conclusion `success`, first attempt. Job `build` (22s): checkout, setup-node, configure-pages, `npm ci`, `npx astro check`, `npm run build`, upload-pages-artifact all passed. Job `deploy` (14s): deploy-pages passed. From the log:
+    ```
+    added 276 packages, and audited 277 packages in 4s
+    found 0 vulnerabilities
+    Result (10 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+      SITE_URL: https://jluiscb100.github.io
+      BASE_PATH: /portfolio/
+    [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    [build] 1 page(s) built in 280ms
+    [build] Complete!
+    Reported success!
+    ```
+  - Live checks with `curl` (status, content type, bytes):
+    ```
+    200 text/html; charset=utf-8 4452B  https://jluiscb100.github.io/portfolio/
+    200 text/css; charset=utf-8 9862B  https://jluiscb100.github.io/portfolio/_astro/index.B72OR3Nx.css
+    200 font/woff2 25960B  https://jluiscb100.github.io/portfolio/_astro/inter-cyrillic-ext-wght-normal.BOeWTOD4.woff2
+    200 font/woff2 18748B  https://jluiscb100.github.io/portfolio/_astro/inter-cyrillic-wght-normal.DqGufNeO.woff2
+    200 font/woff2 11232B  https://jluiscb100.github.io/portfolio/_astro/inter-greek-ext-wght-normal.DlzME5K_.woff2
+    200 font/woff2 18996B  https://jluiscb100.github.io/portfolio/_astro/inter-greek-wght-normal.CkhJZR-_.woff2
+    200 font/woff2 85068B  https://jluiscb100.github.io/portfolio/_astro/inter-latin-ext-wght-normal.DO1Apj_S.woff2
+    200 font/woff2 48256B  https://jluiscb100.github.io/portfolio/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2
+    200 font/woff2 10252B  https://jluiscb100.github.io/portfolio/_astro/inter-vietnamese-wght-normal.CBcvBZtf.woff2
+    200 font/woff2 18940B  https://jluiscb100.github.io/portfolio/_astro/space-grotesk-latin-ext-wght-normal.D9tNdqV9.woff2
+    200 font/woff2 22288B  https://jluiscb100.github.io/portfolio/_astro/space-grotesk-latin-wght-normal.BhU9QXUp.woff2
+    200 font/woff2 6712B  https://jluiscb100.github.io/portfolio/_astro/space-grotesk-vietnamese-wght-normal.D0rl6rjA.woff2
+    200 application/xml 201B  https://jluiscb100.github.io/portfolio/sitemap-index.xml
+    200 application/xml 395B  https://jluiscb100.github.io/portfolio/sitemap-0.xml
+    200 text/plain; charset=utf-8 23B  https://jluiscb100.github.io/portfolio/robots.txt
+    200 image/jpeg 1307441B  https://jluiscb100.github.io/portfolio/images/profile/profile.jpg
+    ```
+  - HTML: `<title>José Luis Cruz Balderas, CFA</title>`, `<h1>I build the tools finance runs on.</h1>` (equal to `headline` in `src/site.config.ts`), canonical `https://jluiscb100.github.io/portfolio/`. One stylesheet is referenced. The CSS has 10 font `url()`, all under `/portfolio/_astro/`, all 200 (list above). Internal hrefs: `/portfolio/`, `/portfolio/projects/`, `/portfolio/articles/`, `/portfolio/about/`, `/portfolio/work-with-me/`, `/portfolio/contact/`; none outside the base path. Sitemap `<loc>` is `https://jluiscb100.github.io/portfolio/`. `http://` answers 301 to `https://`.
+  - Expected 404s: `/portfolio/favicon.ico` (no favicon in `public/` yet) and the five nav targets (pages come in later parts; checked `/portfolio/projects/`).
+  - Repo homepage field set to the live URL. Pages settings: `build_type` `workflow`, `https_enforced` true. The `github-pages` environment kept its default branch policy; nothing was changed there.
+  - Open: `robots.txt` is served at `/portfolio/robots.txt`. Crawlers only read `robots.txt` at the host root, and `https://jluiscb100.github.io/robots.txt` is 404, so the file has no effect on this temporary URL and the site is indexable by default. It takes effect once the site sits at the root of its own domain; the `Sitemap:` line is added then.
+  - Open: the profile photo is 1.3 MB and keeps its EXIF. It is not used on a page yet. Resizing it and stripping the metadata belongs with the page that first shows it; say if devops should own that step.
+  - Not checked: the page in a browser at the live URL (curl only; the reviewer covers rendering), and a push-triggered run with Pages enabled (this run was `workflow_dispatch`; the next push to `main` will show it).
+- [2026-11-28] Part 2 phase B blocked at Pages (repo created and pushed; site NOT deployed, no live URL): GitHub refuses Pages for a private repo on this account's plan. Repo left private; making it public or changing plan is the owner's decision.
+  - `.gitignore`: added `.playwright-mcp/`. `git check-ignore -v` confirms `context/`, `dist/`, `node_modules/`, `.astro/`, `.playwright-mcp/` and `.env` are ignored. Staged list reviewed before committing: 27 files, no secrets, no build output.
+  - Local, before the commit: `npm run build` gave `1 page(s) built in 742ms` / `Complete!`; `npx astro check` gave `Result (10 files): - 0 errors - 0 warnings - 0 hints` (this run includes `src/site.config.ts`).
+  - Branch renamed `master` to `main`. Initial commit `9156ff7145fda821f37ea2b006a625b14f1930de`, author from the existing git config. Top-level paths: `.claude`, `.github`, `.gitignore`, `CLAUDE.md`, `README.md`, `astro.config.mjs`, `docs`, `package-lock.json`, `package.json`, `public`, `src`, `tsconfig.json`.
+  - Repo: https://github.com/Jluiscb100/portfolio, visibility `PRIVATE`, default branch `main`.
+  - `gh api -X POST repos/Jluiscb100/portfolio/pages -f build_type=workflow`:
+    ```
+    {"message":"Your current plan does not support GitHub Pages for this repository.","documentation_url":"https://docs.github.com/rest/pages/pages#create-a-apiname-pages-site","status":"422"}
+    gh: Your current plan does not support GitHub Pages for this repository. (HTTP 422)
+    ```
+  - CI: the push triggered run https://github.com/Jluiscb100/portfolio/actions/runs/46221401471, conclusion `failure`. Cause, from the log: `actions/configure-pages@v6` stopped with `Get Pages site failed. ... Error: Not Found`, because no Pages site exists (the 422 above). Checkout and setup-node passed; `npm ci`, `astro check` and the build were skipped, so the build has not been proven in CI yet. Nothing to fix in the workflow.
+  - This entry is committed with `[skip ci]` so the push does not start another run that can only fail.
+  - Not done: Pages enablement, a green CI run, live URL checks (HTTP 200, name, CSS, fonts under the base path).
+  - To resume once the owner decides (public repo, a paid plan, or another temporary host): `gh api -X POST repos/Jluiscb100/portfolio/pages -f build_type=workflow`, then `gh workflow run deploy.yml`, `gh run watch`, and verify the live URL.
+- [2026-11-28] Part 2 phase A done (local setup; nothing committed, no repo, no push, CI not run yet): Astro project written by hand from the official minimal template, static output, TypeScript strict.
+  - Files: `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `.github/workflows/deploy.yml`, `public/robots.txt`, `README.md`, `src/pages/index.astro` (template placeholder, site-builder replaces it), Commands section of `CLAUDE.md`. `.gitignore` unchanged (already ignores `node_modules/`, `dist/`, `.astro/`, `.env*`, `context/`; confirmed with `git check-ignore`).
+  - Pinned (exact): astro 7.4.13, @astrojs/check 0.9.12, @astrojs/sitemap 3.7.6, typescript 6.0.3, @fontsource-variable/inter 5.3.0, @fontsource-variable/space-grotesk 5.3.0. TypeScript is 6.0.3 and not the latest 7.0.2 because `@astrojs/check` 0.9.12 declares the peer range `^5.0.0 || ^6.0.0`.
+  - Config: `site` from `SITE_URL` (default `http://localhost:4321`), `base` from `BASE_PATH` (default `/`). The workflow takes both from `actions/configure-pages` outputs, so no host is hardcoded. `BASE_PATH` always ends with a slash, so links are `${import.meta.env.BASE_URL}path/`.
+  - Workflow actions (latest majors, checked against the GitHub releases API today): checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5. Node 24. Steps: `npm ci`, `npx astro check`, `npm run build`, upload, deploy.
+  - `npm install`: `added 276 packages, and audited 277 packages in 46s` / `found 0 vulnerabilities`.
+  - `npm run build` (defaults):
+    ```
+    21:32:43 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+    21:32:43 [build] 1 page(s) built in 424ms
+    21:32:43 [build] Complete!
+    ```
+  - `npx astro check`:
+    ```
+    Result (4 files):
+    - 0 errors
+    - 0 warnings
+    - 0 hints
+    ```
+  - Build with `SITE_URL=https://jluiscb100.github.io` and `BASE_PATH=/portfolio/` (PowerShell), using a throwaway page that imported the Inter font and linked to `BASE_URL` (page deleted afterwards): sitemap `<loc>https://jluiscb100.github.io/portfolio/</loc>`, font asset `src:url(/portfolio/_astro/inter-cyrillic-ext-wght-normal.BOeWTOD4.woff2)`, link `<a href="/portfolio/">`.
+  - Did not work: the same test from Git Bash produced `/C:/Program%20Files/Git/portfolio/...` because Git Bash rewrites a leading `/` in env values into a Windows path. Not a config problem; set `BASE_PATH` from PowerShell (noted in `CLAUDE.md`).
+  - These runs predate `src/site.config.ts` (content-editor); it has not been type-checked by me.
+  - Open for phase B: create the repo, set Pages `build_type` to `workflow`, rename the local branch `master` to `main` (the workflow triggers on `main`), push, confirm CI and the live URL. `robots.txt` has no `Sitemap:` line because that needs an absolute URL; add it when the final host is decided.
+
+## reviewer
+
+- [2026-11-28] Part 2 fixes and orchestrator decisions, second review: PASS, no blocking findings, 7 non-blocking. Report: `docs/reviews/part-2-fixes-2026-11-28.md`. Reviewed the uncommitted working tree on top of `5364f78`; git history not reviewed.
+  - Run by the reviewer: `npm run build` exit 0, `npx astro check` exit 0 (9 files, 0 errors, 0 warnings, 0 hints), Pages build from PowerShell exit 0 (noindex, favicon, CSS and all links under `/portfolio/`). Env vars cleared, `dist/` left as a default build, `.playwright-mcp/` deleted.
+  - Owner items all done as asked: How to work section, noindex with its definition-of-done box, private paths and the commercial row moved to `context/plan-private.md` (ignored, confirmed), photo 800x800 and 107,870 bytes with no metadata segments at byte level, favicon readable at 16px and 32px, `src/lib/` in the contract.
+  - Orchestrator decisions judged: the two state matrix rows, the "No prices on the page" wording and the `.gitattributes` ownership are not scope changes; holding N2 for the owner is correct.
+  - Fixes N1, N3, N6, N9, N10, N11, N12 confirmed in Chromium at 320, 360, 374, 375, 768 and 1440px, by keyboard and with JavaScript disabled. The home link has one accessible name at each width.
+  - To route, ideally before the clean commit: F1 `.gitignore` line 8 still says "private vault" (devops); F2 market note and "December" dates in `docs/PLAN.md` section 6 (orchestrator, owner call). Others: F3 name spans without a separator (site-builder), F4 photo capture date in the devops phase C entry (devops), F5 agent table in `CLAUDE.md` (orchestrator), F6 reordered workflow not yet run in CI (devops), F7 SVG-only favicon (orchestrator).
+  - Edited my own first review to drop the commercial plan name (N4) and the capture date (N5).
+  - Not covered: Firefox, Safari, a physical phone, a real screen reader, the live URL (nothing deployed).
+- [2026-11-28] Part 2 review: PASS, no blocking findings, 13 non-blocking. Report: `docs/reviews/part-2-2026-11-28.md`. Reviewed commit `6bb078a`.
+  - Run by the reviewer: `npm run build` exit 0 (`1 page(s) built`), `npx astro check` exit 0 (10 files, 0 errors, 0 warnings, 0 hints), and the Pages build (`SITE_URL`, `BASE_PATH=/portfolio/`): every link, the CSS and all 10 font URLs under `/portfolio/`. `dist/` left as a default build.
+  - Success criterion met and checked on the live URL in a browser at 375, 768 and 1440px: Space Grotesk and Inter loaded, palette colors as computed, no horizontal scroll. The repo became public and Pages was enabled while this review was running; CI run 46221638470 is green.
+  - Also checked: action versions against the releases API (all current majors), exact dependency pins, palette in the built CSS (13 values, all from CLAUDE.md), contrast, keyboard use of the mobile menu, 320px, and the no-JavaScript fallback (works).
+  - To route before Part 4: N1 header wraps at 360px and below (site-builder); N2 five nav links 404 on the public URL with no 404 page (site-builder); N3 no favicon (unowned path, orchestrator); N4 the public repo exposes CLAUDE.md, docs/ and the agent files (orchestrator, confirm with the owner); N5 profile photo is 1.3 MB with EXIF and already public (content-editor).
+  - Decisions judged: `withBase.ts` is justified but sits outside the contract layout (N6); scoped tabular figures accepted, the rule needs a line in CLAUDE.md (N7).
+  - Not covered: Firefox, Safari, a physical phone, a screen reader, a push-triggered deploy with Pages enabled.

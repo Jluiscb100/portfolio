@@ -1,0 +1,132 @@
+---
+import { withBase } from '../lib/withBase';
+import { site } from '../site.config';
+import SiteNav from './SiteNav.astro';
+
+// The menu button is hidden until the script runs: without JavaScript the nav simply stays visible.
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href={withBase('/')}>
+      <span class="full-name">{site.name}</span>
+      <span class="short-name">{site.shortName}</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-controls="site-menu" hidden>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+      </svg>
+      Menu
+    </button>
+
+    <div class="menu" id="site-menu">
+      <SiteNav />
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open: boolean) => toggle.setAttribute('aria-expanded', String(open));
+
+  toggle.hidden = false;
+  setOpen(false);
+
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  /* The page's single gradient surface. */
+  .site-header::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: var(--gradient-brand);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    min-height: 4rem;
+    padding-block: var(--space-3);
+  }
+
+  .brand {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--color-brand);
+  }
+
+  .short-name,
+  .menu-toggle {
+    display: none;
+  }
+
+  /* Below 375px the full name and the Menu button do not fit on one row (they need 353px, plus a scrollbar). */
+  @media (max-width: 23.4rem) {
+    .full-name {
+      display: none;
+    }
+
+    .short-name {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 55.99rem) {
+    .brand {
+      font-size: var(--text-base);
+    }
+
+    .menu-toggle:not([hidden]) {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-pill);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+    }
+
+    .menu-toggle[aria-expanded='true'] {
+      color: var(--color-brand);
+      border-color: var(--color-brand);
+    }
+
+    .menu {
+      flex-basis: 100%;
+    }
+
+    .menu-toggle[aria-expanded='false'] + .menu {
+      display: none;
+    }
+  }
+</style>
