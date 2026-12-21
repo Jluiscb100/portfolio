@@ -1,6 +1,9 @@
 ---
 // A project cover, always shown at 16:9. An image of another ratio is cropped
-// around its center, never letterboxed.
+// around its center, never letterboxed. A raster cover is served in the width
+// the screen needs; anything else (SVG) as it is.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import { withBase } from '../lib/withBase';
 
 interface Props {
@@ -11,9 +14,29 @@ interface Props {
 }
 
 const { src, alt, eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/public/images/{projects,articles}/**/*.{avif,jpg,jpeg,png,webp}', {
+  eager: true,
+});
+const file = files[`/public${src}`]?.default;
 ---
 
-<img class="cover" src={withBase(src)} alt={alt} width="1600" height="900" loading={eager ? 'eager' : 'lazy'} />
+{
+  file ? (
+    <Image
+      class="cover"
+      src={file}
+      alt={alt}
+      quality={85}
+      loading={loading}
+      widths={[480, 800, 1120, 1400]}
+      sizes="(min-width: 64rem) 590px, 92vw"
+    />
+  ) : (
+    <img class="cover" src={withBase(src)} alt={alt} width="1600" height="900" loading={loading} />
+  )
+}
 
 <style>
   .cover {

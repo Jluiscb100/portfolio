@@ -2,7 +2,8 @@
 // One LinkedIn recommendation: the quote exactly as in the data, then who
 // wrote it. The photo is the file as provided, shown round by its own border
 // radius: no crop, no filter. Quotation marks come from CSS, not from the text.
-import type { Testimonial } from '../copy/about';
+import type { Testimonial } from '../copy';
+import { langOf, otherLang } from '../lib/lang';
 import { withBase } from '../lib/withBase';
 import Arrow from './Arrow.astro';
 
@@ -15,11 +16,12 @@ interface Props {
 }
 
 const { item, profileLabel, id } = Astro.props;
-const { quote, note, photo, name, role, relationship, date, profileUrl } = item;
+const { quote, lang, note, photo, name, role, roleLang, relationship, date, profileUrl } = item;
+const pageLang = langOf(Astro.url);
 ---
 
 <figure class="card">
-  <blockquote><p>{quote}</p></blockquote>
+  <blockquote lang={otherLang(lang, pageLang)}>{quote.map((paragraph) => <p>{paragraph}</p>)}</blockquote>
   <figcaption>
     {note && <p class="note">{note}</p>}
     <div class="person">
@@ -33,7 +35,7 @@ const { quote, note, photo, name, role, relationship, date, profileUrl } = item;
       />
       <p class="who">
         <span class="name" id={`${id}-name`}>{name}</span>
-        <span>{role}</span>
+        <span lang={otherLang(roleLang, pageLang)}>{role}</span>
       </p>
     </div>
     <p class="context">
@@ -61,14 +63,16 @@ const { quote, note, photo, name, role, relationship, date, profileUrl } = item;
   }
 
   blockquote {
+    display: grid;
+    gap: var(--space-3);
     margin: 0;
   }
 
-  blockquote p::before {
+  blockquote p:first-child::before {
     content: '\201C';
   }
 
-  blockquote p::after {
+  blockquote p:last-child::after {
     content: '\201D';
   }
 

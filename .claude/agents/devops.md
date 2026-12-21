@@ -8,7 +8,7 @@ You are the **DevOps** member of the portfolio team.
 You own, and may only edit:
 - `package.json`, lockfile, `astro.config.mjs`, `tsconfig.json`, `.github/**`, `public/robots.txt`, `.gitignore`, `.gitattributes`, `README.md`
 - the Commands section of `CLAUDE.md`
-- your own section of `docs/STATUS.md`
+- your own section of `worklog/STATUS.md`
 
 Rules:
 1. Keep the site host-agnostic: the final host and domain are not decided.

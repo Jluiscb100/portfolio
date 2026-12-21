@@ -1,13 +1,17 @@
 <!doctype html>
 <!--
-  Source of public/images/social/preview.png (1200x630), the image a shared
-  link shows. Not a page of the site: Astro only serves src/pages/.
+  Source of the images a shared link shows (1200x630): preview.png, and
+  preview-es.png for the Spanish pages. Not a page of the site: Astro only
+  serves src/pages/.
 
-  The three texts are copies of site.name, site.headline and site.subline in
-  src/site.config.ts. When one changes, change it here and render again, from
-  the project folder, with the installed Chrome (PowerShell):
+  The texts are copies of site.name (src/site.config.ts) and of the headline and
+  subline of each language (src/copy/<lang>/common.ts). When one changes, change
+  it here and render both again, from the project folder, with the installed
+  Chrome (PowerShell). The Spanish one is this file with #es at the end:
 
   & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 --screenshot="$PWD\public\images\social\preview.png" "$PWD\src\lib\social-preview.html"
+
+  & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 --screenshot="$PWD\public\images\social\preview-es.png" "$(([uri]"$PWD\src\lib\social-preview.html").AbsoluteUri)#es"
 
   Fonts: the self-hosted variable fonts of the site, read from node_modules.
 -->
@@ -81,6 +85,19 @@
         letter-spacing: -0.035em;
       }
 
+      /* One language at a time: English, or Spanish when the address ends in #es. */
+      main[lang='es']:not(:target),
+      main[lang='en']:has(~ :target) {
+        display: none;
+      }
+
+      /* The Spanish headline is longer. */
+      [lang='es'] h1 {
+        max-width: none;
+        font-size: 64px;
+        line-height: 1.06;
+      }
+
       .subline {
         color: #6b6878;
         font-size: 29px;
@@ -110,15 +127,21 @@
     </style>
   </head>
   <body>
-    <main>
+    <main lang="en">
       <h1>I build the tools finance runs on.</h1>
       <p class="subline">
-        CFA charterholder working on credit portfolio analytics, financial models and finance automation.
+        CFA charterholder with the AFM accreditation, working on financial models, financial process automation and credit portfolio analytics.
+      </p>
+    </main>
+    <main lang="es" id="es">
+      <h1>Construyo las herramientas con las que trabajan las finanzas.</h1>
+      <p class="subline">
+        CFA charterholder, con la acreditación AFM. Trabajo en modelos financieros, automatización de procesos financieros y analítica de carteras de crédito.
       </p>
     </main>
     <footer>
       <span class="mark"></span>
-      José Luis Cruz Balderas, CFA
+      José Luis Cruz Balderas, CFA, AFM
     </footer>
     <div class="bridge">
       <svg viewBox="4 6 24 20">

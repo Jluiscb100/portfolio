@@ -1,0 +1,138 @@
+---
+// The screenshots of a project, in order, each with its caption. Each one is a
+// link to the full image, because its text can be too small to read here; a
+// zoom icon in a strip under the image says so without covering any of it. The
+// page gets a resized copy with its real width and height (Astro makes it from
+// the file in public/), so nothing moves when it loads.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
+import type { Project } from '../lib/projects';
+import { withBase } from '../lib/withBase';
+import Icon from './Icon.astro';
+
+// A magnifying glass with a plus sign, 24x24, drawn for this site: ring, handle, plus.
+const zoomIcon =
+  'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM15.6 14.2 21 19.6 19.6 21l-5.4-5.4zM9 7h2v2h2v2h-2v2H9v-2H7V9h2z';
+
+interface Props {
+  items: NonNullable<Project['data']['screenshots']>;
+}
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/public/images/projects/**/*.{avif,jpg,jpeg,png,webp}', {
+  eager: true,
+});
+
+const shots = Astro.props.items.map(({ image, alt, caption }) => {
+  const file = files[`/public${image}`]?.default;
+  if (!file) throw new Error(`Screenshot not found: public${image}`);
+  return { path: image, alt, caption, file, shape: shapeOf(file) };
+});
+
+const { enlargeImage } = getCopy(langOf(Astro.url)).common;
+
+type Shape = 'phone' | 'column' | 'wide';
+
+/** A phone screen stays narrow, a full desktop screen takes the page, anything else the text column. */
+function shapeOf({ width, height }: ImageMetadata): Shape {
+  if (height > 2 * width) return 'phone';
+  return width > 1000 ? 'wide' : 'column';
+}
+
+const sizes: Record<Shape, { widths: number[]; sizes: string }> = {
+  phone: { widths: [240, 480], sizes: '240px' },
+  column: { widths: [480, 704, 960], sizes: '(min-width: 48rem) 704px, 92vw' },
+  wide: { widths: [480, 976, 1400], sizes: '(min-width: 64rem) 976px, 92vw' },
+};
+---
+
+<div class="screenshots">
+  {
+    shots.map(({ path, alt, caption, file, shape }) => (
+      <figure class={shape}>
+        <a href={withBase(path)}>
+          <Image src={file} alt={alt} quality={85} loading="lazy" {...sizes[shape]} />
+          <span class="zoom">
+            <Icon path={zoomIcon} size={20} />
+            <span class="visually-hidden">{enlargeImage}</span>
+          </span>
+        </a>
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .screenshots {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  figure {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 44rem;
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    cursor: zoom-in;
+  }
+
+  a:hover {
+    border-color: var(--color-brand);
+  }
+
+  a :global(img) {
+    width: 100%;
+  }
+
+  .zoom {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-line);
+    color: var(--color-brand);
+  }
+
+  figcaption {
+    color: var(--color-text-secondary);
+    font-weight: var(--weight-medium);
+  }
+
+  .phone a {
+    max-width: 15rem;
+  }
+
+  @media (min-width: 40rem) {
+    /* The caption sits beside a narrow image. */
+    .phone {
+      grid-template-columns: 15rem 1fr;
+      column-gap: var(--space-5);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    /* The columns of the text above (prose.css): headings left, text right. */
+    .screenshots {
+      grid-template-columns: 14rem minmax(0, 44rem);
+      column-gap: var(--space-7);
+    }
+
+    figure {
+      grid-column: 2;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+      max-width: none;
+    }
+  }
+</style>

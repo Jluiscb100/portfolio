@@ -2,8 +2,9 @@
 // Top of a project page: status, domain, title, the question as the lead line,
 // summary, tools, action buttons, and the cover when it is a real screenshot.
 // A placeholder entry shows no question (docs/CONTRACTS.md).
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
 import { coverOf, type Project } from '../lib/projects';
-import { labels } from '../site.config';
 import Cover from './Cover.astro';
 import ProjectActions from './ProjectActions.astro';
 import StatusBadge from './StatusBadge.astro';
@@ -16,6 +17,7 @@ interface Props {
 const { project } = Astro.props;
 const { title, question, summary, status, domain, tools, placeholder } = project.data;
 const cover = coverOf(project);
+const { labels } = getCopy(langOf(Astro.url)).common;
 ---
 
 <header class:list={['project-header', { 'with-cover': cover }]}>

@@ -1,16 +1,18 @@
 ---
 // Where the data of a project comes from, and its confidentiality statement.
-import { projectPages } from '../site.config';
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
 
 interface Props {
   note: string;
 }
 
 const { note } = Astro.props;
+const { page } = getCopy(langOf(Astro.url)).projects;
 ---
 
 <section class="data-note" aria-labelledby="data-note">
-  <h2 id="data-note">{projectPages.page.dataNote}</h2>
+  <h2 id="data-note">{page.dataNote}</h2>
   <p>{note}</p>
 </section>
 

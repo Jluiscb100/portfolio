@@ -1,20 +1,24 @@
 ---
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
 import { withBase } from '../lib/withBase';
-import { home, site } from '../site.config';
+import { site } from '../site.config';
+
+const { common, home } = getCopy(langOf(Astro.url));
 ---
 
 <section class="container hero">
   <div class="text">
     <p class="eyebrow">{home.eyebrow}</p>
-    <h1>{site.headline}</h1>
-    <p class="subline">{site.subline}</p>
+    <h1>{common.headline}</h1>
+    <p class="subline">{common.subline}</p>
   </div>
   <img
     class="photo"
     src={withBase(site.photo.path)}
     width={site.photo.width}
     height={site.photo.height}
-    alt={site.photo.alt}
+    alt={common.photoAlt}
     fetchpriority="high"
   />
 </section>

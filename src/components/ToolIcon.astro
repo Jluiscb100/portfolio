@@ -2,7 +2,7 @@
 // One tool as a chip: its icon (when one exists) and its name.
 // The visible name is the accessible name; the icon is decorative.
 import { toolIcons } from '../lib/toolIcons';
-import { labels, type Tool } from '../site.config';
+import { toolNames, type Tool } from '../site.config';
 import Chip from './Chip.astro';
 import Icon from './Icon.astro';
 
@@ -16,5 +16,5 @@ const path = toolIcons[tool];
 
 <Chip>
   {path && <Icon path={path} />}
-  {labels.tools[tool]}
+  {toolNames[tool]}
 </Chip>

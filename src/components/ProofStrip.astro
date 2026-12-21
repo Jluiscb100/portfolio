@@ -1,14 +1,18 @@
 ---
-import { home } from '../site.config';
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
+import { proofTools } from '../site.config';
 import ToolList from './ToolList.astro';
+
+const { proof } = getCopy(langOf(Astro.url)).home;
 ---
 
 <div class="container">
   <div class="proof">
     <ul class="items">
-      {home.proof.items.map((item) => <li>{item}</li>)}
+      {proof.items.map((item) => <li>{item}</li>)}
     </ul>
-    <ToolList tools={home.proof.tools} />
+    <ToolList tools={proofTools} />
   </div>
 </div>
 

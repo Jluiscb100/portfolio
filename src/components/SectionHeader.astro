@@ -1,5 +1,6 @@
 ---
 // Heading of a page section, with an optional description and an optional link to the full list.
+import { langOf } from '../lib/lang';
 import { resolveHref } from '../lib/links';
 import type { Link } from '../site.config';
 
@@ -17,7 +18,7 @@ const { heading, description, cta } = Astro.props;
     <h2>{heading}</h2>
     {description && <p>{description}</p>}
   </div>
-  {cta && <a class="arrow-link" href={resolveHref(cta.href)}>{cta.label}</a>}
+  {cta && <a class="arrow-link" href={resolveHref(cta.href, langOf(Astro.url))}>{cta.label}</a>}
 </div>
 
 <style>

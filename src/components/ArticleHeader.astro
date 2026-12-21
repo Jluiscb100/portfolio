@@ -1,26 +1,24 @@
 ---
 // Top of an article: category above the title, then date, author and reading time.
+import { getCopy } from '../copy';
 import { dateParts, type Article } from '../lib/articles';
+import { langOf } from '../lib/lang';
 import { readingMinutes } from '../lib/readingTime';
-import { articlePages } from '../site.config';
-import SampleBadge from './SampleBadge.astro';
 
 interface Props {
   article: Article;
 }
 
 const { article } = Astro.props;
-const { title, category, placeholder } = article.data;
-const date = dateParts(article.data.date);
-const { author, readingTime } = articlePages.page;
+const { title, category } = article.data;
+const lang = langOf(Astro.url);
+const date = dateParts(article.data.date, lang);
+const { author, readingTime } = getCopy(lang).articles.page;
 const minutes = readingMinutes(article.body ?? '');
 ---
 
 <header class="article-header">
-  <p class="category">
-    {category}
-    {placeholder && <SampleBadge />}
-  </p>
+  <p class="category">{category}</p>
   <h1>{title}</h1>
   <ul class="meta">
     <li><time datetime={date.iso}>{date.label}</time></li>
@@ -36,10 +34,6 @@ const minutes = readingMinutes(article.body ?? '');
   }
 
   .category {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-1) var(--space-3);
     color: var(--color-brand);
     font-weight: var(--weight-bold);
   }

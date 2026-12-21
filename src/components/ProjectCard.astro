@@ -1,9 +1,10 @@
 ---
 // A project as a card: cover (a real screenshot only), status, domain, title,
 // summary and tools. The whole card is one link to the project page.
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
+import { resolveHref } from '../lib/links';
 import { coverOf, projectPath, type Project } from '../lib/projects';
-import { withBase } from '../lib/withBase';
-import { labels } from '../site.config';
 import Cover from './Cover.astro';
 import StatusBadge from './StatusBadge.astro';
 import ToolList from './ToolList.astro';
@@ -17,6 +18,8 @@ interface Props {
 const { project, heading: Heading = 'h3' } = Astro.props;
 const { title, summary, status, domain, tools } = project.data;
 const cover = coverOf(project);
+const lang = langOf(Astro.url);
+const { labels } = getCopy(lang).common;
 ---
 
 <article class="card">
@@ -32,7 +35,7 @@ const cover = coverOf(project);
       <StatusBadge status={status} />
       <span class="domain">{labels.domains[domain]}</span>
     </p>
-    <Heading class="title"><a href={withBase(projectPath(project))}>{title}</a></Heading>
+    <Heading class="title"><a href={resolveHref(projectPath(project), lang)}>{title}</a></Heading>
     <p class="summary">{summary}</p>
     <ToolList tools={tools} />
   </div>
@@ -41,6 +44,7 @@ const cover = coverOf(project);
 <style>
   .card {
     position: relative;
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -72,6 +76,14 @@ const cover = coverOf(project);
     align-items: start;
     gap: var(--space-3);
     padding: var(--space-5);
+  }
+
+  /* The narrowest card of a three-column row: a little less padding keeps the
+     longest badge and domain on one line. */
+  @container (max-width: 19.5rem) {
+    .body {
+      padding-inline: var(--space-4);
+    }
   }
 
   .meta {

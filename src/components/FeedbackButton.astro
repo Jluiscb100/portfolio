@@ -1,0 +1,16 @@
+---
+// Opens an email to the maintainer with the name of the project as the subject.
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
+import { site } from '../site.config';
+
+interface Props {
+  /** The title of the project. */
+  subject: string;
+}
+
+const { subject } = Astro.props;
+const { page } = getCopy(langOf(Astro.url)).projects;
+---
+
+<p><a class="button outline" href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}>{page.feedbackEmail}</a></p>

@@ -1,6 +1,7 @@
 ---
 // The tags of an article, as chips under a small heading.
-import { articlePages } from '../site.config';
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
 import Chip from './Chip.astro';
 
 interface Props {
@@ -8,10 +9,11 @@ interface Props {
 }
 
 const { tags } = Astro.props;
+const { page } = getCopy(langOf(Astro.url)).articles;
 ---
 
 <section class="tags" aria-labelledby="tags">
-  <h2 id="tags">{articlePages.page.tags}</h2>
+  <h2 id="tags">{page.tags}</h2>
   <ul>
     {
       tags.map((tag) => (

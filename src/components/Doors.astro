@@ -1,10 +1,13 @@
 ---
-import { home } from '../site.config';
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
 import Door from './Door.astro';
+
+const { doors } = getCopy(langOf(Astro.url)).home;
 ---
 
 <div class="container doors">
-  {home.doors.map((door) => <Door door={door} />)}
+  {doors.map((door) => <Door door={door} />)}
 </div>
 
 <style>

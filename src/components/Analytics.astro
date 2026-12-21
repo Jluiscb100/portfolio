@@ -1,0 +1,23 @@
+---
+// The Umami Cloud tracker (docs.umami.is/docs/tracker-configuration), printed
+// only when the website id is set. It counts only the host of SITE_URL, so a
+// build without SITE_URL (localhost) prints nothing either. The tracker sends
+// the click events of the links (src/lib/analytics.ts) on its own.
+import { analyticsOn } from '../lib/analytics';
+import { analytics } from '../site.config';
+
+const host = Astro.site!.hostname;
+---
+
+{
+  analyticsOn(Astro.site!) && (
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id={analytics.umamiWebsiteId}
+      data-domains={host}
+      data-do-not-track="true"
+    />
+  )
+}

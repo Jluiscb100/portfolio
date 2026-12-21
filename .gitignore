@@ -5,5 +5,7 @@ dist/
 .env.*
 # Browser tooling output
 .playwright-mcp/
-# Owner context (private notes): local only, never published
+# Maintainer context (private notes): local only, never published
 context/
+# Working log and reviews: local only since 21 Dec 2026
+worklog/

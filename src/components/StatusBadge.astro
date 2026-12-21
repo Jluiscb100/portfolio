@@ -1,12 +1,14 @@
 ---
-// Status badge per docs/CONTRACTS.md: Live aqua fill, In construction violet outline, Planned gray outline.
-import { labels } from '../site.config';
+// Status badge per docs/CONTRACTS.md: Live aqua fill, In construction violet outline, planned gray outline.
+import { getCopy, type Status } from '../copy';
+import { langOf } from '../lib/lang';
 
 interface Props {
-  status: keyof typeof labels.status;
+  status: Status;
 }
 
 const { status } = Astro.props;
+const { labels } = getCopy(langOf(Astro.url)).common;
 ---
 
 <span class={`badge ${status}`}>{labels.status[status]}</span>

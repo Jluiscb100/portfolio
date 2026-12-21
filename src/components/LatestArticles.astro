@@ -1,17 +1,20 @@
 ---
 // The three newest articles. Renders nothing while there is none.
-import { getLatestArticles } from '../lib/articles';
-import { home } from '../site.config';
+import { getCopy } from '../copy';
+import { getArticles } from '../lib/articles';
+import { langOf } from '../lib/lang';
 import ArticleGrid from './ArticleGrid.astro';
 import SectionHeader from './SectionHeader.astro';
 
-const latest = await getLatestArticles(3);
+const lang = langOf(Astro.url);
+const { articles } = getCopy(lang).home;
+const latest = (await getArticles(lang)).slice(0, 3);
 ---
 
 {
   latest.length > 0 && (
     <section class="container section">
-      <SectionHeader heading={home.articles.heading} cta={home.articles.cta} />
+      <SectionHeader heading={articles.heading} cta={articles.cta} />
       <ArticleGrid articles={latest} />
     </section>
   )

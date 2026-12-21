@@ -1,10 +1,12 @@
 ---
-// Action buttons of a project: one per link field that exists and is not the
-// placeholder link, each with the logo of where it leads. Renders nothing when
-// the project has no links.
-import { actionIcon, type LinkField } from '../lib/actionIcons';
+// Action buttons of a project: one per link that exists, each with the logo of
+// where it leads, and the note about the app under its button. Renders nothing
+// when the project has no links.
+import { getCopy, type LinkField } from '../copy';
+import { track } from '../lib/analytics';
+import { actionIcon } from '../lib/actionIcons';
+import { langOf } from '../lib/lang';
 import type { Project } from '../lib/projects';
-import { labels, PLACEHOLDER_LINK } from '../site.config';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -12,27 +14,29 @@ interface Props {
 }
 
 const { project } = Astro.props;
-
-const fields = Object.keys(labels.projectLinks) as LinkField[];
-const actions = fields
-  .map((field) => ({ field, label: labels.projectLinks[field], href: project.data[field] }))
-  .filter((action) => action.href && action.href !== PLACEHOLDER_LINK);
+const { title, appNote } = project.data;
+const { projectLinks } = getCopy(langOf(Astro.url)).common.labels;
+// The links that count as an event; the others are not tracked.
+const events = { appUrl: 'open-app', repo: 'open-repo' } as const;
+const fields = (Object.keys(projectLinks) as LinkField[]).filter((field) => project.links[field]);
 ---
 
 {
-  actions.length > 0 && (
+  fields.length > 0 && (
     <ul class="actions">
-      {actions.map((action) => (
+      {fields.map((field) => (
         <li>
           <a
             class="button outline"
-            href={action.href}
+            href={project.links[field]}
             rel="noopener"
-            aria-label={`${action.label}: ${project.data.title}`}
+            aria-label={`${projectLinks[field]}: ${title}`}
+            {...((field === 'appUrl' || field === 'repo') && track(events[field], { project: project.id }))}
           >
-            <Icon path={actionIcon(action.field, project)} size={18} />
-            {action.label}
+            <Icon path={actionIcon(field, project)} size={18} />
+            {projectLinks[field]}
           </a>
+          {field === 'appUrl' && appNote && <p>{appNote}</p>}
         </li>
       ))}
     </ul>
@@ -46,6 +50,13 @@ const actions = fields
     gap: var(--space-2);
     padding: 0;
     list-style: none;
+  }
+
+  p {
+    margin-top: var(--space-1);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    text-align: center;
   }
 
   /* Brand marks are not recolored: ink at rest, white on the violet hover fill. */

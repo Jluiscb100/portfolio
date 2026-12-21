@@ -1,9 +1,10 @@
 ---
 // The featured project as a wide card: the facts, and the cover beside them
 // when it is a real screenshot.
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
+import { resolveHref } from '../lib/links';
 import { coverOf, projectPath, type Project } from '../lib/projects';
-import { withBase } from '../lib/withBase';
-import { home } from '../site.config';
 import Cover from './Cover.astro';
 import ProjectActions from './ProjectActions.astro';
 import StatusBadge from './StatusBadge.astro';
@@ -16,6 +17,8 @@ interface Props {
 const { project } = Astro.props;
 const { title, summary, status, tools } = project.data;
 const cover = coverOf(project);
+const lang = langOf(Astro.url);
+const { featured } = getCopy(lang).home;
 ---
 
 <article class:list={['featured', { 'with-cover': cover }]}>
@@ -35,8 +38,8 @@ const cover = coverOf(project);
     <div class="more">
       <ToolList tools={tools} />
       <div class="links">
-        <a class="button" href={withBase(projectPath(project))}>
-          {home.featured.cta}<span class="visually-hidden">: {title}</span>
+        <a class="button" href={resolveHref(projectPath(project), lang)}>
+          {featured.cta}<span class="visually-hidden">: {title}</span>
         </a>
         <ProjectActions project={project} />
       </div>
@@ -85,6 +88,7 @@ const cover = coverOf(project);
   .links {
     display: flex;
     flex-wrap: wrap;
+    align-items: start;
     gap: var(--space-2);
   }
 

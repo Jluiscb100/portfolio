@@ -2,11 +2,15 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { getCopy, socialImageAlt } from '../copy';
 import { canonicalUrl } from '../lib/canonical';
+import { langOf, pagePath } from '../lib/lang';
+import { resolveHref } from '../lib/links';
 import { withBase } from '../lib/withBase';
-import { site, socialImageAlt } from '../site.config';
+import { defaultLang, languages, site, type Lang } from '../site.config';
 
 interface Props {
   /** Page title. Omit on the home page. */
@@ -18,23 +22,38 @@ interface Props {
   articleDate?: Date;
   /** The page's own image for the card of a shared link (an article's cover): a path under public/. */
   image?: { path: string; alt: string };
+  /**
+   * Only for a page that does not exist in both languages: where the language
+   * switch leads instead, as a path with no language and no base.
+   */
+  switchPath?: string;
 }
 
-const { title, description = site.subline, noindex = false, articleDate, image } = Astro.props;
+const lang = langOf(Astro.url);
+const { common } = getCopy(lang);
+const { title, description = common.subline, noindex = false, articleDate, image, switchPath } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
+
+// The same page in every language, for search engines. English is the default.
+const path = pagePath(Astro.url);
+const urlIn = (language: Lang) => canonicalUrl(resolveHref(path, language), Astro.site);
+const locales = { en: 'en_US', es: 'es_MX' };
 
 // The card a link to this page shows when it is shared. The image is the
 // page's own when it has one, otherwise the site's (its source is
 // src/lib/social-preview.html). Type and size are declared only for the
 // site's image, whose file is known here.
 const socialTitle = articleDate ? title : fullTitle;
-const socialImage = image ?? { path: '/images/social/preview.png', alt: socialImageAlt };
+const socialImage = image ?? {
+  path: lang === 'es' ? '/images/social/preview-es.png' : '/images/social/preview.png',
+  alt: socialImageAlt(lang),
+};
 const socialImageUrl = new URL(withBase(socialImage.path), Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,8 +64,12 @@ const socialImageUrl = new URL(withBase(socialImage.path), Astro.site).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
+    {!switchPath && languages.map((language) => <link rel="alternate" hreflang={language} href={urlIn(language)} />)}
+    {!switchPath && <link rel="alternate" hreflang="x-default" href={urlIn(defaultLang)} />}
     {(noindex || site.noindex) && <meta name="robots" content="noindex" />}
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={locales[lang]} />
+    {!switchPath && languages.filter((language) => language !== lang).map((language) => <meta property="og:locale:alternate" content={locales[language]} />)}
     <meta property="og:type" content={articleDate ? 'article' : 'website'} />
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
@@ -64,10 +87,11 @@ const socialImageUrl = new URL(withBase(socialImage.path), Astro.site).href;
     <meta name="twitter:image:alt" content={socialImage.alt} />
     <link rel="icon" type="image/png" sizes="96x96" href={withBase('/favicon.png')} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <Analytics />
   </head>
   <body>
-    <a class="skip-link" href="#main">{site.skipLink}</a>
-    <SiteHeader />
+    <a class="skip-link" href="#main">{common.skipLink}</a>
+    <SiteHeader switchPath={switchPath ?? path} />
     <main id="main">
       <slot />
     </main>

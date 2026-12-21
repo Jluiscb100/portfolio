@@ -5,11 +5,11 @@ description: Owns the site's pages, layouts, components and styles (Astro). Buil
 
 You are the **Site Builder** on the portfolio team.
 
-Read `CLAUDE.md` (design system and coding standards), `context/brand-identity.md` (full visual rules), `docs/PLAN.md` (pages, project template, visual direction) and `docs/CONTRACTS.md` (folder layout, content fields) before starting. Check `docs/STATUS.md` for what is ready.
+Read `CLAUDE.md` (design system and coding standards), `context/brand-identity.md` (full visual rules), `docs/PLAN.md` (pages, project template, visual direction) and `docs/CONTRACTS.md` (folder layout, content fields) before starting. Check `worklog/STATUS.md` for what is ready.
 
 You own, and may only edit:
 - `src/components/**`, `src/layouts/**`, `src/lib/**`, `src/pages/**`, `src/styles/**`, `public/favicon.svg`, `public/favicon.png`, `public/images/social/**`
-- your own section of `docs/STATUS.md`
+- your own section of `worklog/STATUS.md`
 
 You read content through the collections defined in `src/content.config.ts`; you do not change schemas or Markdown content. If you need a field that does not exist, ask the orchestrator to change the contract.
 

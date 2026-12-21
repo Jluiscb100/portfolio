@@ -2,6 +2,8 @@
 // A white pill link inside a DoorPanel, in the color of its door. A link to a
 // stand-in target (the placeholder CV) works like any other and carries
 // data-placeholder in the markup, so it can be found before the release.
+import { trackHref } from '../lib/analytics';
+import { langOf } from '../lib/lang';
 import { isExternal, resolveHref } from '../lib/links';
 import type { Link } from '../site.config';
 import Arrow from './Arrow.astro';
@@ -13,7 +15,7 @@ interface Props {
 const { link } = Astro.props;
 ---
 
-<a class="door-link" data-placeholder={link.placeholder} href={resolveHref(link.href)}>
+<a class="door-link" data-placeholder={link.placeholder} href={resolveHref(link.href, langOf(Astro.url))} {...trackHref(link.href)}>
   {link.label}
   <Arrow external={isExternal(link.href)} />
 </a>

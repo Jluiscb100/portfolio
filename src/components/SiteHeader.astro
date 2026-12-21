@@ -1,14 +1,26 @@
 ---
-import { withBase } from '../lib/withBase';
-import { site } from '../site.config';
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
+import { resolveHref } from '../lib/links';
 import { splitName } from '../lib/splitName';
+import { site } from '../site.config';
+import LanguageSwitch from './LanguageSwitch.astro';
 import SiteNav from './SiteNav.astro';
 
-// The name is printed once. The parts the short name drops are hidden on small screens,
+interface Props {
+  /** Where the language switch leads, as a path with no language and no base. */
+  switchPath: string;
+}
+
+const { switchPath } = Astro.props;
+const lang = langOf(Astro.url);
+const { common } = getCopy(lang);
+
+// The name is printed once. The parts the short name drops are hidden where space is tight,
 // so the link text without CSS is the full name and the accessible name is what is visible.
 const nameParts = splitName(site.name, site.shortName);
 
-// Under 896px the menu is collapsed behind the Menu button only when scripts are on:
+// Under 1024px the menu is collapsed behind the Menu button only when scripts are on:
 // BaseLayout sets the class "js" on <html> from the head, before the body exists, and
 // the CSS below keys on it. So the first paint is already the collapsed state, and the
 // script here only toggles. Without JavaScript there is no class: no button, nav visible.
@@ -16,17 +28,18 @@ const nameParts = splitName(site.name, site.shortName);
 
 <header class="site-header">
   <div class="container inner">
-    <a class="brand" href={withBase('/')}>{nameParts.map((part) => (part.inShortName ? part.text : <span class="full-only">{part.text}</span>))}</a>
+    <a class="brand" href={resolveHref('/', lang)}>{nameParts.map((part) => (part.inShortName ? part.text : <span class="full-only">{part.text}</span>))}</a>
 
     <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
         <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
       </svg>
-      {site.menuLabel}
+      {common.menuLabel}
     </button>
 
     <div class="menu" id="site-menu">
       <SiteNav />
+      <LanguageSwitch path={switchPath} />
     </div>
   </div>
 </header>
@@ -75,7 +88,7 @@ const nameParts = splitName(site.name, site.shortName);
   .brand {
     color: var(--color-ink);
     font-family: var(--font-heading);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     font-weight: var(--weight-bold);
     letter-spacing: -0.01em;
     text-decoration: none;
@@ -89,18 +102,21 @@ const nameParts = splitName(site.name, site.shortName);
     display: none;
   }
 
-  /* Below 375px the full name and the Menu button do not fit on one row (they need 353px, plus a scrollbar). */
-  @media (max-width: 23.4rem) {
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  /* The short name where the full one does not fit: beside the Menu button on a
+     phone, and beside the open navigation until the page is at its full width. */
+  @media (max-width: 29.99rem), (min-width: 64rem) and (max-width: 73.99rem) {
     .full-only {
       display: none;
     }
   }
 
-  @media (max-width: 55.99rem) {
-    .brand {
-      font-size: var(--text-base);
-    }
-
+  @media (max-width: 63.99rem) {
     :global(.js) .menu-toggle {
       display: inline-flex;
       align-items: center;
@@ -119,6 +135,7 @@ const nameParts = splitName(site.name, site.shortName);
     }
 
     .menu {
+      display: block;
       flex-basis: 100%;
     }
 

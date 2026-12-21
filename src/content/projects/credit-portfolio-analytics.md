@@ -1,24 +1,10 @@
 ---
-title: "Credit portfolio analytics"
-summary: "Vintage curves, delinquency and roll rates on a synthetic loan book, to see how a lending portfolio really performs as it grows."
-question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
+title: "Credit Portfolio Analytics"
+summary: "Credit and debt analytics: how a loan book performs by cohort, and what a loan or a bond really costs."
 domain: credit
-status: in-construction
+status: planned
 audience: both
 tools: []
-order: 3
 date: 2026-11-28
 placeholder: true
 ---
-
-## How it works
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-
-## What it shows
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-## Limits and next steps
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.

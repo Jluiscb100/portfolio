@@ -4,17 +4,18 @@
 
 Read this first. Everything below it is detail.
 
-**Status: Parts 2 and 3 are done; Part 4 (Home) is approved by the owner; Parts 5 to 8 are done (reviewer PASS; Part 6 copy approved by the owner). The work is paused since 29 Nov 2026, waiting for the owner's hand checks (Firefox, Safari, a real phone, a screen reader). To resume, read the "Resume here" section at the top of `docs/STATUS.md`: state, next steps and known items. Open before the production release: those hand checks and the definition of done in `docs/PLAN.md` (placeholders, sample article, `noindex`).** The site is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. Target for the first public version (v1): **30 Nov 2026**, to review with a mentor.
+**Status (21 Dec 2026): Parts 1 to 8 are done and deployed as a preview. The maintainer's brief of 21 Dec (`context/owner-brief-2026-12-21.md`, local only) changed the scope; he approved the updated plan the same day. Parts 9 to 11 are done (reviewer PASS) and deployed to the preview; Part 12 waits for the domain, the contact email, the Umami site id and the CV; Part 14 is the release. To resume, read "Resume here" at the top of `worklog/STATUS.md`.** The preview is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. **Quiet release: 2 Jan 2027. Public announcement: 15 Jan 2027.**
 
 ## Identity on the site
 
-- Name: **José Luis Cruz Balderas, CFA** (add new credentials only when the owner says so). Short form where space is tight: **Luis Cruz, CFA**. Every version of the name on the site keeps "CFA".
+- Name: **José Luis Cruz Balderas, CFA, AFM** (add new credentials only when the maintainer says so). Short form where space is tight: **Luis Cruz, CFA, AFM**. Every version of the name on the site keeps both.
+- "CFA" never goes in a domain, an email address or a handle. Nothing on the site suggests that the CFA Institute or the Financial Modeling Institute endorses a tool.
 - Photo: `public/images/profile/profile.jpg`.
-- Email: joseluis.cruz201102@gmail.com · GitHub: https://github.com/Jluiscb100 · LinkedIn: https://www.linkedin.com/in/joseluiscruzbalderas/.
+- Email: joseluis.cruz201102@gmail.com · GitHub: https://github.com/Jluiscb100 · LinkedIn: https://www.linkedin.com/in/joseluiscruzbalderas/. The email and the GitHub user will change; the site keeps each in one config value.
 
 ## What this is
 
-The **professional site** of Luis Cruz: his professional presence for employers and clients, professional in substance and warm in tone. a CFA charterholder in Mexico City (ex-Nubank credit portfolio analytics, ex-dLocal payments optimization). The site is a **showcase that shows and links**: each product (a Markowitz portfolio optimizer, a three-statement model, a credit analytics tool, etc.) lives in its own repo and app, and the site gives it a project page.
+The **professional site** of Luis Cruz: his professional presence for employers and clients, professional in substance and warm in tone. A CFA charterholder with the AFM accreditation in Mexico City (ex-Nubank credit portfolio analytics, ex-dLocal payments optimization). The site is a **showcase that shows and links**: each product (a portfolio optimizer, a financial model builder, a credit analytics tool, etc.) lives in its own repo and app, and the site gives it a project page. The site is in English (default) and Spanish. Finance games have their own section, apart from the projects.
 
 Two readers, two doors on the home page:
 - **Hiring:** recruiters and hiring managers for remote roles or contracts (LATAM, Canada, US, Europe).
@@ -26,13 +27,13 @@ Two readers, two doors on the home page:
 |---|---|---|
 | `docs/PLAN.md` | Product spec (what) and delivery plan by parts (how), with the state matrix | Always, before any work |
 | `docs/CONTRACTS.md` | The binding content contract: collections, frontmatter fields, validation rules | Before adding or changing content or schemas |
-| `docs/STATUS.md` | "Resume here" snapshot at the top, then the build log, one section per agent, newest first | To resume work |
-| `context/` | **Local only, never published.** The owner's brand identity, positioning, English voice, style, red lines and final LinkedIn profile, copied from his private notes, plus the non-public parts of the plan (`context/plan-private.md`). See `context/README.md` | Before any design or copy work |
-| `docs/reviews/` | One file per review: `part-N-*.md` and `final-*.md` for full reviews, `change-*.md` for change reviews | Before closing a part |
+| `worklog/STATUS.md` | "Resume here" snapshot at the top, then the build log, one section per agent, newest first | To resume work. **Local only, not in git** since 21 Dec 2026, like the reviews |
+| `context/` | **Local only, never published.** The maintainer's brand identity, positioning, English voice, style, red lines and final LinkedIn profile, and his brief of 21 Dec 2026 with the approved copy in both languages, copied from his private notes, plus the non-public parts of the plan (`context/plan-private.md`). See `context/README.md` | Before any design or copy work |
+| `worklog/reviews/` | One file per review: `part-N-*.md` and `final-*.md` for full reviews, `change-*.md` for change reviews. The repo keeps one sample: `docs/reviews/part-8-2026-11-29.md` | Before closing a part |
 
 ## The agent team
 
-The main session is the **orchestrator**: it reads the plan, assigns each part to the owning agent, runs the reviewer after every part, routes findings back to the owner of the file, and asks the owner (Luis) at the sign-off gates. It does not write site code itself.
+The main session is the **orchestrator**: it reads the plan, assigns each part to the owning agent, runs the reviewer after every part, routes findings back to the owner of the file, and asks the maintainer (Luis) at the sign-off gates. It does not write site code itself.
 
 | Agent | Owns | File |
 |---|---|---|
@@ -41,14 +42,16 @@ The main session is the **orchestrator**: it reads the plan, assigns each part t
 | devops | setup, config, dependencies, CI, deploy, `.gitattributes` | `.claude/agents/devops.md` |
 | reviewer | independent review; reports, never fixes | `.claude/agents/reviewer.md` |
 
-**The loop for each part:** orchestrator assigns, owner agent builds and logs evidence in `docs/STATUS.md`, reviewer checks against the part's success criteria and writes `docs/reviews/part-N-*.md`, findings go back to the owning agent, repeat until PASS. At a sign-off gate, the orchestrator shows the owner the result and waits.
+**The loop for each part:** orchestrator assigns, owner agent builds and logs evidence in `worklog/STATUS.md`, reviewer checks against the part's success criteria and writes `worklog/reviews/part-N-*.md`, findings go back to the owning agent, repeat until PASS. At a sign-off gate, the orchestrator shows the maintainer the result and waits.
+
+**Continuous work (maintainer, 21 Dec 2026).** Parts 9 to 13 run without stopping for the maintainer. When a decision comes up, take the most conservative option, log it with its alternative, and go on; the reviews stay the same, and the maintainer's sign-off comes once, at the end, on a single report. Stop and ask only when something is hard to undo or important: publishing to production or removing `noindex`, the domain or the DNS, rewriting or deleting git history, or deleting files that cannot be recovered. Missing copy is never written or translated: leave the marker and list it.
 
 **Model per task.** The orchestrator picks the model when it assigns a task, by the task and not by the agent:
 - the strongest available model for deciding, planning, judging, deep reviews and ambiguous or high-risk work;
 - a mid-tier model for building what the plan and the contracts already specify;
 - the lightest model for mechanical tasks (renaming, moving, searching, running commands).
 
-When the choice is not the obvious one, it is logged in `docs/STATUS.md` with the reason.
+When the choice is not the obvious one, it is logged in `worklog/STATUS.md` with the reason.
 
 **Two review levels.**
 - **Change review**, for small fixes: only the changed files and the pages they affect, plus build, `astro check` and the link check. One Lighthouse run only if the change is visual.
@@ -60,9 +63,9 @@ The orchestrator says which level it wants when it calls the reviewer.
 
 This file, `docs/PLAN.md` and the agent files are a framework. The orchestrator and the agents may adjust them when the context calls for it: create an agent for something not foreseen, merge agents, reassign files, split or reorder a part, or swap a minor tool.
 
-- **Log it.** Every such decision goes in `docs/STATUS.md`: what changed and why.
-- **Scope goes to the owner.** Adding or removing features, or moving things between v1 and v2, is proposed to the owner, not decided.
-- **Hard lines only the owner can change:** confidentiality and `context/red-lines.md`; never inventing data or figures; no secrets in the repo; `context/` always gitignored and never published; the brand identity; the owner's sign-off gates.
+- **Log it.** Every such decision goes in `worklog/STATUS.md`: what changed and why.
+- **Scope goes to the maintainer.** Adding or removing features, or moving things between v1 and v2, is proposed to the maintainer, not decided.
+- **Hard lines only the maintainer can change:** confidentiality and `context/red-lines.md`; never inventing data or figures; no secrets in the repo; `context/` always gitignored and never published; the brand identity; the maintainer's sign-off gates.
 - **The reviewer validates everything,** including the orchestrator's own decisions.
 
 There is **no backend** in this project: the site is static and stores no user data. Comments (v2) will come from an external service, not from our own backend.
@@ -72,8 +75,10 @@ There is **no backend** in this project: the site is static and stores no user d
 - Astro, static output, content in Markdown content collections with Zod schemas (`src/content.config.ts`).
 - Plain CSS with design tokens as CSS custom properties. No CSS framework in v1.
 - Fonts self-hosted: Space Grotesk (headings, key figures) and Inter (body), both SIL OFL.
-- Hosting: temporary GitHub Pages URL for v1. Final host and domain are open (decided together with blog comments); keep the site host-agnostic.
-- No analytics, no cookies, no forms in v1.
+- Hosting: GitHub Pages for the release, with a custom domain once the maintainer confirms it. Keep the site host-agnostic.
+- Languages: English at the root, Spanish under `/es/` with the same slugs (see `docs/CONTRACTS.md`).
+- Analytics: Umami Cloud, free plan, with events per project, behind one config value. No cookies.
+- No forms at the quiet release. A feedback box and a contact form are estimated for 2 to 15 Jan and need the maintainer's approval, an external form service and a privacy notice in both languages.
 
 ## Design system
 
@@ -107,21 +112,21 @@ These are the whole palette; do not add more. Light mode by default (violet fail
 ## Placeholders: never block on missing information
 
 If a piece of content is missing (copy, a link, an image, an article, the CV), do not stop and do not invent facts. Use a clearly marked placeholder and keep building:
-- Text: lorem ipsum in the content file only. Lorem ipsum is shown on the site in one place only: the sample article, during the preview, under a "Sample" badge and the notice "Sample article to preview the layout." It is removed before the production release. Everywhere else a placeholder page shows a short approved line instead (see `docs/CONTRACTS.md`). Links: `#placeholder`. Images: a neutral placeholder image in `public/images/placeholders/`.
+- Text: never lorem ipsum. Leave the body empty; the page shows a short approved line instead (see `docs/CONTRACTS.md`). Links: `#placeholder`. Images: leave the field out.
 - Mark the content file with `placeholder: true` (see `docs/CONTRACTS.md`).
-- Log it under "Pending owner input" in `docs/STATUS.md`.
-Before the production release every placeholder is removed or replaced; the reviewer checks it.
+- Log it under "Pending maintainer input" in `worklog/STATUS.md`.
+Before the production release every placeholder is removed or replaced; the reviewer checks it. One exception: a project or game that is in construction or planned may ship with its approved summary and the approved one-line notice.
 
 ## Content rules
 
-- Site copy in English, warm and natural, following `context/voice-en.md`, `context/style.md` and `context/positioning.md`. Never cross `context/red-lines.md`. Copy is proposed, the owner approves.
+- Site copy in English and Spanish. The approved copy is in `context/owner-brief-2026-12-21.md`: use it exactly as written. Never write or translate copy; list what is missing for the maintainer. Spanish addresses the reader as "tú". Never cross `context/red-lines.md`.
 - Confidentiality: no data, names, metrics or methods from Nubank, dLocal or any employer beyond what the public LinkedIn profile says. Every project uses public or synthetic data and says so.
-- Testimonials only from real, verifiable sources: the owner's LinkedIn recommendations, chosen by him, each with name, role, date, photo (used with the recommender's permission, shown as provided) and a link to the recommender's LinkedIn profile. Quoted exactly; the only edits are the ones the owner approves explicitly (an obvious typo, an omission marked with […], a translation marked "Translated from Spanish"). Nothing invented or paraphrased.
-- Source of truth for career facts (About page, CV): the owner's final LinkedIn profile, `context/linkedin-profile-2026-11-27.md`. Use only what it says.
+- Testimonials only from real, verifiable sources: the maintainer's LinkedIn recommendations, chosen by him, each with name, role, date, photo (used with the recommender's permission, shown as provided) and a link to the recommender's LinkedIn profile. Quoted exactly; the only edits are the ones the maintainer approves explicitly (an obvious typo, an omission marked with […], a translation marked "Translated from Spanish"). The Spanish page keeps them in English, except the one written in Spanish, which shows its original. Nothing invented or paraphrased.
+- Source of truth for career facts (About page, CV): the maintainer's final LinkedIn profile, `context/linkedin-profile-2026-11-27.md`, with the About section and the AFM facts of the 21 Dec brief on top. Use only what they say.
 
 ## Public repo hygiene
 
-The repo is public: it shows the method as well as the site. Tracked files must not contain private paths (the owner's notes or local folders), personal notes, or commercial plans (pricing, offers, monetization). That content lives in `context/` (gitignored) and tracked files refer to it by file name only. The site carries a `noindex` meta tag on every page until the v1 release.
+The repo is public: it shows the method as well as the site. Tracked files must not contain private paths (the maintainer's notes or local folders), personal notes, or commercial plans (pricing, offers, monetization, product strategy, a domain not yet bought). That content lives in `context/` and `worklog/` (gitignored) and tracked files refer to it by file name only. The site carries a `noindex` meta tag on every page until the quiet release.
 
 ## Commands
 

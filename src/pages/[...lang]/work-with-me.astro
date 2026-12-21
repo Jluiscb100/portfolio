@@ -1,0 +1,51 @@
+---
+// Work with me: three areas side by side, each with the same three parts, and
+// one call to action. All copy comes from src/copy/.
+import AreaCard from '../../components/AreaCard.astro';
+import DoorLink from '../../components/DoorLink.astro';
+import DoorPanel from '../../components/DoorPanel.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getCopy } from '../../copy';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { langOf, languagePaths } from '../../lib/lang';
+
+export const getStaticPaths = languagePaths;
+
+const { meta, heading, intro, labels, areas, cta } = getCopy(langOf(Astro.url)).workWithMe;
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <div class="container work">
+    <PageHeader heading={heading} lead={intro} />
+
+    <div class="areas">
+      {areas.map((area) => <AreaCard area={area} labels={labels} />)}
+    </div>
+
+    <DoorPanel door="clients" heading={cta.heading} headingId="cta">
+      <p>{cta.text}</p>
+      <DoorLink link={cta.link} />
+    </DoorPanel>
+  </div>
+</BaseLayout>
+
+<style>
+  .work {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7) var(--space-4);
+  }
+
+  .areas {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 64rem) {
+    .areas {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: var(--space-5);
+      row-gap: 0;
+    }
+  }
+</style>

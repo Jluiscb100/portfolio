@@ -1,0 +1,34 @@
+---
+// Projects index: every published project as a card, with filters by domain and status.
+import PageHeader from '../../../components/PageHeader.astro';
+import ProjectFilters from '../../../components/ProjectFilters.astro';
+import ProjectGrid from '../../../components/ProjectGrid.astro';
+import { getCopy } from '../../../copy';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { langOf, languagePaths } from '../../../lib/lang';
+import { getProjects } from '../../../lib/projects';
+
+export const getStaticPaths = languagePaths;
+
+const lang = langOf(Astro.url);
+const projects = await getProjects(lang);
+const { heading, intro } = getCopy(lang).projects.index;
+---
+
+<BaseLayout title={heading} description={intro}>
+  <section class="container projects">
+    <PageHeader heading={heading} lead={intro} />
+    <ProjectFilters projects={projects} />
+    <ProjectGrid projects={projects} heading="h2" />
+  </section>
+</BaseLayout>
+
+<style>
+  .projects {
+    padding-block: var(--space-7) var(--space-4);
+  }
+
+  .projects > :global(.page-header) {
+    margin-bottom: var(--space-6);
+  }
+</style>

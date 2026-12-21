@@ -1,5 +1,10 @@
 ---
+import { getCopy } from '../copy';
+import { analyticsOn } from '../lib/analytics';
+import { langOf } from '../lib/lang';
 import { site } from '../site.config';
+
+const { privacyLine } = getCopy(langOf(Astro.url)).common;
 ---
 
 <footer class="site-footer">
@@ -10,6 +15,7 @@ import { site } from '../site.config';
       <li><a href={site.links.linkedin} rel="me noopener">LinkedIn</a></li>
       <li><a href={site.links.github} rel="me noopener">GitHub</a></li>
     </ul>
+    {analyticsOn(Astro.site!) && <p class="privacy">{privacyLine}</p>}
   </div>
 </footer>
 
@@ -40,6 +46,13 @@ import { site } from '../site.config';
     gap: var(--space-2) var(--space-5);
     padding: 0;
     list-style: none;
+  }
+
+  /* Its own row, under the name and the links. */
+  .privacy {
+    flex-basis: 100%;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
   }
 
   a {

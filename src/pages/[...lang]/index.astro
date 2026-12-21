@@ -1,0 +1,49 @@
+---
+import Doors from '../../components/Doors.astro';
+import FeaturedProject from '../../components/FeaturedProject.astro';
+import Hero from '../../components/Hero.astro';
+import LatestArticles from '../../components/LatestArticles.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import ProofStrip from '../../components/ProofStrip.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import { getCopy } from '../../copy';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { langOf, languagePaths } from '../../lib/lang';
+import { getProjects } from '../../lib/projects';
+import { featuredProject } from '../../site.config';
+
+export const getStaticPaths = languagePaths;
+
+const lang = langOf(Astro.url);
+const { home } = getCopy(lang);
+const projects = await getProjects(lang);
+const featured = projects.find((project) => project.id === featuredProject)!;
+// Every other published project, planned ones included.
+const others = projects.filter((project) => project !== featured);
+---
+
+<BaseLayout>
+  <Hero />
+  <Doors />
+  <ProofStrip />
+
+  <section class="container section">
+    <SectionHeader heading={home.featured.heading} />
+    <FeaturedProject project={featured} />
+  </section>
+
+  {
+    others.length > 0 && (
+      <section class="container section">
+        <SectionHeader
+          heading={home.inConstruction.heading}
+          description={home.inConstruction.description}
+          cta={home.inConstruction.cta}
+        />
+        <ProjectGrid projects={others} />
+      </section>
+    )
+  }
+
+  <LatestArticles />
+</BaseLayout>

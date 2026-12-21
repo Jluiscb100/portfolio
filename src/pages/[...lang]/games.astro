@@ -1,0 +1,44 @@
+---
+// Games: a section apart from the professional projects, one card per game.
+import GameCard from '../../components/GameCard.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getCopy } from '../../copy';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { langOf, languagePaths } from '../../lib/lang';
+
+export const getStaticPaths = languagePaths;
+
+const { heading, intro, items } = getCopy(langOf(Astro.url)).games;
+---
+
+<BaseLayout title={heading} description={intro}>
+  <section class="container games">
+    <PageHeader heading={heading} lead={intro} />
+    <ul>
+      {
+        items.map((game) => (
+          <li>
+            <GameCard game={game} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .games {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-7) var(--space-4);
+  }
+
+  /* auto-fill keeps the empty tracks, so one game is a card, not a banner. */
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+</style>

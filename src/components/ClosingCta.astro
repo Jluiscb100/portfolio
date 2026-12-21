@@ -1,8 +1,9 @@
 ---
 // The end of a project page: one question per door, in the color of that door.
 // A project for one audience shows one; "both" shows the two.
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
 import type { Project } from '../lib/projects';
-import { projectPages } from '../site.config';
 import DoorLink from './DoorLink.astro';
 import DoorPanel from './DoorPanel.astro';
 
@@ -11,7 +12,7 @@ interface Props {
 }
 
 const { audience } = Astro.props;
-const closing = projectPages.page.closing.filter((item) => audience === 'both' || item.id === audience);
+const closing = getCopy(langOf(Astro.url)).projects.page.closing.filter((item) => audience === 'both' || item.id === audience);
 ---
 
 <div class="closing">

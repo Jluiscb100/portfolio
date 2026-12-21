@@ -1,22 +1,50 @@
 ---
-// Draft copy, pending owner approval.
+// The host serves this one page for every unknown address, whatever its
+// language, so it shows the text in both. The rest of the page is in English.
+import { getCopy } from '../copy';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../lib/withBase';
+import { resolveHref } from '../lib/links';
+import { defaultLang, languages } from '../site.config';
+
+const { title, text } = getCopy(defaultLang).common.notFound;
+const blocks = languages.map((lang) => ({
+  lang,
+  Heading: lang === defaultLang ? ('h1' as const) : ('h2' as const),
+  ...getCopy(lang).common.notFound,
+}));
 ---
 
-<BaseLayout title="Page not found" description="This page does not exist or has moved." noindex>
-  <section class="container not-found">
-    <h1>Page not found</h1>
-    <p class="lead">This page does not exist or has moved.</p>
-    <p><a href={withBase('/')}>Back to the home page</a></p>
-  </section>
+<BaseLayout title={title} description={text} noindex switchPath="/">
+  <div class="container not-found">
+    {
+      blocks.map(({ lang, Heading, title, text, back }) => (
+        <section lang={lang}>
+          <Heading class="title">{title}</Heading>
+          <p class="lead">{text}</p>
+          <p>
+            <a href={resolveHref(back.href, lang)}>{back.label}</a>
+          </p>
+        </section>
+      ))
+    }
+  </div>
 </BaseLayout>
 
 <style>
   .not-found {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-7);
     padding-block: var(--space-8) var(--space-6);
+  }
+
+  section {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .title {
+    font-size: var(--text-3xl);
   }
 
   /* A block of its own line height, so the target is at least 24px tall. */
@@ -28,5 +56,11 @@ import { withBase } from '../lib/withBase';
     color: var(--color-text-secondary);
     font-size: var(--text-xl);
     line-height: var(--leading-snug);
+  }
+
+  @media (min-width: 48rem) {
+    .not-found {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

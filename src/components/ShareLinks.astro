@@ -3,7 +3,8 @@
 // the page's address. No third-party script and no tracking parameter. The
 // button needs JavaScript and the Clipboard API, so its list item stays hidden
 // without them and the list has two items, not three.
-import { articlePages } from '../site.config';
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
 
 interface Props {
   /** The page's canonical URL. */
@@ -12,7 +13,7 @@ interface Props {
 }
 
 const { url, title } = Astro.props;
-const { heading, linkedin, x, copy, copied } = articlePages.page.share;
+const { heading, linkedin, x, copy, copied } = getCopy(langOf(Astro.url)).articles.page.share;
 const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?${new URLSearchParams({ url })}`;
 const xUrl = `https://x.com/intent/post?${new URLSearchParams({ url, text: title })}`;
 ---

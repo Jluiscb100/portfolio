@@ -1,0 +1,53 @@
+---
+// Articles index: every published article as a card, newest first. While
+// there is none, one line says so (docs/CONTRACTS.md). The link to the
+// projects closes the page in both cases.
+import ArticleGrid from '../../../components/ArticleGrid.astro';
+import Notice from '../../../components/Notice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { getCopy } from '../../../copy';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getArticles } from '../../../lib/articles';
+import { langOf, languagePaths } from '../../../lib/lang';
+import { resolveHref } from '../../../lib/links';
+
+export const getStaticPaths = languagePaths;
+
+const lang = langOf(Astro.url);
+const articles = await getArticles(lang);
+const { meta, heading, empty, elsewhere } = getCopy(lang).articles.index;
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <section class="container articles">
+    <PageHeader heading={heading} />
+    {
+      articles.length > 0 ? (
+        <ArticleGrid articles={articles} heading="h2" />
+      ) : (
+        <div class="empty">
+          <Notice text={empty} />
+        </div>
+      )
+    }
+    <a class="arrow-link elsewhere" href={resolveHref(elsewhere.href, lang)}>{elsewhere.label}</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .articles {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-7) var(--space-4);
+  }
+
+  /* As wide as the text column of the other pages. */
+  .empty {
+    max-width: 44rem;
+  }
+
+  /* The way on, under the list or under the empty line. */
+  .elsewhere {
+    justify-self: start;
+  }
+</style>

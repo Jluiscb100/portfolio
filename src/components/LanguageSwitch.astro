@@ -1,0 +1,87 @@
+---
+// The languages of the site, each written in its own language: the current one
+// as plain text, the other as a link to the same page in that language. The
+// choice lives in the URL only: no redirect, no storage, no detection.
+import { getCopy } from '../copy';
+import { track } from '../lib/analytics';
+import { langOf } from '../lib/lang';
+import { resolveHref } from '../lib/links';
+import { languageNames, languages } from '../site.config';
+
+interface Props {
+  /** The page to lead to, as a path with no language and no base. */
+  path: string;
+}
+
+const { path } = Astro.props;
+const current = langOf(Astro.url);
+---
+
+<nav class="languages" aria-label={getCopy(current).common.languageSwitchLabel}>
+  <ul>
+    {
+      languages.map((lang) => (
+        <li>
+          {lang === current ? (
+            <span aria-current="true" lang={lang}>
+              {languageNames[lang]}
+            </span>
+          ) : (
+            <a href={resolveHref(path, lang)} lang={lang} hreflang={lang} {...track('language-switch', { lang })}>
+              {languageNames[lang]}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    gap: var(--space-1);
+    width: fit-content;
+    padding: 3px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    list-style: none;
+  }
+
+  a,
+  span {
+    display: block;
+    padding: var(--space-1) 0.6rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  a {
+    color: var(--color-ink);
+  }
+
+  a:hover {
+    color: var(--color-brand);
+  }
+
+  span {
+    background: var(--color-line-soft);
+    color: var(--color-brand);
+  }
+
+  /* In the collapsed menu: larger targets for a finger. */
+  @media (max-width: 63.99rem) {
+    .languages {
+      padding-block: var(--space-3) var(--space-2);
+    }
+
+    a,
+    span {
+      padding: var(--space-2) var(--space-4);
+      font-size: var(--text-base);
+    }
+  }
+</style>

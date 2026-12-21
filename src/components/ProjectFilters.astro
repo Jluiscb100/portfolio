@@ -2,11 +2,12 @@
 // Filters of the projects index, by domain and by status. Progressive
 // enhancement: the block shows only when scripts are on (the class "js" that
 // BaseLayout sets on <html> from the head), so it is in the first paint and
-// the list under it does not move; without JavaScript the page is the full list. It filters the [data-project] items
-// rendered by ProjectGrid. A group shows only the values some project has,
+// the list under it does not move; without JavaScript the page is the full
+// list. It filters the [data-project] items rendered by ProjectGrid. A group shows only the values some project has,
 // and only when there is more than one to choose from.
+import { getCopy } from '../copy';
+import { langOf } from '../lib/lang';
 import type { Project } from '../lib/projects';
-import { labels, projectPages } from '../site.config';
 import FilterGroup from './FilterGroup.astro';
 
 interface Props {
@@ -14,19 +15,19 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-const { filters, count, empty } = projectPages.index;
+const { common, projects: copy } = getCopy(langOf(Astro.url));
+const { labels } = common;
+const { filters, count, empty } = copy.index;
 
 // "Showing {shown} of {total} projects": the total is fixed, the script updates the shown number.
 const total = projects.length;
-const [beforeShown, afterShown] = (total === 1 ? count.one : count.other)
-  .replace('{total}', String(total))
-  .split('{shown}');
+const [beforeShown, afterShown] = count.replace('{total}', String(total)).split('{shown}');
 
 /** The values of `names` that some project has, in the order of the config. */
-function options<Value extends string>(names: Record<Value, string>, used: Value[]) {
+function options<Value extends string>(names: Partial<Record<Value, string>>, used: Value[]) {
   return (Object.keys(names) as Value[])
     .filter((value) => used.includes(value))
-    .map((value) => ({ value, label: names[value] }));
+    .map((value) => ({ value, label: names[value]! }));
 }
 
 const groups = [

@@ -1,0 +1,87 @@
+---
+// One template for every project (docs/PLAN.md section 4).
+import ClosingCta from '../../../components/ClosingCta.astro';
+import DataNote from '../../../components/DataNote.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+import FeedbackButton from '../../../components/FeedbackButton.astro';
+import Notice from '../../../components/Notice.astro';
+import ProjectHeader from '../../../components/ProjectHeader.astro';
+import Prose from '../../../components/Prose.astro';
+import Screenshots from '../../../components/Screenshots.astro';
+import { getCopy } from '../../../copy';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { langOf, langParam } from '../../../lib/lang';
+import { resolveHref } from '../../../lib/links';
+import { getProjects, type Project } from '../../../lib/projects';
+import { languages } from '../../../site.config';
+
+export async function getStaticPaths() {
+  const paths = languages.map(async (lang) => {
+    const projects = await getProjects(lang);
+    return projects.map((project) => ({ params: { lang: langParam(lang), id: project.id }, props: { project } }));
+  });
+  return (await Promise.all(paths)).flat();
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, status, dataNote, disclaimer, screenshots, audience, placeholder } = project.data;
+const lang = langOf(Astro.url);
+const { back, unfinished } = getCopy(lang).projects.page;
+
+// The disclaimer and the screenshots close "What it shows", the section before
+// the last one (docs/CONTRACTS.md fixes the sections of the body).
+const sections = project.html.split(/(?=<h2[ >])/);
+const lastSection = sections.pop();
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="container project">
+    <a class="back-link" href={resolveHref(back.href, lang)}>{back.label}</a>
+    <ProjectHeader project={project} />
+    {placeholder && status !== 'live' && <Notice text={unfinished[status]} />}
+    {
+      !placeholder && (
+        <>
+          <Prose sectioned>
+            <Fragment set:html={sections.join('')} />
+          </Prose>
+          {disclaimer && <Disclaimer text={disclaimer} />}
+          {screenshots && <Screenshots items={screenshots} />}
+          <Prose sectioned>
+            <Fragment set:html={lastSection} />
+          </Prose>
+          {dataNote && <DataNote note={dataNote} />}
+        </>
+      )
+    }
+    <FeedbackButton subject={title} />
+    <ClosingCta audience={audience} />
+  </article>
+</BaseLayout>
+
+<style>
+  .project {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-6) var(--space-4);
+  }
+
+  /* Without this a grid item grows past a narrow screen when its content is wide. */
+  .project > :global(*) {
+    min-width: 0;
+  }
+
+  .back-link {
+    justify-self: start;
+    margin-bottom: calc(-1 * var(--space-5));
+    font-weight: var(--weight-medium);
+  }
+
+  .back-link::before {
+    content: '\2190\00a0';
+  }
+</style>
