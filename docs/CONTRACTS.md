@@ -20,8 +20,7 @@ portfolio/
 │  │  └─ social/           social preview images, one per language (site-builder)
 │  ├─ cv/                  CV PDF
 │  ├─ favicon.svg          brand favicon (site-builder)
-│  ├─ favicon.png          PNG fallback for browsers without SVG favicon support
-│  └─ robots.txt
+│  └─ favicon.png          PNG fallback for browsers without SVG favicon support
 ├─ src/
 │  ├─ copy/                 page copy, one folder per language: en/, es/ (content-editor)
 │  ├─ content/
@@ -32,9 +31,9 @@ portfolio/
 │  ├─ components/           one component per file
 │  ├─ layouts/
 │  ├─ lib/                  helpers that are not components (e.g., the base-path helper); also `social-preview.html`, the source of the social preview image (not served)
-│  ├─ pages/                index, projects/, games, articles/, about, work-with-me, contact, each also under /es/; one 404
+│  ├─ pages/                index, projects/, games, articles/, about, work-with-me, contact, each also under /es/; one 404; robots.txt
 │  ├─ styles/               tokens.css, global.css, prose.css
-│  └─ site.config.ts        name, links, project order, featured project, nav switches, analytics, noindex flag
+│  └─ site.config.ts        name, links, project order, featured project, nav switches, analytics
 ├─ astro.config.mjs
 ├─ package.json
 ├─ CLAUDE.md
@@ -63,7 +62,8 @@ One value each in `src/site.config.ts`:
 | GitHub user URL | The base of every GitHub link on the site, project repos included |
 | contact email | Every email link on the site |
 | analytics | The Umami site id. Empty: no script loads and the privacy line of the footer does not show |
-| `noindex` | On until the release |
+
+The site address, the base path and `noindex` are not here: they come from environment variables (Commands in `CLAUDE.md`).
 
 ## Image naming
 

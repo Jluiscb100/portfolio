@@ -1,4 +1,5 @@
 ---
+import { NOINDEX } from 'astro:env/server';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
@@ -49,7 +50,7 @@ const socialImage = image ?? {
   path: lang === 'es' ? '/images/social/preview-es.png' : '/images/social/preview.png',
   alt: socialImageAlt(lang),
 };
-const socialImageUrl = new URL(withBase(socialImage.path), Astro.site).href;
+const socialImageUrl = new URL(socialImage.path, Astro.site).href;
 ---
 
 <!doctype html>
@@ -66,7 +67,7 @@ const socialImageUrl = new URL(withBase(socialImage.path), Astro.site).href;
     {!noindex && <link rel="canonical" href={canonical} />}
     {!switchPath && languages.map((language) => <link rel="alternate" hreflang={language} href={urlIn(language)} />)}
     {!switchPath && <link rel="alternate" hreflang="x-default" href={urlIn(defaultLang)} />}
-    {(noindex || site.noindex) && <meta name="robots" content="noindex" />}
+    {(noindex || NOINDEX) && <meta name="robots" content="noindex" />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={locales[lang]} />
     {!switchPath && languages.filter((language) => language !== lang).map((language) => <meta property="og:locale:alternate" content={locales[language]} />)}

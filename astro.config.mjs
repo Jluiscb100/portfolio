@@ -1,11 +1,14 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import { common as en } from './src/copy/en/common.ts';
 import { common as es } from './src/copy/es/common.ts';
 
-// SITE_URL and BASE_PATH are set by the deploy workflow; the defaults serve local work.
+// SITE_URL is the official public address, the same in every build: canonical,
+// sharing and sitemap URLs use it. BASE_PATH is where this copy is served and
+// affects its links and assets, and whether it gets a sitemap (below). The
+// defaults serve local work.
 const base = process.env.BASE_PATH ?? '/';
 const basePrefix = base.replace(/\/$/, '');
 
@@ -49,7 +52,14 @@ const markdownOptions = {
 export default defineConfig({
   site: process.env.SITE_URL ?? 'http://localhost:4321',
   base,
-  integrations: [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } })],
+  // A backup copy under a subpath gets no sitemap: it would list the wrong addresses.
+  integrations: base === '/' ? [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } })] : [],
+  // Every page carries noindex unless the build says NOINDEX=false.
+  env: {
+    schema: {
+      NOINDEX: envField.boolean({ context: 'server', access: 'public', default: true }),
+    },
+  },
   markdown: {
     // Code blocks render as plain <pre><code>; the stylesheet colors them from the palette.
     syntaxHighlight: false,

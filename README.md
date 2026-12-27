@@ -14,7 +14,7 @@ Professional site of José Luis Cruz Balderas, CFA, AFM, in English and Spanish.
 
 ## Commands
 
-Requires Node.js 22.23.4 or later.
+Requires Node.js 22.23.4 or later; `.nvmrc` has the version used to publish.
 
 | Command | Action |
 |---|---|
@@ -26,7 +26,7 @@ Requires Node.js 22.23.4 or later.
 
 ## Deploy
 
-On every push to `main`, [the deploy workflow](.github/workflows/deploy.yml) checks, builds and publishes to GitHub Pages. The site URL and base path come from the `SITE_URL` and `BASE_PATH` environment variables, so another host only needs those two.
+Every push to `main` is checked, built and published twice: by Cloudflare Pages, the main host, and by [the deploy workflow](.github/workflows/deploy.yml) to GitHub Pages, a backup copy that is never indexed. The address, the base path and the `noindex` tag come from the `SITE_URL`, `BASE_PATH` and `NOINDEX` environment variables; without `NOINDEX=false` a build is not indexed.
 
 ## How it was built
 

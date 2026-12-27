@@ -26,7 +26,7 @@ Every page exists in English and Spanish. The approved copy is used exactly as w
 | **About** | Story, skills (with tool icons), languages, education, "Credentials" grid (AFM right after the CFA charter), honors, testimonials, CV download (PDF, no phone number). Testimonials stay in English on the Spanish page, except the one written in Spanish, which shows its original there |
 | **Work with me** | Three areas, as examples, in this order: financial models, financial process automation, portfolio and credit analytics. For each: the typical problem, the deliverable, the format. No prices on the page. CTA: email or a short call |
 | **Contact** | Email, LinkedIn and GitHub, from `src/site.config.ts`. No phone. No form at the quiet release (section 7) |
-| **404** | GitHub Pages serves a single 404 page. It shows the approved text in both languages |
+| **404** | The host serves a single 404 page. It shows the approved text in both languages |
 
 ## 3. Navigation and languages
 
@@ -83,7 +83,7 @@ The first three carry the emphasis. Order and featured project are one config va
 | Games section with a placeholder card | Quiet | Scope addition (maintainer, 21 Dec) |
 | Feedback button by email on each project page | Quiet | Scope addition (maintainer, 21 Dec) |
 | Analytics with events per project (Umami Cloud, free plan) | Quiet | Scope addition (maintainer, 21 Dec); replaces "no analytics" |
-| Custom domain and contact email | Quiet | Moved from v2; open until the maintainer confirms the purchase |
+| Custom domain and contact email | Quiet | Moved from v2. Domain bought (27 Dec): luiscruzfinance.com. The email waits for its mailbox to be tested |
 | CV PDF, one page, no phone number | Quiet | Provided by the maintainer |
 | Sample article removed; "Articles are coming soon" | Quiet | No article at release |
 | Remove `noindex` | Quiet | Last step of the release |
@@ -206,10 +206,12 @@ Success: no English left on a Spanish page except what the maintainer decided to
 ## Part 12 · Domain, analytics, CV
 
 Dates: 26 to 29 Dec, as each input arrives.
-- [ ] Custom domain on GitHub Pages with HTTPS; `SITE_URL` and `BASE_PATH`; contact email on the site and in `CLAUDE.md`
+- [x] Repository ready for Cloudflare Pages: `SITE_URL`, `BASE_PATH` and `NOINDEX` from the environment, `astro check` in the build command, Node version pinned (replaces the domain on GitHub Pages; maintainer, 27 Dec)
+- [ ] Cloudflare Pages connected by the maintainer, with the domain, HTTPS and `www` redirecting to it; target 28 Dec
+- [ ] Contact email on the site and in `CLAUDE.md`, once its mailbox is tested
 - [x] Umami behind one config value (off until the site id exists), with events: open app, open repo, download CV, language switch, go to Contact (play the game comes with the game)
 - [ ] New CV PDF in place of the placeholder; no phone number, metadata checked
-Tests: HTTPS on the domain and `www`; each event arrives once; no cookies set; with the config value empty no script loads.
+Tests: English pages, Spanish pages and the 404 on the domain, with HTTPS and `noindex`; `www` redirects; the GitHub Pages copy still works, with its canonical on the domain; each event arrives once; no cookies set; with the config value empty no script loads.
 Success: the site works at its final address.
 
 ## Part 13 · The repository as a recruiter sees it
@@ -226,7 +228,7 @@ Success: a visitor understands what the site is and how it was built without rea
 
 - [ ] 29 Dec: full review of the whole site in both languages
 - [ ] 30 Dec: preview reviewed by the maintainer. Sign-off gate
-- [ ] 31 Dec and 1 Jan: the maintainer's hand checks (Firefox, Safari, a real phone, a screen reader); fixes with a change review
+- [ ] 31 Dec and 1 Jan: the maintainer's hand checks (Firefox, Safari, a real phone, a screen reader). Nothing is published on these two days (maintainer, 27 Dec); fixes wait, with a change review, for 2 Jan
 - [ ] 2 Jan: definition of done met, `noindex` off, deployed and checked live
 Tests: Lighthouse accessibility at least 95 on home and Portfolio Optimizer page, in both languages.
 
@@ -244,7 +246,7 @@ Dates: 2 to 15 Jan 2027.
 - [ ] No lorem ipsum anywhere, on the site or in its content files; the sample article and the stand-in images are gone
 - [ ] No placeholder file or link (CV, images, `#placeholder`). A project or game in construction or planned may ship with its approved summary and the approved one-line notice
 - [ ] Every string on the site is approved by the maintainer, in both languages
-- [ ] Remove the `noindex` meta tag (set `noindex: false` in `src/site.config.ts`)
+- [ ] Remove the `noindex` meta tag, on the maintainer's word: `NOINDEX` set to `false` in the production environment of Cloudflare Pages, then a new deployment. The GitHub Pages copy keeps the tag
 - [ ] Build and `astro check` clean in CI
 - [ ] No employer confidential information; data notes and disclaimers present
 - [ ] Analytics events checked

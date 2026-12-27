@@ -20,8 +20,6 @@ export const site = {
   // one changes.
   name: 'José Luis Cruz Balderas, CFA, AFM',
   shortName: 'Luis Cruz, CFA, AFM',
-  // Set to false at the quiet release (definition of done in docs/PLAN.md).
-  noindex: true,
   email: 'joseluis.cruz201102@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/joseluiscruzbalderas/',

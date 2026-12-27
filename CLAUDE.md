@@ -4,7 +4,7 @@
 
 Read this first. Everything below it is detail.
 
-**Status (21 Dec 2026): Parts 1 to 8 are done and deployed as a preview. The maintainer's brief of 21 Dec (`context/owner-brief-2026-12-21.md`, local only) changed the scope; he approved the updated plan the same day. Parts 9 to 11 are done (reviewer PASS) and deployed to the preview; Part 12 waits for the domain, the contact email, the Umami site id and the CV; Part 14 is the release. To resume, read "Resume here" at the top of `worklog/STATUS.md`.** The preview is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. **Quiet release: 2 Jan 2027. Public announcement: 15 Jan 2027.**
+**Status (27 Dec 2026): Parts 1 to 8 are done and deployed as a preview. The maintainer's brief of 21 Dec (`context/owner-brief-2026-12-21.md`, local only) changed the scope; he approved the updated plan the same day. Parts 9 to 11 are done (reviewer PASS) and deployed to the preview; Part 12 is under way: the repo is ready for Cloudflare Pages and https://luiscruzfinance.com, the maintainer connects them, and the contact email, the Umami site id and the CV come later; Part 14 is the release. To resume, read "Resume here" at the top of `worklog/STATUS.md`.** The preview, which stays as the backup copy, is live at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. **Quiet release: 2 Jan 2027. Public announcement: 15 Jan 2027.**
 
 ## Identity on the site
 
@@ -75,7 +75,7 @@ There is **no backend** in this project: the site is static and stores no user d
 - Astro, static output, content in Markdown content collections with Zod schemas (`src/content.config.ts`).
 - Plain CSS with design tokens as CSS custom properties. No CSS framework in v1.
 - Fonts self-hosted: Space Grotesk (headings, key figures) and Inter (body), both SIL OFL.
-- Hosting: GitHub Pages for the release, with a custom domain once the maintainer confirms it. Keep the site host-agnostic.
+- Hosting: Cloudflare Pages at https://luiscruzfinance.com, without `www` (maintainer, 27 Dec 2026). GitHub Pages stays as a backup copy under `/portfolio/`, always `noindex`, with its canonical on the domain. Keep the site host-agnostic.
 - Languages: English at the root, Spanish under `/es/` with the same slugs (see `docs/CONTRACTS.md`).
 - Analytics: Umami Cloud, free plan, with events per project, behind one config value. No cookies.
 - No forms at the quiet release. A feedback box and a contact form are estimated for 2 to 15 Jan and need the maintainer's approval, an external form service and a privacy notice in both languages.
@@ -126,7 +126,7 @@ Before the production release every placeholder is removed or replaced; the revi
 
 ## Public repo hygiene
 
-The repo is public: it shows the method as well as the site. Tracked files must not contain private paths (the maintainer's notes or local folders), personal notes, or commercial plans (pricing, offers, monetization, product strategy, a domain not yet bought). That content lives in `context/` and `worklog/` (gitignored) and tracked files refer to it by file name only. The site carries a `noindex` meta tag on every page until the quiet release.
+The repo is public: it shows the method as well as the site. Tracked files must not contain private paths (the maintainer's notes or local folders), personal notes, or commercial plans (pricing, offers, monetization, product strategy, a domain not yet bought). That content lives in `context/` and `worklog/` (gitignored) and tracked files refer to it by file name only. Every page carries a `noindex` meta tag until the maintainer says otherwise; the GitHub Pages copy keeps it for good.
 
 ## Commands
 
@@ -138,8 +138,18 @@ The repo is public: it shows the method as well as the site. Tracked files must 
 | `npm run check` | `astro check`: types and templates |
 | `npm run preview` | Serve `dist/` locally |
 
-`site` and `base` come from the `SITE_URL` and `BASE_PATH` environment variables (set in `.github/workflows/deploy.yml`; defaults `http://localhost:4321` and `/`). The site is served under a subpath on GitHub Pages, so every internal link and `public/` asset goes through `withBase()` from `src/lib/withBase.ts`, which takes a root-relative path: `withBase('/projects/')`. Do not prefix `import.meta.env.BASE_URL` by hand.
+Three environment variables configure a build, set in the Cloudflare Pages project and in `.github/workflows/deploy.yml`:
 
-To build as GitHub Pages does, in PowerShell: `$env:SITE_URL='https://jluiscb100.github.io'; $env:BASE_PATH='/portfolio/'; npm run build`. Do not set `BASE_PATH` from Git Bash: it rewrites a leading `/` into a Windows path.
+| Variable | Meaning | Cloudflare Pages | GitHub Pages | If missing |
+|---|---|---|---|---|
+| `SITE_URL` | The official address, used in canonical, Open Graph, `hreflang`, sitemap and robots.txt | `https://luiscruzfinance.com` | the same | `http://localhost:4321` |
+| `BASE_PATH` | The path this copy is served under; links and assets, never the absolute URLs above. A copy under a subpath gets no sitemap | `/` | `/portfolio/` | `/` |
+| `NOINDEX` | `false` takes the `noindex` tag off; anything other than `true` or `false` fails the build | not set until the release | `true`, always | `noindex` on |
+
+Cloudflare Pages does not run the GitHub workflow. Its build command is `npm run check && npm run build`, so an error in the check stops the publication; the output folder is `dist`, and Node comes from `.nvmrc`, which the workflow reads too.
+
+The site is served under a subpath on GitHub Pages, so every internal link and `public/` asset goes through `withBase()` from `src/lib/withBase.ts`, which takes a root-relative path: `withBase('/projects/')`. Do not prefix `import.meta.env.BASE_URL` by hand.
+
+To build as GitHub Pages does, in PowerShell: `$env:SITE_URL='https://luiscruzfinance.com'; $env:BASE_PATH='/portfolio/'; npm run build`. Do not set `BASE_PATH` from Git Bash: it rewrites a leading `/` into a Windows path.
 
 Lighthouse (not a project dependency; needs Chrome installed): with `npm run preview` running in another terminal, in PowerShell: `npx --yes lighthouse@13.6.0 http://localhost:4321/ --quiet --chrome-flags="--headless=new" --output=html --output-path="$env:TEMP\lighthouse.html"`, then open that file; repeat with a project page URL. Build and preview must use the same `SITE_URL` and `BASE_PATH` (add the base to the URL), and `dist/` must not be rebuilt in between: a report that lists 404s under "Browser errors were logged to the console" measured an unstyled page and is not valid.
