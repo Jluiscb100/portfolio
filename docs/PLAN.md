@@ -206,8 +206,8 @@ Success: no English left on a Spanish page except what the maintainer decided to
 ## Part 12 · Domain, analytics, CV
 
 Dates: 26 to 29 Dec, as each input arrives.
-- [x] Repository ready for Cloudflare Pages: `SITE_URL`, `BASE_PATH` and `NOINDEX` from the environment, `astro check` in the build command, Node version pinned (replaces the domain on GitHub Pages; maintainer, 27 Dec)
-- [ ] Cloudflare Pages connected by the maintainer, with the domain, HTTPS and `www` redirecting to it; target 28 Dec
+- [x] Repository ready for Cloudflare Workers with static assets (Pages first, changed the same day before anything was connected): `SITE_URL`, `BASE_PATH` and `NOINDEX` from the environment, `astro check` in the build command, Node version pinned (replaces the domain on GitHub Pages; maintainer, 27 Dec)
+- [ ] Cloudflare connected by the maintainer, with the domain, HTTPS and `www` redirecting to it; target 28 Dec
 - [ ] Contact email on the site and in `CLAUDE.md`, once its mailbox is tested
 - [x] Umami behind one config value (off until the site id exists), with events: open app, open repo, download CV, language switch, go to Contact (play the game comes with the game)
 - [ ] New CV PDF in place of the placeholder; no phone number, metadata checked
@@ -246,7 +246,7 @@ Dates: 2 to 15 Jan 2027.
 - [ ] No lorem ipsum anywhere, on the site or in its content files; the sample article and the stand-in images are gone
 - [ ] No placeholder file or link (CV, images, `#placeholder`). A project or game in construction or planned may ship with its approved summary and the approved one-line notice
 - [ ] Every string on the site is approved by the maintainer, in both languages
-- [ ] Remove the `noindex` meta tag, on the maintainer's word: `NOINDEX` set to `false` in the production environment of Cloudflare Pages, then a new deployment. The GitHub Pages copy keeps the tag
+- [ ] Remove the `noindex` meta tag, on the maintainer's word: `NOINDEX` set to `false` in the build variables of Cloudflare, then a new build. Before that, `workers_dev` set to `false` in `wrangler.jsonc`, so the site answers only on the domain. The GitHub Pages copy keeps the tag
 - [ ] Build and `astro check` clean in CI
 - [ ] No employer confidential information; data notes and disclaimers present
 - [ ] Analytics events checked

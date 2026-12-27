@@ -26,7 +26,7 @@ Requires Node.js 22.23.4 or later; `.nvmrc` has the version used to publish.
 
 ## Deploy
 
-Every push to `main` is checked, built and published twice: by Cloudflare Pages, the main host, and by [the deploy workflow](.github/workflows/deploy.yml) to GitHub Pages, a backup copy that is never indexed. The address, the base path and the `noindex` tag come from the `SITE_URL`, `BASE_PATH` and `NOINDEX` environment variables; without `NOINDEX=false` a build is not indexed.
+Every push to `main` is checked, built and published twice: by [Cloudflare Workers](wrangler.jsonc), the main host, and by [the deploy workflow](.github/workflows/deploy.yml) to GitHub Pages, a backup copy that is never indexed. The address, the base path and the `noindex` tag come from the `SITE_URL`, `BASE_PATH` and `NOINDEX` environment variables; without `NOINDEX=false` a build is not indexed.
 
 ## How it was built
 

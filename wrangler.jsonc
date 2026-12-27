@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "luiscruzfinance",
+  "compatibility_date": "2026-12-17",
+  // Temporary *.workers.dev address for checking; set to false before the release.
+  // The custom domains are added in the dashboard, so there are no `routes` here.
+  "workers_dev": true,
+  // Static files only: no Worker script.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

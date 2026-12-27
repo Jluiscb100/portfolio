@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .astro/
+# Wrangler local state
+.wrangler/
 .env
 .env.*
 # Browser tooling output

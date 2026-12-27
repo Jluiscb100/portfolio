@@ -35,6 +35,7 @@ portfolio/
 │  ├─ styles/               tokens.css, global.css, prose.css
 │  └─ site.config.ts        name, links, project order, featured project, nav switches, analytics
 ├─ astro.config.mjs
+├─ wrangler.jsonc           Cloudflare Workers: name, folder, 404
 ├─ package.json
 ├─ CLAUDE.md
 └─ README.md
