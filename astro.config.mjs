@@ -49,11 +49,22 @@ const markdownOptions = {
   ],
 };
 
+// Cloudflare reads its response headers from a `_headers` file. Astro skips pages whose
+// name starts with an underscore, so the route is added here.
+/** @type {import('astro').AstroIntegration} */
+const cloudflareHeaders = {
+  name: 'cloudflare-headers',
+  hooks: {
+    'astro:config:setup': ({ injectRoute }) => injectRoute({ pattern: '/_headers', entrypoint: './src/lib/headers.ts' }),
+  },
+};
+
 export default defineConfig({
   site: process.env.SITE_URL ?? 'http://localhost:4321',
   base,
-  // A backup copy under a subpath gets no sitemap: it would list the wrong addresses.
-  integrations: base === '/' ? [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } })] : [],
+  // A backup copy under a subpath gets no sitemap, which would list the wrong addresses,
+  // and no `_headers`, which GitHub Pages does not read.
+  integrations: base === '/' ? [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }), cloudflareHeaders] : [],
   // Every page carries noindex unless the build says NOINDEX=false.
   env: {
     schema: {

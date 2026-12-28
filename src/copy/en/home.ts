@@ -11,7 +11,7 @@ export const home: Home = {
       label: 'Hiring',
       description: 'Hiring for a role or a contract? Start with my CV, my LinkedIn profile or my story.',
       links: [
-        { label: 'CV', href: site.cv.path, placeholder: site.cv.placeholder },
+        { label: 'CV', href: site.cv.path, download: site.cv.saveAs },
         { label: 'LinkedIn', href: site.links.linkedin },
         { label: 'About', href: '/about/' },
       ],

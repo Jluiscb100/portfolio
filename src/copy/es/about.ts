@@ -168,6 +168,6 @@ export const about: About = {
   cv: {
     heading: 'CV',
     text: '¿Prefieres un documento? Aquí está mi CV en PDF.',
-    link: { label: 'Descargar CV', href: site.cv.path, placeholder: site.cv.placeholder },
+    link: { label: 'Descargar CV', href: site.cv.path, download: site.cv.saveAs },
   },
 };

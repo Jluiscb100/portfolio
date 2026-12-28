@@ -4,7 +4,7 @@
 
 Read this first. Everything below it is detail.
 
-**Status (27 Dec 2026): Parts 1 to 8 are done and deployed as a preview. The maintainer's brief of 21 Dec (`context/owner-brief-2026-12-21.md`, local only) changed the scope; he approved the updated plan the same day. Parts 9 to 11 are done (reviewer PASS) and deployed to the preview; Part 12 is under way: the site is live, with `noindex`, at https://luiscruzfinance.com on Cloudflare Workers, and the contact email, the Umami site id and the CV come later; Part 14 is the release. To resume, read "Resume here" at the top of `worklog/STATUS.md`.** The backup copy is at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. **Quiet release: 2 Jan 2027. Public announcement: 15 Jan 2027.**
+**Status (27 Dec 2026): Parts 1 to 8 are done and deployed as a preview. The maintainer's brief of 21 Dec (`context/owner-brief-2026-12-21.md`, local only) changed the scope; he approved the updated plan the same day. Parts 9 to 11 are done (reviewer PASS) and deployed to the preview; Part 12 is under way: the site is live, with `noindex`, at https://luiscruzfinance.com on Cloudflare Workers, with the contact email and the CV in place, and the Umami site id comes later; Part 14 is the release. To resume, read "Resume here" at the top of `worklog/STATUS.md`.** The backup copy is at https://jluiscb100.github.io/portfolio/ from the public repo https://github.com/Jluiscb100/portfolio. The delivery plan is `docs/PLAN.md`; work the parts in order and do not start a part before the previous one meets its success criteria. **Quiet release: 2 Jan 2027. Public announcement: 15 Jan 2027.**
 
 ## Identity on the site
 
@@ -144,7 +144,7 @@ Three environment variables configure a build, set in the Cloudflare dashboard (
 |---|---|---|---|---|
 | `SITE_URL` | The official address, used in canonical, Open Graph, `hreflang`, sitemap and robots.txt | `https://luiscruzfinance.com` | the same | `http://localhost:4321` |
 | `BASE_PATH` | The path this copy is served under; links and assets, never the absolute URLs above. A copy under a subpath gets no sitemap | `/` | `/portfolio/` | `/` |
-| `NOINDEX` | `false` takes the `noindex` tag off; anything other than `true` or `false` fails the build | not set until the release | `true`, always | `noindex` on |
+| `NOINDEX` | `false` takes the `noindex` tag off the pages and the `X-Robots-Tag` header off the CV (`src/lib/headers.ts`, Cloudflare only); anything other than `true` or `false` fails the build | not set until the release | `true`, always | `noindex` on |
 
 Cloudflare does not run the GitHub workflow. Its build command is `npm run check && npm run build`, so an error in the check stops the publication; its deploy command is `npx wrangler deploy`, with the Wrangler version pinned in `package.json`, and Node comes from `.nvmrc`, which the workflow reads too.
 

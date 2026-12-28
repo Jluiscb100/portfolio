@@ -26,9 +26,8 @@ export const site = {
     // The GitHub user. A project's repo URL is this plus its `repo` field.
     github: 'https://github.com/Jluiscb100',
   },
-  // PLACEHOLDER: a one-page stand-in PDF until the new CV arrives. Replace the
-  // file, point `path` at it and delete `placeholder`.
-  cv: { path: '/cv/cv-placeholder.pdf', placeholder: true },
+  // One PDF, in English, for both languages. `saveAs` is the name it is saved with.
+  cv: { path: '/cv/CV_Jose_Luis_Cruz_Balderas.pdf', saveAs: 'CV_Jose Luis Cruz Balderas.pdf' },
   photo: { path: '/images/profile/profile.jpg', width: 800, height: 800 },
 } as const;
 
@@ -84,5 +83,5 @@ export type Tool = keyof typeof toolNames;
 export const proofTools: readonly Tool[] = ['python', 'sql', 'excel'];
 
 // `href` is a root-relative path (render with withBase()) or a full URL.
-// `placeholder` marks a target that is a stand-in, not the real thing.
-export type Link = { label: string; href: string; placeholder?: boolean };
+// `download` makes the link save the file, under that name.
+export type Link = { label: string; href: string; download?: string };

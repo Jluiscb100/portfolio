@@ -83,7 +83,7 @@ The first three carry the emphasis. Order and featured project are one config va
 | Games section with a placeholder card | Quiet | Scope addition (maintainer, 21 Dec) |
 | Feedback button by email on each project page | Quiet | Scope addition (maintainer, 21 Dec) |
 | Analytics with events per project (Umami Cloud, free plan) | Quiet | Scope addition (maintainer, 21 Dec); replaces "no analytics" |
-| Custom domain and contact email | Quiet | Moved from v2. Domain bought (27 Dec): luiscruzfinance.com. The email waits for its mailbox to be tested |
+| Custom domain and contact email | Quiet | Moved from v2. Domain bought (27 Dec): luiscruzfinance.com. Email: contact@luiscruzfinance.com |
 | CV PDF, one page, no phone number | Quiet | Provided by the maintainer |
 | Sample article removed; "Articles are coming soon" | Quiet | No article at release |
 | Remove `noindex` | Quiet | Last step of the release |
@@ -208,9 +208,9 @@ Success: no English left on a Spanish page except what the maintainer decided to
 Dates: 26 to 29 Dec, as each input arrives.
 - [x] Repository ready for Cloudflare Workers with static assets (Pages first, changed the same day before anything was connected): `SITE_URL`, `BASE_PATH` and `NOINDEX` from the environment, `astro check` in the build command, Node version pinned (replaces the domain on GitHub Pages; maintainer, 27 Dec)
 - [x] Cloudflare connected by the maintainer, with the domain, HTTPS and `www` redirecting to it; target 28 Dec
-- [ ] Contact email on the site and in `CLAUDE.md`, once its mailbox is tested
+- [x] Contact email on the site and in `CLAUDE.md`, once its mailbox is tested
 - [x] Umami behind one config value (off until the site id exists), with events: open app, open repo, download CV, language switch, go to Contact (play the game comes with the game)
-- [ ] New CV PDF in place of the placeholder; no phone number, metadata checked
+- [x] New CV PDF in place of the placeholder; no phone number, metadata checked
 Tests: English pages, Spanish pages and the 404 on the domain, with HTTPS and `noindex`; `www` redirects; the GitHub Pages copy still works, with its canonical on the domain; each event arrives once; no cookies set; with the config value empty no script loads.
 Success: the site works at its final address.
 

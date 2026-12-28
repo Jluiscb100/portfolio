@@ -169,6 +169,6 @@ export const about: About = {
   cv: {
     heading: 'CV',
     text: 'Prefer a document? Here is my CV as a PDF.',
-    link: { label: 'Download CV', href: site.cv.path, placeholder: site.cv.placeholder },
+    link: { label: 'Download CV', href: site.cv.path, download: site.cv.saveAs },
   },
 };
