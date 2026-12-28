@@ -20,7 +20,7 @@ export const site = {
   // one changes.
   name: 'José Luis Cruz Balderas, CFA, AFM',
   shortName: 'Luis Cruz, CFA, AFM',
-  email: 'joseluis.cruz201102@gmail.com',
+  email: 'contact@luiscruzfinance.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/joseluiscruzbalderas/',
     // The GitHub user. A project's repo URL is this plus its `repo` field.

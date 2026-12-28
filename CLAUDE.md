@@ -11,7 +11,7 @@ Read this first. Everything below it is detail.
 - Name: **José Luis Cruz Balderas, CFA, AFM** (add new credentials only when the maintainer says so). Short form where space is tight: **Luis Cruz, CFA, AFM**. Every version of the name on the site keeps both.
 - "CFA" never goes in a domain, an email address or a handle. Nothing on the site suggests that the CFA Institute or the Financial Modeling Institute endorses a tool.
 - Photo: `public/images/profile/profile.jpg`.
-- Email: joseluis.cruz201102@gmail.com · GitHub: https://github.com/Jluiscb100 · LinkedIn: https://www.linkedin.com/in/joseluiscruzbalderas/. The email and the GitHub user will change; the site keeps each in one config value.
+- Email: contact@luiscruzfinance.com · GitHub: https://github.com/Jluiscb100 · LinkedIn: https://www.linkedin.com/in/joseluiscruzbalderas/. The GitHub user will change; the site keeps each in one config value.
 
 ## What this is
 
