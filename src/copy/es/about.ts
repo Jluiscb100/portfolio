@@ -141,7 +141,7 @@ export const about: About = {
         name: 'Primer lugar general',
         issuer: 'Talavera Valley Hackathon',
         date: monthYear('2026-11', 'es'),
-        note: 'Codiseñé un proyecto de WealthTech enfocado en el retiro que ganó el primer lugar general entre 33 equipos. Lo eligió un jurado que incluía al VP de Venture Capital de Fondo de Fondos y al Head of Equities de Afore Banamex.',
+        note: 'Codiseñé un proyecto de WealthTech enfocado en el retiro que ganó el primer lugar general entre 29 equipos. Lo eligió un jurado que incluía al VP de Venture Capital de Fondo de Fondos y al Head of Equities de una de las afores grandes de México.',
       },
     ],
   },
@@ -167,7 +167,7 @@ export const about: About = {
   },
   cv: {
     heading: 'CV',
-    text: '¿Prefieres un documento? Aquí está mi CV en PDF.',
-    link: { label: 'Descargar CV', href: site.cv.path, download: site.cv.saveAs },
+    text: '¿Prefieres un documento? Aquí está mi CV en PDF, en inglés.',
+    link: { label: 'Descargar CV (en inglés)', href: site.cv.path, download: site.cv.saveAs },
   },
 };

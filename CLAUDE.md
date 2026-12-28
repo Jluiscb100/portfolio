@@ -143,7 +143,7 @@ Three environment variables configure a build, set in the Cloudflare dashboard (
 | Variable | Meaning | Cloudflare | GitHub Pages | If missing |
 |---|---|---|---|---|
 | `SITE_URL` | The official address, used in canonical, Open Graph, `hreflang`, sitemap and robots.txt | `https://luiscruzfinance.com` | the same | `http://localhost:4321` |
-| `BASE_PATH` | The path this copy is served under; links and assets, never the absolute URLs above. A copy under a subpath gets no sitemap | `/` | `/portfolio/` | `/` |
+| `BASE_PATH` | The path this copy is served under; links and assets, never the absolute URLs above. A copy under a subpath gets no sitemap and no CV file: its CV links go to `SITE_URL` | `/` | `/portfolio/` | `/` |
 | `NOINDEX` | `false` takes the `noindex` tag off the pages and the `X-Robots-Tag` header off the CV (`src/lib/headers.ts`, Cloudflare only); anything other than `true` or `false` fails the build | not set until the release | `true`, always | `noindex` on |
 
 Cloudflare does not run the GitHub workflow. Its build command is `npm run check && npm run build`, so an error in the check stops the publication; its deploy command is `npx wrangler deploy`, with the Wrangler version pinned in `package.json`, and Node comes from `.nvmrc`, which the workflow reads too.

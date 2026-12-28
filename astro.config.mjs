@@ -1,4 +1,5 @@
 // @ts-check
+import { rm } from 'node:fs/promises';
 import { defineConfig, envField } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
@@ -59,12 +60,22 @@ const cloudflareHeaders = {
   },
 };
 
+// A backup copy under a subpath leaves the CV out: its host cannot send the noindex header,
+// so its links go to the official site (src/lib/links.ts).
+/** @type {import('astro').AstroIntegration} */
+const backupWithoutCv = {
+  name: 'backup-without-cv',
+  hooks: {
+    'astro:build:done': ({ dir }) => rm(new URL('cv/', dir), { recursive: true }),
+  },
+};
+
 export default defineConfig({
   site: process.env.SITE_URL ?? 'http://localhost:4321',
   base,
   // A backup copy under a subpath gets no sitemap, which would list the wrong addresses,
   // and no `_headers`, which GitHub Pages does not read.
-  integrations: base === '/' ? [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }), cloudflareHeaders] : [],
+  integrations: base === '/' ? [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }), cloudflareHeaders] : [backupWithoutCv],
   // Every page carries noindex unless the build says NOINDEX=false.
   env: {
     schema: {

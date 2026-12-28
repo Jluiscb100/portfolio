@@ -143,7 +143,7 @@ export const about: About = {
         name: 'First Place Overall',
         issuer: 'Talavera Valley Hackathon',
         date: monthYear('2026-11', 'en'),
-        note: 'Co-designed a retirement-focused WealthTech project that won first place overall among 33 teams, selected by a jury that included Fondo de Fondos’ VP of Venture Capital and Afore Banamex’s Head of Equities.',
+        note: 'Co-designed a retirement-focused WealthTech project that won first place overall among 29 teams, selected by a jury that included Fondo de Fondos’ VP of Venture Capital and the Head of Equities of a major Mexican pension fund.',
       },
     ],
   },

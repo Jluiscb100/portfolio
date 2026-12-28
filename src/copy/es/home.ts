@@ -11,7 +11,7 @@ export const home: Home = {
       label: 'Para contratar',
       description: '¿Buscas cubrir un puesto o un contrato? Empieza por mi CV, mi perfil de LinkedIn o mi historia.',
       links: [
-        { label: 'CV', href: site.cv.path, download: site.cv.saveAs },
+        { label: 'CV (en inglés)', href: site.cv.path, download: site.cv.saveAs },
         { label: 'LinkedIn', href: site.links.linkedin },
         { label: 'Sobre mí', href: '/about/' },
       ],
