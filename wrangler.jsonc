@@ -2,9 +2,10 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "luiscruzfinance",
   "compatibility_date": "2026-12-17",
-  // Temporary *.workers.dev address for checking; set to false before the release.
-  // The custom domains are added in the dashboard, so there are no `routes` here.
-  "workers_dev": true,
+  // The site answers only on its domains, added in the dashboard: no `routes` here,
+  // and no *.workers.dev addresses, which a deploy would turn on again.
+  "workers_dev": false,
+  "preview_urls": false,
   // Static files only: no Worker script.
   "assets": {
     "directory": "./dist",

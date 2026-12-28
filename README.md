@@ -2,7 +2,7 @@
 
 Professional site of José Luis Cruz Balderas, CFA, AFM, in English and Spanish. It shows the projects and how to get in touch. Each product lives in its own repository and app; the site gives it a project page.
 
-**Live site:** https://jluiscb100.github.io/portfolio/
+**Live site:** https://luiscruzfinance.com
 
 ## Built with
 
