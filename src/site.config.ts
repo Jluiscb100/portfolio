@@ -56,7 +56,7 @@ export const showGames: boolean = true;
 export const showArticles: boolean = true;
 
 // Umami site id. Empty: no analytics script loads.
-export const analytics: { umamiWebsiteId: string } = { umamiWebsiteId: '' };
+export const analytics: { umamiWebsiteId: string } = { umamiWebsiteId: '1ca7c866-94d1-4be8-9526-237f06a91611' };
 
 // Display names of the tools of the content schema, the same in both languages.
 export const toolNames = {
