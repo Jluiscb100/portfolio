@@ -2,7 +2,7 @@
 
 The binding content contract. Change it only with the maintainer's approval, then update the schema in `src/content.config.ts` in the same change.
 
-**Updated 21 Dec 2026** from the maintainer's brief. Approved by the maintainer the same day. Part 9 of `docs/PLAN.md` brings the schema in line.
+**Updated 21 Dec 2026** from the maintainer's brief. Approved by the maintainer the same day. Part 9 of `docs/PLAN.md` brings the schema in line. **30 Dec 2026** (maintainer): the last section of a project may be titled "Limits" / "Límites".
 
 ## Folder layout
 
@@ -107,7 +107,7 @@ Rule: if `status` is `live`, `appUrl` or `repo` is required and `dataNote` is re
 
 Format rules for both collections: an image path is a root-relative path to a file under `public/images/` (for example `/images/projects/<slug>/cover.png`); dates are written unquoted as `YYYY-MM-DD`; required text cannot be empty; unknown or misspelled fields fail the build. The file name is the URL slug.
 
-Body (Markdown) sections, in this order: `## How it works`, `## What it shows`, `## Limits and next steps`; in Spanish `## Cómo funciona`, `## Qué muestra`, `## Límites y siguientes pasos`. The question is not repeated in the body; it comes from the `question` field.
+Body (Markdown) sections, in this order: `## How it works`, `## What it shows`, `## Limits and next steps`; in Spanish `## Cómo funciona`, `## Qué muestra`, `## Límites y siguientes pasos`. When the write-up has no next steps, the last heading is `## Limits` / `## Límites`, the same choice in both languages. The question is not repeated in the body; it comes from the `question` field.
 
 While a project has `placeholder: true`, its page shows the header (title, summary, status, tools) and one line in place of the lead and the body: "This project is in construction. Come back soon to see how it works." / "Este proyecto está en construcción. Vuelve pronto: aquí verás cómo funciona en cuanto se publique." A `planned` project has its own line: "This project is on its way. Come back soon to see how it works." / "Este proyecto viene en camino. Vuelve pronto: aquí verás cómo funciona en cuanto se publique." Its summary is approved copy, so the project may ship in this state. Project files hold no lorem ipsum.
 

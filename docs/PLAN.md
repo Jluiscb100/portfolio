@@ -45,7 +45,7 @@ In this order:
 3. The question: the business problem as a lead line right under the title (from the `question` field, not repeated in the body).
 4. How it works: method and assumptions.
 5. What it shows: screenshots, each with a one-line caption. Standalone figures are optional and always carry their caveat; the Portfolio Optimizer page has screenshots only.
-6. Limits and next steps.
+6. Limits and next steps, or only limits.
 7. Data note: source of the data and confidentiality statement. When securities or products are named, the educational disclaimer goes above the screenshots, not here.
 8. Feedback: at the quiet release, a button that opens an email with the project name in the subject. The text box replaces it later (section 7).
 9. Closing CTA: "Hiring for this?" / "Want this for your team?".
@@ -61,7 +61,7 @@ Follow the design system in `CLAUDE.md`. Light background, white rounded cards w
 | Order | Project | Status at the quiet release | Notes |
 |---|---|---|---|
 | 1 | Portfolio Optimizer | Live | Featured. App and repo are public. The flagship page: it gets the most care |
-| 2 | Financial Model Builder | In construction | New name of the three-statement financial model. No code link |
+| 2 | Financial Model Builder | Live | New name of the three-statement financial model. The app is public; no code link |
 | 3 | Credit Portfolio Analytics | Planned | Absorbs "Debt markets" |
 | 4 | Prelegal | In construction | Always last |
 
