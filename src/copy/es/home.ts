@@ -30,7 +30,7 @@ export const home: Home = {
   proof: { items: ['CFA charterholder', 'Ex Nubank', 'Ex dLocal'] },
   featured: { heading: 'Proyecto destacado', cta: 'Ver proyecto' },
   inConstruction: {
-    heading: 'Lo que estoy construyendo',
+    heading: 'Más proyectos',
     description: 'Cada proyecto se publica cuando ya se puede abrir.',
     cta: { label: 'Todos los proyectos', href: '/projects/' },
   },
